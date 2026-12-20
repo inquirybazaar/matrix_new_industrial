@@ -1,128 +1,147 @@
 // All home page content lives here.
-// PLACEHOLDER: company details, models and specifications are samples.
-// Replace them with real data before publishing.
+// IMAGES: every picture on the page is a file in /public/images.
+// Replace a file with your own image using the SAME file name (or change the path below).
 
 export const company = {
-  name: "Industrial",
-  email: "sales@example.com",
-  phone: "+00 00000 00000",
-  address: "Your street address, city",
+  name: "Matrix Tissues",
+  email: "info@matrixtissues.com",
+  phone: "+91 98765 43210",
+  address: "Delhi, India",
 };
 
 export const navLinks = [
-  { href: "#categories", label: "Categories" },
-  { href: "#machines", label: "Machines" },
-  { href: "#services", label: "Services" },
-  { href: "#sizing", label: "Sizing guide" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#top", label: "Home", active: true },
+  { href: "#about", label: "About Us" },
+  { href: "#categories", label: "Products", dropdown: true },
+  { href: "#industries", label: "Industries" },
+  { href: "#reviews", label: "Blogs" },
+  { href: "#contact", label: "Contact Us" },
 ];
 
+export const hero = {
+  eyebrow: "Premium Tissue Solutions",
+  title: ["Everyday", "Tissues for a", "Cleaner World"],
+  text: "Soft, hygienic and reliable tissue products for homes, offices and every industry.",
+  cta: { label: "Explore Our Products", href: "#categories" },
+  highlights: [
+    { icon: "leaf", label: ["Soft & Gentle"] },
+    { icon: "shield", label: ["Hygienic", "& Safe"] },
+    { icon: "layers", label: ["Strong &", "Absorbent"] },
+  ],
+  // Transparent PNGs recommended. Each one sits on the pedestals.
+  images: {
+    greenBox: "/hero_slide_1.png",
+    pinkBox: "/hero_slide_2.png",
+    roll: "/hero_slide_3.png",
+    napkins: "/hero_slide_5.png",
+  },
+  slides: 4,
+};
+
+// tone: "green" or "pink" (card colour). Images: transparent PNG recommended.
 export const categories = [
-  {
-    id: "press",
-    image: "/machines/press.jpg",
-    name: "Hydraulic presses",
-    use: "Forming, bending, punching and press-fitting metal parts.",
-    askFor: "Tonnage, bed size, stroke",
-  },
-  {
-    id: "lathe",
-    image: "/machines/lathe.jpg",
-    name: "Lathes",
-    use: "Turning shafts, bushes, flanges and threaded parts.",
-    askFor: "Swing, distance between centres, spindle bore",
-  },
-  {
-    id: "compressor",
-    image: "/machines/compressor.jpg",
-    name: "Air compressors",
-    use: "Compressed air for pneumatic tools and production lines.",
-    askFor: "Air delivery, working pressure, duty cycle",
-  },
-  {
-    id: "conveyor",
-    image: "/machines/conveyor.jpg",
-    name: "Conveyors",
-    use: "Moving cartons, parts and bulk material between stations.",
-    askFor: "Length, belt width, load per metre",
-  },
+  { id: "facial", name: ["Facial", "Tissue"], icon: "facial", tone: "green", image: "/images/cat-facial_.webp" },
+  { id: "kitchen", name: ["Kitchen", "Towel"], icon: "roll", tone: "pink", image: "/images/cat-kitchen.png" },
+  { id: "napkins", name: ["Napkins"], icon: "layers", tone: "green", image: "/images/cat-napkins.png" },
+  { id: "toilet", name: ["Toilet", "Roll"], icon: "roll", tone: "pink", image: "/images/cat-toilet.png" },
+  { id: "multipurpose", name: ["Multipurpose", "Tissue"], icon: "layers", tone: "green", image: "/images/cat-multipurpose.png" },
+  { id: "specialty", name: ["Specialty", "Tissues"], icon: "pouch", tone: "pink", image: "/images/cat-specialty.png" },
 ];
 
-// Images are 3D renders. Replace them in public/machines with product photos (4:3).
-export const machines = [
-  {
-    model: "Sample press HP-100",
-    type: "press",
-    specs: [["Capacity", "100 t"], ["Stroke", "300 mm"], ["Motor", "7.5 kW"]],
-  },
-  {
-    model: "Sample lathe LT-1500",
-    type: "lathe",
-    specs: [["Swing", "460 mm"], ["Between centres", "1500 mm"], ["Motor", "5.5 kW"]],
-  },
-  {
-    model: "Sample compressor SC-30",
-    type: "compressor",
-    specs: [["Air delivery", "4.8 m³/min"], ["Pressure", "8 bar"], ["Motor", "30 kW"]],
-  },
-  {
-    model: "Sample conveyor RC-6",
-    type: "conveyor",
-    specs: [["Length", "6 m"], ["Belt or roller width", "600 mm"], ["Motor", "0.75 kW"]],
-  },
+// Bestsellers carousel. Add more than 4 and the arrows will scroll through them.
+export const products = [
+  { brand: "PAPYRUS®", name: ["Facial Tissue"], image: "/images/product-facial.png" },
+  { brand: "PAPYRUS®", name: ["Kitchen Towel"], image: "/images/product-kitchen.png" },
+  { brand: "PAPYRUS®", name: ["Napkins"], image: "/images/product-napkins.png" },
+  { brand: "PAPYRUS®", name: ["Aluminium Foil", "72 mtr"], image: "/images/product-foil.png" },
 ];
 
-export const buyingSteps = [
-  { title: "Tell us the job", text: "Share the material, part size and output you need per shift." },
-  { title: "Compare a quote", text: "Get matching models with specifications, price and delivery time." },
-  { title: "Confirm the order", text: "Agree on power supply, foundation and tooling before dispatch." },
-  { title: "Install and train", text: "Commission the machine on your floor and train your operators." },
-];
-
-// PLACEHOLDER: keep only the services you actually offer.
-export const services = [
-  { title: "Installation", text: "Positioning, levelling, power hook-up and a trial run on your floor." },
-  { title: "Operator training", text: "Safe start-up, daily checks and routine settings for your team." },
-  { title: "Maintenance", text: "Planned servicing to catch wear before it stops production." },
-  { title: "Spare parts", text: "Seals, belts, filters and tooling matched to your model." },
-];
-
-// General guidance on what to work out before asking for a price.
-export const sizing = {
-  press: [
-    ["Force needed", "Depends on material, thickness and the length of the bend or cut."],
-    ["Bed size", "Larger than your biggest part and its tooling."],
-    ["Stroke and daylight", "Enough to load the part and remove it after forming."],
-  ],
-  lathe: [
-    ["Swing", "The largest diameter you will turn, with clearance over the bed."],
-    ["Distance between centres", "Longer than your longest shaft."],
-    ["Spindle bore", "Wide enough for bar stock that feeds through the headstock."],
-  ],
-  compressor: [
-    ["Air delivery", "Add up what your tools use at the same time, then allow a margin."],
-    ["Working pressure", "Set by the tool that needs the most, plus losses in the piping."],
-    ["Duty cycle", "Continuous use and occasional use call for different compressor types."],
-  ],
-  conveyor: [
-    ["Length and height", "The distance between stations and the working height at each end."],
-    ["Width", "Wider than your largest item."],
-    ["Load", "The heaviest weight on one metre, and on the whole run."],
+export const about = {
+  eyebrow: "About Matrix Tissues",
+  title: ["A Leading Name in", "Tissue Solutions"],
+  text: "Matrix Tissues is committed to delivering premium, hygienic and sustainable tissue products for homes, businesses and industries across India.",
+  cta: { label: "Know More About Us", href: "#about" },
+  image: "/images/about-factory.jpg",
+  stats: [
+    { icon: "building", value: "5+", label: "Years of Expertise", tone: "pink" },
+    { icon: "layers", value: "50+", label: "Product Variants", tone: "green" },
+    { icon: "users", value: "1000+", label: "Happy Clients", tone: "green" },
   ],
 };
 
-export const industries = [
-  { name: "Metal fabrication", text: "Bending, punching and turning parts.", uses: ["press", "lathe", "compressor"] },
-  { name: "Automotive components", text: "Press-fitting bushes and machining shafts.", uses: ["press", "lathe", "conveyor"] },
-  { name: "Packaging and dispatch", text: "Moving cartons from packing to loading.", uses: ["conveyor", "compressor"] },
-  { name: "Food processing", text: "Carrying product between process stages.", uses: ["conveyor", "compressor"] },
-  { name: "Workshops and repair", text: "One-off turning, pressing and air tools.", uses: ["lathe", "press", "compressor"] },
-  { name: "Plastics and rubber", text: "Compression forming and part handling.", uses: ["press", "conveyor"] },
+export const why = {
+  eyebrow: "Why Choose Us",
+  title: ["More Than Just", "Tissues"],
+  text: "A perfect blend of quality, hygiene, performance and sustainability.",
+  items: [
+    { icon: "gem", title: ["Premium", "Quality"], text: "Soft, strong and highly absorbent.", shape: "hex", tone: "pink" },
+    { icon: "shield", title: ["Hygienic & Safe"], text: "Manufactured with strict hygiene standards.", shape: "shield", tone: "white" },
+    { icon: "leaf", title: ["Sustainable", "Approach"], text: "Eco-conscious materials and responsible production.", shape: "house", tone: "white" },
+    { icon: "cubes", title: ["Versatile Range"], text: "Suitable for homes, offices and multiple industries.", shape: "shield", tone: "white" },
+    { icon: "handshake", title: ["Trusted Partner"], text: "Preferred by businesses across India.", shape: "hex", tone: "pink" },
+  ],
+};
+
+export const industries = {
+  eyebrow: "Industries We Serve",
+  title: ["Tissue Solutions", "for Every Industry"],
+  text: "Reliable, hygienic and efficient tissue products tailored to diverse sectors.",
+  cta: { label: "View All Industries", href: "#industries" },
+  items: [
+    { name: ["Hotels &", "Restaurants"], icon: "dining", image: "/images/ind-hotels.jpg", tint: "peach" },
+    { name: ["Corporate", "Offices"], icon: "office", image: "/images/ind-offices.jpg", tint: "teal" },
+    { name: ["Hospitals &", "Healthcare"], icon: "hospital", image: "/images/ind-hospitals.jpg", tint: "teal" },
+    { name: ["Retail &", "Malls"], icon: "retail", image: "/images/ind-retail.jpg", tint: "peach" },
+    { name: ["Industries &", "Manufacturing"], icon: "factory", image: "/images/ind-manufacturing.jpg", tint: "sage" },
+    { name: ["Schools &", "Institutions"], icon: "school", image: "/images/ind-schools.jpg", tint: "peach" },
+  ],
+};
+
+export const reviews = [
+  {
+    quote: "Excellent quality and very soft tissues. Perfect for our restaurant chain. The supply and service are also very reliable.",
+    name: "Rohit Sharma",
+    role: "Restaurant Owner",
+    rating: 5,
+    avatar: "/images/reviewer-1.jpg",
+  },
+  {
+    quote: "Consistent quality on every bulk order. Our offices have been using Matrix Tissues for over a year without any complaint.",
+    name: "Neha Verma",
+    role: "Facility Manager",
+    rating: 5,
+    avatar: "/images/reviewer-1.jpg",
+  },
+  {
+    quote: "Hygienic, well packed and delivered on time. The napkins are a favourite with our guests.",
+    name: "Amit Khanna",
+    role: "Hotel Operations Head",
+    rating: 5,
+    avatar: "/images/reviewer-1.jpg",
+  },
 ];
 
 export const faqs = [
-  { q: "What should I send to get a quote?", a: "The material, the largest part size, the output you need per shift and the power supply at your site. A photo or drawing of the part helps." },
-  { q: "How do I know which capacity to choose?", a: "Start from your hardest job, not your average one, and leave some margin. The sizing guide lists what to measure for each machine type." },
-  { q: "What should be ready before the machine arrives?", a: "A level floor or foundation, the right electrical supply, a clear route for unloading and space around the machine for maintenance." },
-  { q: "Can a machine be built to my requirement?", a: "Describe the job in the quote form and we will tell you whether a standard model fits or changes are needed." },
+  {
+    q: "Are Matrix Tissues safe for sensitive skin?",
+    a: "Yes. Our tissues are made from soft, gentle fibres and manufactured under strict hygiene standards.",
+  },
+  {
+    q: "Do you offer bulk or B2B supplies?",
+    a: "Yes. We supply hotels, offices, hospitals, retail chains and institutions. Contact us with your monthly requirement for a quote.",
+  },
+  {
+    q: "Are your tissue products eco-friendly?",
+    a: "We use eco-conscious materials and responsible production practices across our range.",
+  },
+  {
+    q: "Where can I buy Matrix Tissues products?",
+    a: "Reach out through the Contact Us section and our team will guide you to the nearest supply option.",
+  },
 ];
+
+export const connect = {
+  title: "Let’s Connect",
+  text: "Get in touch for product details, bulk enquiries or partnership opportunities.",
+  cta: { label: "Contact Us", href: "mailto:info@matrixtissues.com" },
+};

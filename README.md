@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Matrix Tissues website
 
-## Getting Started
-
-First, run the development server:
+Next.js + Tailwind site for a paper-tissue brand, built to match the approved UI design.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
+- `src/data/home.js` - all text, product names, links, image paths
+- `src/components/` - one component per section (Navbar, Hero, Categories, FeaturedProducts, About, WhyChoose, Industries, Reviews, Faq, Footer)
+- `src/app/globals.css` - colours and font scale
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Replacing images
+Every picture is a file in `public/images/`. Overwrite a file with your own using the same name
+(or change its path in `src/data/home.js`). Placeholders are included for every slot.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| File(s) | Where it shows | Best format |
+|---|---|---|
+| `hero-box-green.png`, `hero-box-pink.png`, `hero-roll.png`, `hero-napkins.png` | Hero pedestals | Transparent PNG, cropped tight to the product |
+| `cat-facial/kitchen/napkins/toilet/multipurpose/specialty.png` | Product Categories cards | Transparent PNG |
+| `product-facial/kitchen/napkins/foil.png` | Featured Products pedestal | Transparent PNG |
+| `about-factory.jpg` | About section | JPG, about 900x520 |
+| `ind-hotels/offices/hospitals/retail/manufacturing/schools.jpg` | Industries cards | JPG, portrait about 420x520 |
+| `reviewer-1.jpg` | Review avatar | Square JPG |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scaling
+From 1024px wide up, `1rem` scales with the viewport (see `globals.css`), so the layout keeps the
+exact proportions of the design at any desktop width. Below 1024px it stacks for mobile.

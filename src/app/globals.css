@@ -5,35 +5,64 @@
 }
 
 @theme {
-  --color-paper: #f7f9f8;
-  --color-surface: #ffffff;
-  --color-tint: #e6f0ee;
-  --color-ink: #14201f;
-  --color-muted: #51605e;
-  --color-line: #d3ddda;
-  --color-enamel: #1f5c54;
-  --color-signal: #f2b705;
-  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Barlow Semi Condensed", "Barlow", ui-sans-serif, sans-serif;
+  --color-cream: #fdfcfb;
+  --color-ink: #121417;
+  --color-muted: #3d4244;
+  --color-coral: #f56a66;
+  --color-coral-dark: #e9524f;
+  --color-forest: #2e5f46;
+  --color-forest-deep: #1f4d36;
+  --color-leaf: #4d8267;
+  --color-mint: #dbe9d6;
+  --color-blush: #fcd6cd;
+  --color-star: #fdb720;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
 }
 
+/*
+  Design scale: the reference mockup is 1024px wide = 64rem.
+  From 1024px up, 1rem grows with the viewport so the whole layout scales
+  exactly like the mockup (1 mockup px = 0.0625rem). It stops growing at 1600px.
+*/
 html {
+  font-size: 20px;
   scroll-behavior: smooth;
 }
 
+@media (min-width: 1024px) {
+  html {
+    font-size: min(1.5625vw, 25px);
+  }
+}
+
 body {
-  background: var(--color-paper);
+  background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  overflow-x: hidden;
 }
 
 section[id] {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 3.2rem;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-enamel);
+  outline: 2px solid var(--color-forest);
   outline-offset: 2px;
+}
+
+/* Terrazzo stone look used for the pedestals */
+.terrazzo {
+  background-color: #e8dad2;
+  background-image:
+    radial-gradient(circle at 12% 30%, #c9b2a6 0 1px, transparent 1.6px),
+    radial-gradient(circle at 35% 70%, #d8b9ac 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 58% 25%, #bda79c 0 1px, transparent 1.6px),
+    radial-gradient(circle at 80% 65%, #d3bcb0 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 92% 20%, #c4ada2 0 1px, transparent 1.6px),
+    linear-gradient(180deg, #f0e5de, #dccdc4);
+  background-size: 2.2rem 1.6rem, 1.7rem 2rem, 2.6rem 1.8rem, 2rem 1.5rem, 2.4rem 2rem, 100% 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
