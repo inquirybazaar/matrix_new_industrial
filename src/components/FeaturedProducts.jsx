@@ -26,22 +26,18 @@ export default function FeaturedProducts() {
     setOffset((o) => (o + d + products.length) % products.length);
 
   return (
-    <section
-      id="featured"
-      className="relative isolate min-h-[34rem] overflow-hidden lg:min-h-[28rem]"
-    >
-      {/* FULL SECTION BACKGROUND */}
-      <img
-        src="/fp_bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
-      />
-
-      <div className="relative mx-auto grid w-full max-w-full gap-6 px-5 py-10 lg:block lg:h-[28rem] lg:p-0">
+<section id="featured" className="relative isolate overflow-hidden">
+  {/* FULL SECTION BACKGROUND */}
+  <img
+    src="/fp_bg.png"
+    alt=""
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
+  />
+      <div className="relative mx-auto grid w-full max-w-full gap-6 px-5 py-10 lg:block lg:h-[17.6rem] lg:p-0">
 
         {/* LEFT CONTENT */}
-        <div className="relative z-10 lg:absolute lg:left-[3rem] lg:top-[4rem]">
+        <div className="relative z-10 lg:absolute lg:left-[3rem] lg:top-[3rem]">
           <p className="flex items-center gap-[0.65rem] text-[0.6rem] font-bold uppercase tracking-[0.18em]">
             <span aria-hidden="true" className="h-px w-[1.4rem] bg-coral" />
             Our Bestsellers
@@ -80,12 +76,13 @@ export default function FeaturedProducts() {
           )}
         </div>
 
-        {/* PRODUCT DISPLAY */}
         <div className="overflow-x-auto lg:overflow-visible">
-          <div className="relative h-[24rem] min-w-[49rem] lg:absolute lg:left-[15rem] lg:right-[1rem] lg:top-[1rem] lg:h-[26rem] lg:min-w-0">
+          <div className="relative h-[16.6rem] min-w-[49rem] lg:absolute lg:left-[15rem] lg:right-[1rem] lg:top-[0.8rem] lg:min-w-0">
+
 
             {visible.map((p, i) => (
               <div key={`${p.image}-${i}`}>
+
                 <img
                   src={p.image}
                   alt={`${p.brand} ${p.name.join(" ")}`}
@@ -108,6 +105,7 @@ export default function FeaturedProducts() {
                     </span>
                   ))}
                 </div>
+
               </div>
             ))}
 
