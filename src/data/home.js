@@ -39,13 +39,13 @@ export const hero = {
 
 // tone: "green" or "pink" (card colour). Images: transparent PNG recommended.
 export const categories = [
-  { id: "facial", name: ["Facial", "Tissue"], icon: "facial", tone: "green", image: "/images/cat-facial_.webp" },
-  { id: "kitchen", name: ["Kitchen", "Towel"], icon: "roll", tone: "pink", image: "/images/cat-kitchen_.png" },
-  { id: "napkins", name: ["Napkins"], icon: "layers", tone: "green", image: "/images/cat-napkins_.png" },
-  { id: "toilet", name: ["Toilet", "Roll"], icon: "roll", tone: "pink", image: "/images/cat-toilet_.png" },
-  { id: "clingfilm", name: ["Cling film"], icon: "layers", tone: "green", image: "/images/cf.png" },
-   { id: "butterpaper", name: ["Butter Paper"], icon: "layers", tone: "green", image: "/images/butter_p.png" },
-    { id: "aluminium", name: ["Aluminium Foil"], icon: "layers", tone: "green", image: "/images/alu.png" },
+  { id: "facial", name: ["Facial", "Tissue"], icon: "facial", tone: "green", image: "/images/cat-facialbg_.png" },
+  { id: "kitchen", name: ["Kitchen", "Towel"], icon: "roll", tone: "pink", image: "/images/cat-kitchen_bg.png" },
+  { id: "napkins", name: ["Napkins"], icon: "layers", tone: "green", image: "/images/cat-multipurpose_bg.png" },
+  { id: "toilet", name: ["Toilet", "Roll"], icon: "roll", tone: "pink", image: "/images/cat-toilet_bg.png" },
+  { id: "clingfilm", name: ["Cling film"], icon: "layers", tone: "green", image: "/images/cf_bg_.png" },
+   { id: "butterpaper", name: ["Butter Paper"], icon: "layers", tone: "green", image: "/images/butter_p_bg.png" },
+    { id: "aluminium", name: ["Aluminium Foil"], icon: "layers", tone: "green", image: "/images/alu_bg.png" },
 ];
 
 export const products = [

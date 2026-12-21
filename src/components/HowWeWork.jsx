@@ -1,16 +1,12 @@
-// One icon per step, in the same order as the steps below.
 const icons = [
-  // 1. Share your needs (chat message)
   <>
     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
     <path d="M7 8h10M7 12h6" />
   </>,
-  // 2. Get a custom quote (price receipt)
   <>
     <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
     <path d="M8 8h8M8 12h8M8 16h4" />
   </>,
-  // 3. Approve a sample (box with check)
   <>
     <path d="m16 16 2 2 4-4" />
     <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" />
