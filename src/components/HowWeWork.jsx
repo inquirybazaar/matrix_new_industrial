@@ -45,13 +45,13 @@ export default function HowWeWork({
   ],
 }) {
   return (
-    <section id="how-we-work" className="bg-[#fcf7f3] py-[3rem] lg:py-[4.5rem]">
+    <section id="how-we-work" className="bg-[#fcf7f3] py-[1rem] lg:py-[2.5rem]">
       <div className="mx-auto max-w-[72rem] px-[1.25rem]">
         {/* Heading */}
         <div className="max-w-[34rem]">
           <p className="flex items-center gap-[0.6rem] text-[0.7rem] font-bold uppercase tracking-[0.18em] text-forest">
-            <span className="text-coral">03 /</span> {eyebrow}
-            <span aria-hidden="true" className="h-px w-[3rem] bg-forest" />
+            {/* <span className="text-coral">03 /</span> {eyebrow}
+            <span aria-hidden="true" className="h-px w-[3rem] bg-forest" /> */}
           </p>
 
           <h2 className="mt-[0.9rem] text-[2rem] font-bold leading-[1.1] tracking-tight text-forest lg:text-[2.8rem]">

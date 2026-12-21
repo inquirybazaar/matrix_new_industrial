@@ -45,7 +45,7 @@ export default function Story({
   image = "/images/cat-toilet_bg.png", 
 }) {
   return (
-    <section id="why-papyrus" className="bg-[#fcf7f3] py-[3rem] lg:py-[5rem]">
+    <section id="why-papyrus" className="bg-[#fcf7f3] py-[1rem] lg:py-[1rem]">
       <div className="mx-auto grid max-w-[72rem] items-center gap-[2rem] px-[1.25rem] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[3.5rem]">
         {/* IMAGE SLOT */}
         <div className="aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] bg-[#dfe9db]">
