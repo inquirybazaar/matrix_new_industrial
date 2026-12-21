@@ -137,7 +137,7 @@ function IndustryCard({ card }) {
 
 function StatTile() {
   return (
-    <div className="relative h-[320px] w-full overflow-hidden rounded-[38px] bg-[linear-gradient(170deg,#7ba684_0%,#6a9373_55%,#5f8a69_100%)] text-white lg:absolute lg:left-[884px] lg:top-[541px] lg:h-[341px] lg:w-[216px]">
+    <div className="relative h-[320px] w-full overflow-hidden rounded-[38px] bg-[linear-gradient(170deg,#7ba684_0%,#6a9373_55%,#5f8a69_100%)] text-white lg:absolute lg:left-[884px] lg:top-[541px] lg:h-[341px] lg:w-[216px] mt-2">
       <span className="absolute left-[32px] top-[34px] text-[118px] font-bold leading-[118px]">4+</span>
 
       <p className="absolute left-[47px] top-[149.5px] text-[29px] font-semibold leading-[31px]">
