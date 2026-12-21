@@ -1,5 +1,6 @@
 import About from "@/components/About";
 import Categories from "@/components/Categories";
+import Commitment from "@/components/Commitment";
 import CTA from "@/components/CTA";
 import Faq from "@/components/Faq";
 import FeaturedProducts from "@/components/FeaturedProducts";
@@ -9,6 +10,7 @@ import HowWeWork from "@/components/HowWeWork";
 import Industries from "@/components/Industries";
 import Navbar from "@/components/Navbar";
 import Reviews from "@/components/Reviews";
+import Story from "@/components/Story";
 import TissueTransition from "@/components/TissueTransition";
 import WhyChoose from "@/components/WhyChoose";
 
@@ -22,9 +24,11 @@ export default function Home() {
         <FeaturedProducts />
         <About />
         <WhyChoose />
+        <Commitment/>
         <TissueTransition/>
         <CTA/>
         <HowWeWork/>
+        <Story/>
         <Industries />
         <Reviews />
         <Faq />
