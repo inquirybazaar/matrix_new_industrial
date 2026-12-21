@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const DESIGN_WIDTH = 1672;
 const MOBILE_ZOOM = 0.8;
@@ -120,21 +120,22 @@ const faqs = [
   },
 ];
 
-function Chevron({ open, className = "" }) {
+function Chevron({ open }) {
   return (
     <span
       aria-hidden="true"
       className={`pointer-events-none absolute block h-[13px] w-[13px] border-b-[2.5px] border-r-[2.5px] border-[#14231a] transition-all ${EASE} ${
         open
-          ? "right-[24px] top-[32px] rotate-[225deg] lg:right-[38px] lg:top-[28px]"
-          : "right-[26px] top-[20px] rotate-45 lg:right-[36px] lg:top-[25px]"
-      } ${className}`}
+          ? "right-[24px] top-[32px] translate-y-0 rotate-[225deg] lg:right-[38px] lg:top-[28px]"
+          : "right-[26px] top-1/2 -translate-y-[70%] rotate-45 lg:right-[36px]"
+      }`}
     />
   );
 }
 
 export default function Faq() {
   const sectionRef = useRef(null);
+  const baseId = useId();
   const [zoom, setZoom] = useState(MOBILE_ZOOM);
   const [openIndex, setOpenIndex] = useState(0);
 
@@ -154,7 +155,7 @@ export default function Faq() {
     <section ref={sectionRef} id="faq" className="relative overflow-hidden bg-[#f7f4ef]">
       <div
         style={{ zoom }}
-        className="relative flex flex-col gap-[28px] px-[24px] py-[32px] lg:block lg:h-[941px] lg:w-[1672px] lg:p-0"
+        className="relative flex flex-col gap-[28px] px-[24px] py-[32px] lg:min-h-[941px] lg:w-[1672px] lg:flex-row lg:gap-0 lg:p-0"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
           <div className="absolute left-[470px] top-[-330px] h-[1500px] w-[1500px] rounded-full bg-[radial-gradient(circle_at_40%_40%,#fbf9f5,#f8f5f0)]" />
@@ -165,16 +166,22 @@ export default function Faq() {
           <div className="absolute left-[1520px] top-[790px] h-[300px] w-[300px] rounded-full bg-[linear-gradient(135deg,#dfead7,#c9dcc0)] opacity-80" />
         </div>
 
-        <div className="sticky top-0 z-10 lg:absolute lg:left-0 lg:top-0 lg:h-[941px] lg:w-[566px]">
-          <div className="relative lg:h-full">
-            <div className="flex items-center gap-[20px] lg:absolute lg:left-[105px] lg:top-[72px] lg:gap-0">
+        {PRODUCT_IMAGE && (
+          <div className="pointer-events-none absolute bottom-[20px] left-0 hidden h-[410px] w-[600px] lg:block">
+            <img src={PRODUCT_IMAGE} alt="" className="h-full w-full object-contain object-left-bottom" />
+          </div>
+        )}
+
+        <div className="relative z-10 lg:w-[566px] lg:shrink-0 lg:pl-[96px] lg:pt-[72px]">
+          <div className="lg:sticky lg:top-[40px]">
+            <div className="flex items-center gap-[20px] lg:ml-[9px] lg:gap-[20px]">
               <p className="text-[23px] font-bold leading-[30px] tracking-[0.42em] text-[#14231a]">FAQ</p>
-              <span aria-hidden="true" className="block h-[2px] w-[108px] bg-[#2e7a45] lg:absolute lg:left-[105px] lg:top-[13px]" />
+              <span aria-hidden="true" className="block h-[2px] w-[108px] bg-[#2e7a45]" />
             </div>
 
             <h2
               style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-              className="mt-[16px] text-[56px] font-bold leading-[56px] tracking-[-0.01em] text-[#0b0b0b] lg:absolute lg:left-[96px] lg:top-[132px] lg:mt-0 lg:text-[80px] lg:leading-[76px]"
+              className="mt-[16px] text-[56px] font-bold leading-[56px] tracking-[-0.01em] text-[#0b0b0b] lg:mt-[30px] lg:text-[80px] lg:leading-[76px]"
             >
               <span className="block">Frequently</span>
               <span className="block">Asked</span>
@@ -183,10 +190,10 @@ export default function Faq() {
 
             <span
               aria-hidden="true"
-              className="mt-[8px] hidden h-[14px] w-[230px] rounded-[0_0_50%_50%/0_0_100%_100%] border-b-[3px] border-[#2e7a34] lg:absolute lg:left-[225px] lg:top-[366px] lg:mt-0 lg:block"
+              className="hidden h-[14px] w-[230px] rounded-[0_0_50%_50%/0_0_100%_100%] border-b-[3px] border-[#2e7a34] lg:mt-[6px] lg:ml-[129px] lg:block"
             />
 
-            <p className="mt-[16px] text-[22px] leading-[29px] text-[#1b1f1b] lg:absolute lg:left-[105px] lg:top-[400px] lg:mt-0 lg:w-[420px]">
+            <p className="mt-[16px] text-[22px] leading-[29px] text-[#1b1f1b] lg:ml-[9px] lg:mt-[20px] lg:w-[420px]">
               <span className="block">Find quick answers to the most</span>
               <span className="block">common questions about</span>
               <span className="block">our tissues, products, and services.</span>
@@ -194,124 +201,127 @@ export default function Faq() {
           </div>
         </div>
 
-        {PRODUCT_IMAGE && (
-          <div className="absolute left-0 top-[510px] hidden h-[410px] w-[600px] lg:block">
-            <img src={PRODUCT_IMAGE} alt="" className="h-full w-full object-contain object-left-bottom" />
-          </div>
-        )}
+        <div className="relative z-10 lg:w-[1044px] lg:shrink-0 lg:pb-[31px] lg:pt-[150px]">
+          <div
+            role="list"
+            className="relative flex flex-col gap-[15px] rounded-[40px] border-[1.5px] border-[#e7e5df] bg-[linear-gradient(180deg,#f9f8f4,#f6f4ef)] p-[16px] shadow-[0_14px_40px_rgba(70,80,60,0.12)] lg:rounded-[56px] lg:px-[20px] lg:pb-[26px] lg:pt-[24px]"
+          >
+            {faqs.map((item, i) => {
+              const isOpen = i === openIndex;
+              const { Icon } = item;
+              const buttonId = `${baseId}-q-${i}`;
+              const panelId = `${baseId}-a-${i}`;
 
-        <div
-          role="list"
-          className="relative flex flex-col gap-[15px] rounded-[40px] border-[1.5px] border-[#e7e5df] bg-[linear-gradient(180deg,#f9f8f4,#f6f4ef)] p-[16px] shadow-[0_14px_40px_rgba(70,80,60,0.12)] lg:absolute lg:left-[566px] lg:top-[150px] lg:w-[1044px] lg:rounded-[56px] lg:px-[20px] lg:pb-[26px] lg:pt-[24px]"
-        >
-          {faqs.map((item, i) => {
-            const isOpen = i === openIndex;
-            const { Icon } = item;
-
-            return (
-              <div
-                key={item.q}
-                role="listitem"
-                className={`relative overflow-hidden border-[1.5px] transition-[border-radius,margin,border-color] ${EASE} ${
-                  isOpen
-                    ? "mb-[3px] rounded-[30px] border-[#e0ebda] lg:rounded-[40px]"
-                    : "rounded-[33px] border-[#cfd3cb] lg:mx-[3px]"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-0 bg-[#f8f6f1] transition-opacity ${EASE} ${isOpen ? "opacity-0" : "opacity-100"}`}
-                />
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-0 bg-[linear-gradient(90deg,#e4eedd,#dbe9d4)] transition-opacity ${EASE} ${isOpen ? "opacity-100" : "opacity-0"}`}
-                />
-
-                <span
-                  aria-hidden="true"
-                  className={`absolute grid place-items-center rounded-full text-[#1b4d36] transition-all ${EASE} ${
-                    isOpen
-                      ? "left-[20px] top-[24px] h-[56px] w-[56px] translate-y-0 bg-[#cfe0c8] lg:left-[24px] lg:top-[27px] lg:h-[80px] lg:w-[80px]"
-                      : "left-[14px] top-1/2 h-[48px] w-[48px] -translate-y-1/2 bg-[#e1ebda] lg:left-[27px] lg:h-[64px] lg:w-[64px]"
-                  }`}
-                >
-                  <Icon
-                    className={`transition-all ${EASE} ${
-                      isOpen ? "h-[28px] w-[28px] lg:h-[40px] lg:w-[40px]" : "h-[24px] w-[24px] lg:h-[31px] lg:w-[31px]"
-                    }`}
-                  />
-                </span>
-
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => toggle(i)}
-                  className={`relative block w-full cursor-pointer text-left font-bold tracking-[-0.005em] text-[#14231a] transition-[padding,line-height] ${EASE} ${
-                    isOpen
-                      ? "pb-0 pl-[92px] pr-[80px] pt-[24px] text-[22px] leading-[30px] lg:pl-[134px] lg:pt-[28px] lg:text-[27px] lg:leading-[36px]"
-                      : "py-[12px] pl-[84px] pr-[60px] text-[20px] leading-[28px] lg:py-[17.5px] lg:pl-[131px] lg:text-[27px] lg:leading-[28px]"
-                  }`}
-                >
-                  {item.q}
-                </button>
-
+              return (
                 <div
-                  aria-hidden={!isOpen}
-                  className={`relative grid transition-[grid-template-rows,opacity,visibility] ${EASE} ${
-                    isOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+                  key={item.q}
+                  role="listitem"
+                  className={`relative overflow-hidden border-[1.5px] transition-[border-radius,margin,border-color] ${EASE} ${
+                    isOpen
+                      ? "mb-[3px] rounded-[30px] border-[#e0ebda] lg:rounded-[40px]"
+                      : "rounded-[33px] border-[#cfd3cb] hover:border-[#a9bba3] lg:mx-[3px]"
                   }`}
                 >
-                  <div className="min-h-0 overflow-hidden">
-                    <p
-                      className={`pb-[24px] pl-[92px] pr-[56px] pt-[14px] text-[19px] leading-[27px] text-[#2a3a2d] transition-transform ${EASE} lg:pb-[28px] lg:pl-[134px] lg:pr-[200px] lg:pt-[16px] lg:text-[22.5px] lg:leading-[29px] ${
-                        isOpen ? "translate-y-0" : "-translate-y-[10px]"
-                      }`}
-                    >
-                      {item.a}
-                    </p>
-                  </div>
-                </div>
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 bg-[#f8f6f1] transition-opacity ${EASE} ${isOpen ? "opacity-0" : "opacity-100"}`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 bg-[linear-gradient(90deg,#e4eedd,#dbe9d4)] transition-opacity ${EASE} ${isOpen ? "opacity-100" : "opacity-0"}`}
+                  />
 
-                <Chevron open={isOpen} />
-
-                {CARD_IMAGE && (
-                  <div
-                    className={`absolute bottom-0 right-0 hidden h-[131px] w-[239px] overflow-hidden rounded-tl-[130px] transition-[opacity,transform] ${EASE} lg:block ${
-                      isOpen ? "translate-y-0 opacity-100" : "translate-y-[40px] opacity-0"
+                  <span
+                    aria-hidden="true"
+                    className={`absolute grid place-items-center rounded-full text-[#1b4d36] transition-all ${EASE} ${
+                      isOpen
+                        ? "left-[20px] top-[24px] h-[56px] w-[56px] translate-y-0 bg-[#cfe0c8] lg:left-[24px] lg:top-[27px] lg:h-[80px] lg:w-[80px]"
+                        : "left-[14px] top-1/2 h-[48px] w-[48px] -translate-y-1/2 bg-[#e1ebda] lg:left-[27px] lg:h-[64px] lg:w-[64px]"
                     }`}
                   >
-                    <img src={CARD_IMAGE} alt="" className="h-full w-full object-cover" />
+                    <Icon
+                      className={`transition-all ${EASE} ${
+                        isOpen ? "h-[30px] w-[30px] lg:h-[44px] lg:w-[44px]" : "h-[26px] w-[26px] lg:h-[35px] lg:w-[35px]"
+                      }`}
+                    />
+                  </span>
+
+                  <button
+                    id={buttonId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggle(i)}
+                    className={`relative block w-full cursor-pointer appearance-none rounded-[inherit] border-0 bg-transparent text-left font-bold tracking-[-0.005em] text-[#14231a] outline-none transition-[padding,line-height] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1d5338] ${EASE} ${
+                      isOpen
+                        ? "pb-0 pl-[92px] pr-[80px] pt-[24px] text-[22px] leading-[30px] lg:pl-[134px] lg:pt-[28px] lg:text-[27px] lg:leading-[36px]"
+                        : "py-[16px] pl-[84px] pr-[60px] text-[20px] leading-[28px] lg:py-[25px] lg:pl-[131px] lg:text-[27px] lg:leading-[28px]"
+                    }`}
+                  >
+                    {item.q}
+                  </button>
+
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    aria-hidden={!isOpen}
+                    className={`relative grid transition-[grid-template-rows,opacity,visibility] ${EASE} ${
+                      isOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <p
+                        className={`text-pretty pb-[24px] pl-[92px] pr-[56px] pt-[14px] text-[19px] leading-[27px] text-[#2a3a2d] transition-transform ${EASE} lg:pb-[28px] lg:pl-[134px] lg:pr-[190px] lg:pt-[16px] lg:text-[22px] lg:leading-[29px] ${
+                          isOpen ? "translate-y-0" : "-translate-y-[10px]"
+                        }`}
+                      >
+                        {item.a}
+                      </p>
+                    </div>
                   </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
 
-        <div className="relative flex flex-wrap items-center gap-[20px] rounded-[57px] bg-[#faf8f4]/90 p-[20px] shadow-[0_10px_34px_rgba(70,80,60,0.1)] lg:absolute lg:left-[727px] lg:top-[752px] lg:h-[114px] lg:w-[820px] lg:flex-nowrap lg:gap-0 lg:p-0 lg:pl-[44px]">
-          <span
-            aria-hidden="true"
-            className="grid h-[78px] w-[78px] shrink-0 place-items-center rounded-full bg-[#176239] text-white"
-          >
-            <HeadsetIcon className="h-[38px] w-[38px]" />
-          </span>
+                  <Chevron open={isOpen} />
 
-          <div className="lg:ml-[29px] lg:w-[349px]">
-            <p className="text-[29px] font-bold leading-[36px] text-[#14231a]">Still have a question?</p>
-            <p className="text-[21px] leading-[28px] text-[#2a3a2d]">Our team is here to help you.</p>
+                  {CARD_IMAGE && (
+                    <div
+                      className={`absolute bottom-0 right-0 hidden h-[131px] w-[239px] overflow-hidden rounded-tl-[130px] transition-[opacity,transform] ${EASE} lg:block ${
+                        isOpen ? "translate-y-0 opacity-100" : "translate-y-[40px] opacity-0"
+                      }`}
+                    >
+                      <img src={CARD_IMAGE} alt="" className="h-full w-full object-cover" />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
-          <span aria-hidden="true" className="hidden h-[48px] w-[2px] shrink-0 bg-[#c9ccc5] lg:ml-0 lg:block" />
+          <div className="relative mt-[28px] flex flex-wrap items-center gap-[20px] rounded-[57px] bg-[#faf8f4]/90 p-[20px] shadow-[0_10px_34px_rgba(70,80,60,0.1)] lg:ml-[161px] lg:mt-[34px] lg:h-[114px] lg:w-[820px] lg:flex-nowrap lg:gap-0 lg:p-0 lg:pl-[44px]">
+            <span
+              aria-hidden="true"
+              className="grid h-[78px] w-[78px] shrink-0 place-items-center rounded-full bg-[#176239] text-white"
+            >
+              <HeadsetIcon className="h-[40px] w-[40px]" />
+            </span>
 
-          <a
-            href="#contact"
-            className="flex h-[54px] w-[220px] shrink-0 items-center justify-center gap-[12px] rounded-full bg-[#0e4d32] text-[22.5px] font-bold text-white transition-colors duration-200 hover:bg-[#0b3d28] lg:ml-[56px]"
-          >
-            Contact Us
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-[26px] w-[26px]">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </a>
+            <div className="lg:ml-[29px] lg:w-[349px]">
+              <p className="text-[29px] font-bold leading-[36px] text-[#14231a]">Still have a question?</p>
+              <p className="text-[21px] leading-[28px] text-[#2a3a2d]">Our team is here to help you.</p>
+            </div>
+
+            <span aria-hidden="true" className="hidden h-[48px] w-[2px] shrink-0 bg-[#c9ccc5] lg:block" />
+
+            <a
+              href="#contact"
+              className="flex h-[54px] w-[220px] shrink-0 items-center justify-center gap-[12px] rounded-full bg-[#0e4d32] text-[22.5px] font-bold text-white outline-none transition-colors duration-200 hover:bg-[#0b3d28] focus-visible:ring-2 focus-visible:ring-[#1d5338] focus-visible:ring-offset-2 lg:ml-[56px]"
+            >
+              Contact Us
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-[26px] w-[26px]">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
