@@ -86,7 +86,7 @@ export default function FeaturedProducts() {
                 <img
                   src={p.image}
                   alt={`${p.brand} ${p.name.join(" ")}`}
-                  className={`absolute h-auto max-h-[68%] object-contain drop-shadow-[0_0.9rem_0.8rem_rgb(90_50_40/0.25)] ${slots[i].img}`}
+                  className={`absolute h-auto max-h-[85%] object-contain scale-110 drop-shadow-[0_0.9rem_0.8rem_rgb(90_50_40/0.25)] ${slots[i].img}`}
                 />
 
                 <div
