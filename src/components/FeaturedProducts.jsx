@@ -9,7 +9,7 @@ const slots = [
   { img: "left-[8.9%] w-[20.4%] bottom-[16%]", label: "left-[12.4%] w-[12.2%]" },
   { img: "left-[32.7%] w-[19.5%] bottom-[18%]", label: "left-[35%] w-[13.9%]" },
   { img: "left-[53%] w-[19%] bottom-[22%]", label: "left-[56.3%] w-[14.5%]" },
-  { img: "left-[72.2%] w-[23.7%] bottom-[12%]", label: "left-[79.4%] w-[13.4%]" },
+  { img: "left-[76.2%] w-[23.7%] bottom-[18%]", label: "left-[79.4%] w-[13.4%]" },
 ];
 
 export default function FeaturedProducts() {
