@@ -41,19 +41,18 @@ export const hero = {
 // tone: "green" or "pink" (card colour). Images: transparent PNG recommended.
 export const categories = [
   { id: "facial", name: ["Facial", "Tissue"], icon: "facial", tone: "green", image: "/images/cat-facial_.webp" },
-  { id: "kitchen", name: ["Kitchen", "Towel"], icon: "roll", tone: "pink", image: "/images/cat-kitchen.png" },
-  { id: "napkins", name: ["Napkins"], icon: "layers", tone: "green", image: "/images/cat-napkins.png" },
-  { id: "toilet", name: ["Toilet", "Roll"], icon: "roll", tone: "pink", image: "/images/cat-toilet.png" },
-  { id: "multipurpose", name: ["Multipurpose", "Tissue"], icon: "layers", tone: "green", image: "/images/cat-multipurpose.png" },
-  { id: "specialty", name: ["Specialty", "Tissues"], icon: "pouch", tone: "pink", image: "/images/cat-specialty.png" },
+  { id: "kitchen", name: ["Kitchen", "Towel"], icon: "roll", tone: "pink", image: "/images/cat-kitchen_.png" },
+  { id: "napkins", name: ["Napkins"], icon: "layers", tone: "green", image: "/images/cat-napkins_.png" },
+  { id: "toilet", name: ["Toilet", "Roll"], icon: "roll", tone: "pink", image: "/images/cat-toilet_.png" },
+  { id: "multipurpose", name: ["Multipurpose", "Tissue"], icon: "layers", tone: "green", image: "/images/cat-multipurpose_.png" },
+  // { id: "specialty", name: ["Specialty", "Tissues"], icon: "pouch", tone: "pink", image: "/images/cat-specialty.png" },
 ];
 
-// Bestsellers carousel. Add more than 4 and the arrows will scroll through them.
 export const products = [
-  { brand: "PAPYRUS®", name: ["Facial Tissue"], image: "/images/product-facial.png" },
-  { brand: "PAPYRUS®", name: ["Kitchen Towel"], image: "/images/product-kitchen.png" },
-  { brand: "PAPYRUS®", name: ["Napkins"], image: "/images/product-napkins.png" },
-  { brand: "PAPYRUS®", name: ["Aluminium Foil", "72 mtr"], image: "/images/product-foil.png" },
+  { brand: "PAPYRUS®", name: ["Facial Tissue"], image: "/products/product-facial_.png" },
+  { brand: "PAPYRUS®", name: ["Kitchen Towel"], image: "/images/cat-kitchen_.png" },
+  { brand: "PAPYRUS®", name: ["Napkins"], image: "/images/cat-napkins_.png" },
+  { brand: "PAPYRUS®", name: ["Aluminium Foil", "72 mtr"], image: "/products/product-foil.png" },
 ];
 
 export const about = {

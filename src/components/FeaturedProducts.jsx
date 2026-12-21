@@ -6,7 +6,7 @@ import { products } from "@/data/home";
 
 // Product positions on the pedestal, in % of the stage (4 visible at a time).
 const slots = [
-  { img: "left-[8.9%] w-[20.4%] bottom-[27%]", label: "left-[12.4%] w-[12.2%]" },
+  { img: "left-[8.9%] w-[20.4%] bottom-[12%]", label: "left-[12.4%] w-[12.2%]" },
   { img: "left-[32.7%] w-[19.5%] bottom-[24%]", label: "left-[35%] w-[13.9%]" },
   { img: "left-[55.4%] w-[14%] bottom-[27%]", label: "left-[58.3%] w-[12.4%]" },
   { img: "left-[72.2%] w-[23.7%] bottom-[29.4%]", label: "left-[79.4%] w-[13.4%]" },
@@ -48,8 +48,6 @@ export default function FeaturedProducts() {
           {/* Fluid stage: starts after the text (gap) and stretches to the container's right edge */}
           <div className="relative h-[16.6rem] min-w-[49rem] lg:absolute lg:left-[15rem] lg:right-[1rem] lg:top-[0.8rem] lg:min-w-0">
             <div aria-hidden="true" className="absolute inset-0 rounded-t-[50%] bg-[linear-gradient(180deg,#fbd9cf_0%,#fce8e2_55%,rgb(253_240_236/0)_100%)] [border-radius:62%_38%_0_0/100%_100%_0_0]" />
-            <div aria-hidden="true" className="absolute bottom-0 left-0 h-[24%] w-full rounded-[50%/70%] bg-[#d9c8be] shadow-[0_0.6rem_1rem_-0.3rem_rgb(130_90_80/0.35)]" />
-            <div aria-hidden="true" className="terrazzo absolute bottom-[6%] left-0 h-[27%] w-full rounded-[50%/65%]" />
 
             {visible.map((p, i) => (
               <div key={`${p.image}-${i}`}>

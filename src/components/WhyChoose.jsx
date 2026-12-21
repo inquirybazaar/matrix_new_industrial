@@ -4,11 +4,11 @@ import { why } from "@/data/home";
 
 // Card placement on the green band (lg+), in rem.
 const placement = [
-  "lg:left-[21.5rem] lg:top-[3.8rem] lg:h-[14.5rem] lg:w-[6.5rem]",
-  "lg:left-[28.8rem] lg:top-[3.5rem] lg:h-[13.6rem] lg:w-[7.5rem]",
-  "lg:left-[37.1rem] lg:top-[1.6rem] lg:h-[15.6rem] lg:w-[7.5rem]",
-  "lg:left-[45.4rem] lg:top-[3.5rem] lg:h-[13.4rem] lg:w-[7.2rem]",
-  "lg:left-[53.4rem] lg:top-[3.3rem] lg:h-[14.2rem] lg:w-[6.9rem]",
+  "lg:left-[31.25%] lg:top-[3.8rem] lg:h-[14.5rem] lg:w-[12.2%]",
+  "lg:left-[44.05%] lg:top-[3.5rem] lg:h-[13.6rem] lg:w-[13.75%]",
+  "lg:left-[58.45%] lg:top-[1.6rem] lg:h-[15.6rem] lg:w-[13.75%]",
+  "lg:left-[72.8%] lg:top-[3.5rem] lg:h-[13.4rem] lg:w-[13.3%]",
+  "lg:left-[86.7%] lg:top-[3.3rem] lg:h-[14.2rem] lg:w-[12.8%]",
 ];
 
 const shapes = {
@@ -21,7 +21,7 @@ function Card({ item, index }) {
   const pink = item.tone === "pink";
   const id = `why-${index}`;
   return (
-    <li className={`relative mx-auto h-[12rem] w-[9rem] lg:absolute lg:mx-0 ${placement[index]}`}>
+    <li className={`relative mx-auto h-[12rem] w-[11rem] lg:absolute lg:mx-0 ${placement[index]}`}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full drop-shadow-[0_0.5rem_0.7rem_rgb(0_40_20/0.28)]" aria-hidden="true">
         <defs>
           <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
@@ -69,8 +69,8 @@ export default function WhyChoose() {
           <circle cx="655" cy="5" r="3.2" fill="#fff" />
         </svg>
 
-        <div className="relative mx-auto grid w-full max-w-[64rem] gap-12 px-5 py-20 lg:block lg:h-full lg:p-0">
-          <div className="lg:absolute lg:left-[4.5rem] lg:top-[4.6rem]">
+        <div className="relative grid w-full gap-12 px-5 py-20 lg:block lg:h-full lg:p-0">
+          <div className="lg:absolute lg:px-12 lg:top-[4.6rem]">
             <Eyebrow line="after" light className="!tracking-[0.16em]">{why.eyebrow}</Eyebrow>
             <h2 className="mt-[1rem] text-[1.9rem] font-extrabold leading-[1.2] tracking-tight">
               {why.title.map((l) => <span key={l} className="block">{l}</span>)}
