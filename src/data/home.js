@@ -62,11 +62,12 @@ export const about = {
   text: "Matrix Tissues is committed to delivering premium, hygienic and sustainable tissue products for homes, businesses and industries across India.",
   cta: { label: "Know More About Us", href: "#about" },
   image: "/ah_2.png",
-  stats: [
-    { icon: "building", value: "5+", label: "Years of Expertise", tone: "pink" },
-    { icon: "layers", value: "50+", label: "Product Variants", tone: "green" },
-    { icon: "users", value: "1000+", label: "Happy Clients", tone: "green" },
-  ],
+stats: [
+  { icon: "building", value: "5+", label: "Years of Expertise", tone: "pink" },
+  { icon: "layers", value: "50+", label: "Product Variants", tone: "green" },
+  { icon: "users", value: "1000+", label: "Happy Clients", tone: "green" },
+  { icon: "shield-check", value: "100%", label: "Quality Assurance", tone: "pink" },
+],
 };
 
 export const why = {
