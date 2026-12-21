@@ -80,11 +80,11 @@ export default function Categories() {
       <div className="relative mx-auto grid w-full max-w-full items-center gap-6 px-5 py-[2.5rem] lg:grid-cols-[15.5rem_minmax(0,1fr)_auto] lg:gap-0 lg:px-0 lg:py-[3rem]">
         {/* Heading */}
         <div className="lg:pl-[3rem]">
-          <p className="flex items-center gap-[0.55rem] text-[0.55rem] font-bold uppercase tracking-[0.18em]">
+          <p className="flex items-center gap-[0.55rem] text-[0.65rem] font-bold uppercase tracking-[0.18em]">
             <span aria-hidden="true" className="h-px w-[1.4rem] bg-coral" />
             Explore Our Range
           </p>
-          <h2 className="mt-[0.6rem] text-[1.6rem] font-bold leading-[1.08] tracking-tight">
+          <h2 className="mt-[0.6rem] text-[2.6rem] font-bold leading-[1.08] tracking-tight">
             Product<br />Categories
           </h2>
           <p className="mt-[0.7rem] max-w-[11rem] text-[0.7rem] font-medium leading-[1rem] text-muted">
