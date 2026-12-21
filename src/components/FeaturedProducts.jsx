@@ -26,7 +26,14 @@ export default function FeaturedProducts() {
     setOffset((o) => (o + d + products.length) % products.length);
 
   return (
-    <section id="featured" className="relative">
+<section id="featured" className="relative isolate overflow-hidden">
+  {/* FULL SECTION BACKGROUND */}
+  <img
+    src="/fp_bg.png"
+    alt=""
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
+  />
       <div className="relative mx-auto grid w-full max-w-full gap-6 px-5 py-10 lg:block lg:h-[17.6rem] lg:p-0">
 
         {/* LEFT CONTENT */}
@@ -73,13 +80,6 @@ export default function FeaturedProducts() {
         <div className="overflow-x-auto lg:overflow-visible">
           <div className="relative h-[16.6rem] min-w-[49rem] lg:absolute lg:left-[15rem] lg:right-[1rem] lg:top-[0.8rem] lg:min-w-0">
 
-            {/* NEW BACKGROUND IMAGE */}
-            <img
-              src="/fp_bg.png"
-              alt="fp_bg"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-            />
 
             {/* PRODUCT ITEMS */}
             {visible.map((p, i) => (
