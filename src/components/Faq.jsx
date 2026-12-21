@@ -5,8 +5,8 @@ import { useEffect, useId, useRef, useState } from "react";
 const DESIGN_WIDTH = 1672;
 const MOBILE_ZOOM = 0.8;
 
-const CARD_IMAGE = "";
-const PRODUCT_IMAGE = "";
+const CARD_IMAGE = "/industries/3.png";
+const PRODUCT_IMAGE = "/images/cat-kitchen_.png";
 
 const EASE = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
@@ -124,7 +124,7 @@ function Chevron({ open }) {
   return (
     <span
       aria-hidden="true"
-      className={`pointer-events-none absolute block h-[13px] w-[13px] border-b-[2.5px] border-r-[2.5px] border-[#14231a] transition-all ${EASE} ${
+      className={`pointer-events-none absolute z-30 block h-[13px] w-[13px] border-b-[2.5px] border-r-[2.5px] border-[#14231a] transition-all ${EASE} ${
         open
           ? "right-[24px] top-[32px] translate-y-0 rotate-[225deg] lg:right-[38px] lg:top-[28px]"
           : "right-[26px] top-1/2 -translate-y-[70%] rotate-45 lg:right-[36px]"
@@ -149,7 +149,9 @@ export default function Faq() {
     return () => observer.disconnect();
   }, []);
 
-  const toggle = (i) => setOpenIndex((cur) => (cur === i ? null : i));
+const toggle = (i) => {
+  setOpenIndex((cur) => (cur === i ? null : i));
+};
 
   return (
     <section ref={sectionRef} id="faq" className="relative overflow-hidden bg-[#f7f4ef]">
@@ -181,7 +183,7 @@ export default function Faq() {
 
             <h2
               style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-              className="mt-[16px] text-[56px] font-bold leading-[56px] tracking-[-0.01em] text-[#0b0b0b] lg:mt-[30px] lg:text-[80px] lg:leading-[76px]"
+              className="mt-[16px] text-[56px] font-bold leading-[56px] tracking-[-0.01em] text-[#0b0b0b] lg:mt-[30px] lg:text-[60px] lg:leading-[76px]"
             >
               <span className="block">Frequently</span>
               <span className="block">Asked</span>
@@ -201,7 +203,7 @@ export default function Faq() {
           </div>
         </div>
 
-        <div className="relative z-10 lg:w-[1044px] lg:shrink-0 lg:pb-[31px] lg:pt-[150px]">
+<div className="relative z-10 lg:w-[1044px] lg:shrink-0 lg:pb-[31px] lg:pt-[72px]">
           <div
             role="list"
             className="relative flex flex-col gap-[15px] rounded-[40px] border-[1.5px] border-[#e7e5df] bg-[linear-gradient(180deg,#f9f8f4,#f6f4ef)] p-[16px] shadow-[0_14px_40px_rgba(70,80,60,0.12)] lg:rounded-[56px] lg:px-[20px] lg:pb-[26px] lg:pt-[24px]"
@@ -246,21 +248,25 @@ export default function Faq() {
                     />
                   </span>
 
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => toggle(i)}
-                    className={`relative block w-full cursor-pointer appearance-none rounded-[inherit] border-0 bg-transparent text-left font-bold tracking-[-0.005em] text-[#14231a] outline-none transition-[padding,line-height] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1d5338] ${EASE} ${
-                      isOpen
-                        ? "pb-0 pl-[92px] pr-[80px] pt-[24px] text-[22px] leading-[30px] lg:pl-[134px] lg:pt-[28px] lg:text-[27px] lg:leading-[36px]"
-                        : "py-[16px] pl-[84px] pr-[60px] text-[20px] leading-[28px] lg:py-[25px] lg:pl-[131px] lg:text-[27px] lg:leading-[28px]"
-                    }`}
-                  >
-                    {item.q}
-                  </button>
-
+     <button
+  id={buttonId}
+  type="button"
+  aria-expanded={isOpen}
+  aria-controls={panelId}
+  onClick={() => toggle(i)}
+  style={{
+    outline: "none",
+    boxShadow: "none",
+    WebkitTapHighlightColor: "transparent",
+  }}
+  className={`relative z-20 block w-full cursor-pointer appearance-none rounded-[inherit] border-0 bg-transparent text-left font-bold tracking-[-0.005em] text-[#14231a] focus:outline-none focus-visible:outline-none transition-[padding,line-height] ${EASE} ${
+    isOpen
+      ? "pb-0 pl-[92px] pr-[80px] pt-[24px] text-[22px] leading-[30px] lg:pl-[134px] lg:pt-[28px] lg:text-[27px] lg:leading-[36px]"
+      : "py-[16px] pl-[84px] pr-[60px] text-[20px] leading-[28px] lg:py-[25px] lg:pl-[131px] lg:text-[27px] lg:leading-[28px]"
+  }`}
+>
+  {item.q}
+</button>
                   <div
                     id={panelId}
                     role="region"

@@ -44,8 +44,9 @@ export const categories = [
   { id: "kitchen", name: ["Kitchen", "Towel"], icon: "roll", tone: "pink", image: "/images/cat-kitchen_.png" },
   { id: "napkins", name: ["Napkins"], icon: "layers", tone: "green", image: "/images/cat-napkins_.png" },
   { id: "toilet", name: ["Toilet", "Roll"], icon: "roll", tone: "pink", image: "/images/cat-toilet_.png" },
-  { id: "multipurpose", name: ["Multipurpose", "Tissue"], icon: "layers", tone: "green", image: "/images/cat-multipurpose_.png" },
-  // { id: "specialty", name: ["Specialty", "Tissues"], icon: "pouch", tone: "pink", image: "/images/cat-specialty.png" },
+  { id: "clingfilm", name: ["Cling film"], icon: "layers", tone: "green", image: "/images/cf.png" },
+   { id: "butterpaper", name: ["Butter Paper"], icon: "layers", tone: "green", image: "/images/butter_p.png" },
+    { id: "aluminium", name: ["Aluminium Foil"], icon: "layers", tone: "green", image: "/images/alu.png" },
 ];
 
 export const products = [

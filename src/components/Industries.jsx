@@ -210,7 +210,7 @@ export default function Industries() {
             <span className="block bg-[linear-gradient(95deg,#ee6657_0%,#f4877a_55%,#f8a99d_100%)] bg-clip-text pr-[12px] font-semibold italic leading-[70px] text-transparent">
               for every
             </span>
-            <span className="block bg-[linear-gradient(95deg,#ee6657_0%,#f4877a_55%,#f8a99d_100%)] bg-clip-text pr-[12px] text-[64px] font-semibold italic leading-[70px] text-transparent">
+            <span className="block bg-[linear-gradient(95deg,#ee6657_0%,#f4877a_55%,#f8a99d_100%)] bg-clip-text pr-[12px] text-[60px] font-semibold italic leading-[70px] text-transparent">
               environment
             </span>
           </h2>
