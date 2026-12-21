@@ -5,6 +5,7 @@ import Faq from "@/components/Faq";
 import FeaturedProducts from "@/components/FeaturedProducts";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import HowWeWork from "@/components/HowWeWork";
 import Industries from "@/components/Industries";
 import Navbar from "@/components/Navbar";
 import Reviews from "@/components/Reviews";
@@ -23,6 +24,7 @@ export default function Home() {
         <WhyChoose />
         <TissueTransition/>
         <CTA/>
+        <HowWeWork/>
         <Industries />
         <Reviews />
         <Faq />
