@@ -21,7 +21,7 @@ export default function FeaturedProducts() {
   return (
     <section id="featured" className="relative">
       {/* `relative` here makes the absolute children measure from this centered container */}
-      <div className="relative mx-auto grid w-full max-w-[64rem] gap-6 px-5 py-10 lg:block lg:h-[17.6rem] lg:p-0">
+      <div className="relative mx-auto grid w-full max-w-full gap-6 px-5 py-10 lg:block lg:h-[17.6rem] lg:p-0">
         <div className="relative z-10 lg:absolute lg:left-[3rem] lg:top-[3rem]">
           <p className="flex items-center gap-[0.55rem] text-[0.6rem] font-bold uppercase tracking-[0.18em]">
             <span aria-hidden="true" className="h-px w-[1.4rem] bg-coral" />

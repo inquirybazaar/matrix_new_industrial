@@ -49,7 +49,7 @@ export default function Categories() {
         className="pointer-events-none absolute -left-[4rem] bottom-[1rem] h-[7rem] w-[12rem] rounded-full bg-mint/60 blur-2xl"
       />
 
-      <div className="relative mx-auto grid w-full max-w-[64rem] items-center gap-6 px-5 py-[2.5rem] lg:grid-cols-[15.5rem_minmax(0,1fr)_auto] lg:gap-0 lg:px-0 lg:py-[3rem]">
+      <div className="relative mx-auto grid w-full max-w-full items-center gap-6 px-5 py-[2.5rem] lg:grid-cols-[15.5rem_minmax(0,1fr)_auto] lg:gap-0 lg:px-0 lg:py-[3rem]">
         {/* Heading */}
         <div className="lg:pl-[3rem]">
           <p className="flex items-center gap-[0.55rem] text-[0.55rem] font-bold uppercase tracking-[0.18em]">
