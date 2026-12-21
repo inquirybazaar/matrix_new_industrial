@@ -84,7 +84,7 @@ export default function Categories() {
             <span aria-hidden="true" className="h-px w-[1.4rem] bg-coral" />
             Explore Our Range
           </p>
-          <h2 className="mt-[0.6rem] text-[1.6rem] font-extrabold leading-[1.08] tracking-tight">
+          <h2 className="mt-[0.6rem] text-[1.6rem] font-bold leading-[1.08] tracking-tight">
             Product<br />Categories
           </h2>
           <p className="mt-[0.7rem] max-w-[11rem] text-[0.7rem] font-medium leading-[1rem] text-muted">

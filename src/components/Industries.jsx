@@ -1,136 +1,269 @@
 "use client";
 
-import { useRef, useState } from "react";
-import CtaButton from "@/components/CtaButton";
-import Icon from "@/components/Icon";
-import { industries } from "@/data/home";
+import { useEffect, useRef, useState } from "react";
 
-const PER_PAGE = 4;
+const DESIGN_WIDTH = 1672; // desktop artboard width in px
+const MOBILE_ZOOM = 0.8;
 
-const tints = {
-  peach: { bg: "#fbe3d8", fade: "251 227 216" },
-  teal: { bg: "#cfe6e3", fade: "207 230 227" },
-  sage: { bg: "#d8e6d8", fade: "216 230 216" },
-};
-const iconTone = { dining: "text-coral", office: "text-forest", hospital: "text-forest", retail: "text-coral", factory: "text-forest", school: "text-coral" };
+const cards = [
+  {
+    no: "01",
+    title: ["Hotels &", "Restaurants"],
+    text: ["Hygienic & premium tissue", "solutions for a superior", "guest experience."],
+    image: "/industries/1_.png",
+    dark: true,
+    bg: "bg-[#8a7a62]",
+    overlay:
+      "linear-gradient(90deg, rgb(36 69 48 / .95) 0%, rgb(40 74 52 / .92) 36%, rgb(40 74 52 / .4) 50%, rgb(40 74 52 / 0) 64%)",
+    box: "lg:left-[414px] lg:top-[65px] lg:w-[793px] lg:h-[471px]",
+    blurPos: "left-0 top-0 w-[390px] h-[275px] rounded-br-[38px]",
+    gradient: "linear-gradient(100deg, #000000 0%, #1c1c1c 50%, #4a4a4a 100%)",
+    numberPos: "left-[56px] top-[43px]",
+    titlePos: "left-[56px] top-[83px] text-[46px] leading-[43px]",
+    textPos: "left-[56px] top-[183px] text-[17px] leading-[21.5px]",
+  },
+  {
+    no: "02",
+    title: ["Hospitals &", "Healthcare"],
+    text: ["Safe, soft and", "hygienic tissues for", "a healthier environment."],
+    image: "/industries/2_.png",
+    dark: false,
+    bg: "bg-[#e4ebea]",
+    overlay:
+      "linear-gradient(90deg, rgb(240 243 242 / .96) 0%, rgb(240 243 242 / .85) 42%, rgb(240 243 242 / 0) 78%)",
+    box: "lg:left-[1222px] lg:top-[65px] lg:w-[423px] lg:h-[514px]",
+    blurPos: "left-0 top-0 w-[310px] h-[255px] rounded-br-[38px]",
+    gradient: "linear-gradient(100deg, #000000 0%, #1c1c1c 50%, #4a4a4a 100%)",
+    numberPos: "left-[56px] top-[42px]",
+    titlePos: "left-[56px] top-[85.5px] text-[36px] leading-[35px]",
+    textPos: "left-[56px] top-[167.5px] text-[16px] leading-[20.5px]",
+  },
+  {
+    no: "03",
+    title: ["Corporate", "Offices"],
+    text: ["Everyday hygiene", "and comfort for", "modern workplaces."],
+    image: "/industries/3.png",
+    dark: true,
+    bg: "bg-[#8fa398]",
+    overlay:
+      "linear-gradient(90deg, rgb(61 98 76 / .95) 0%, rgb(61 98 76 / .88) 34%, rgb(61 98 76 / .35) 52%, rgb(61 98 76 / 0) 68%)",
+    box: "lg:left-[389px] lg:top-[553px] lg:w-[483px] lg:h-[329px]",
+    blurPos: "left-0 top-0 w-[265px] h-[225px] rounded-br-[38px]",
+    gradient: "linear-gradient(100deg, #000000 0%, #1c1c1c 50%, #4a4a4a 100%)",
+    numberPos: "left-[40px] top-[22px]",
+    titlePos: "left-[40px] top-[63px] text-[35px] leading-[34px]",
+    textPos: "left-[40px] top-[141.5px] text-[15px] leading-[18.5px]",
+  },
+  {
+    no: "04",
+    title: ["Industrial &", "Manufacturing"],
+    text: ["Reliable tissue solutions", "for large-scale and", "workforce use."],
+    image: "/industries/4_.png",
+    dark: false,
+    bg: "bg-[#d9d9d4]",
+    blob: true, // pink wave at the bottom-right of this card
+    overlay:
+      "linear-gradient(90deg, rgb(250 238 233 / 0) 36%, rgb(250 238 233 / .93) 62%, rgb(250 238 233) 100%)",
+    box: "lg:left-[1111px] lg:top-[598px] lg:w-[534px] lg:h-[284px]",
+    blurPos: "right-0 top-0 w-[264px] h-[225px] rounded-bl-[38px]",
+    gradient: "linear-gradient(100deg, #000000 0%, #1c1c1c 50%, #4a4a4a 100%)",
+    numberPos: "left-[306px] top-[20px]",
+    titlePos: "left-[300px] top-[60.5px] text-[29px] leading-[31px]",
+    textPos: "left-[300px] top-[138px] text-[15.5px] leading-[20px]",
+  },
+];
 
-// Every page shows a full set of 4 (the last page slides back so it is never short).
-const items = industries.items;
-const pageStarts = Array.from(
-  { length: Math.ceil(items.length / PER_PAGE) },
-  (_, p) => Math.max(0, Math.min(p * PER_PAGE, items.length - PER_PAGE))
-);
-
-function Arrow({ dir, ...props }) {
-  return (
-    <button
-      type="button"
-      aria-label={dir === "prev" ? "Previous industries" : "Next industries"}
-      className="grid h-[2rem] w-[2rem] place-items-center rounded-full bg-white text-forest shadow-[0_0.2rem_0.5rem_rgb(0_0_0/0.2)] transition hover:bg-coral hover:text-white disabled:pointer-events-none disabled:opacity-40"
-      {...props}
-    >
-      <svg viewBox="0 0 24 24" className="h-[1rem] w-[1rem]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d={dir === "prev" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
-      </svg>
-    </button>
-  );
-}
-
-function IndustryCard({ item }) {
-  const t = tints[item.tint];
+function IndustryCard({ card }) {
   return (
     <a
       href="#contact"
-      className="group relative block h-[14rem] w-full -skew-x-[16deg] overflow-hidden rounded-[1.5rem] shadow-[0_0.5rem_0.9rem_-0.5rem_rgb(60_70_60/0.4)] lg:w-[9.6rem]"
-      style={{ background: t.bg }}
+      aria-label={card.title.join(" ")}
+      className={`group relative block h-[340px] w-full overflow-hidden rounded-[38px] lg:absolute ${card.bg} ${card.box}`}
     >
-      <span className="absolute inset-0 skew-x-[16deg]">
-        {/* IMAGE SLOT */}
-        <img src={item.image} alt={item.name.join(" ")} className="absolute -inset-x-[2rem] top-0 h-[9.6rem] w-[calc(100%+4rem)] max-w-none object-cover transition-transform duration-500 group-hover:scale-105" />
-        <span aria-hidden="true" className="absolute -inset-x-[2rem] top-[5.2rem] h-[4.8rem]" style={{ background: `linear-gradient(180deg, rgb(${t.fade} / 0), rgb(${t.fade} / 1))` }} />
-        <span className="absolute inset-x-0 top-[7.8rem] flex justify-center">
-          <span className="grid h-[2.6rem] w-[2.6rem] place-items-center rounded-full bg-white shadow-[0_0.2rem_0.5rem_rgb(0_0_0/0.2)]">
-            <Icon name={item.icon} className={`h-[1.4rem] w-[1.4rem] ${iconTone[item.icon]}`} strokeWidth={1.5} />
-          </span>
-        </span>
-        <span className="absolute inset-x-0 bottom-[0.9rem] text-center text-[0.7rem] font-bold leading-[0.9rem]">
-          {item.name.map((l) => <span key={l} className="block">{l}</span>)}
-        </span>
+      <img
+        src={card.image}
+        alt=""
+        onError={(e) => (e.currentTarget.style.display = "none")}
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+      {/* <span aria-hidden="true" className="absolute inset-0" style={{ background: card.overlay }} /> */}
+
+      {card.blob && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 534 284"
+          preserveAspectRatio="none"
+          className="absolute inset-0 h-full w-full"
+        >
+          <path d="M309 284 C 382 284, 404 268, 432 238 C 470 198, 500 190, 534 187 L534 284 Z" fill="#f6a393" />
+        </svg>
+      )}
+
+      {/* backdrop blur panel behind the text */}
+      <span
+        aria-hidden="true"
+        className={`absolute backdrop-blur-[6px] bg-white/30 ${card.blurPos}`}
+      />
+
+      {/* "01 ———" */}
+      <span
+        style={{ backgroundImage: card.gradient }}
+        className={`absolute flex h-[34px] items-center gap-[17px] bg-clip-text text-[28px] font-semibold text-transparent ${card.numberPos}`}
+      >
+        {card.no}
+        <span aria-hidden="true" className="block h-[1.6px] w-[50px]" style={{ backgroundImage: card.gradient }} />
       </span>
+
+      <h3
+        style={{ backgroundImage: card.gradient }}
+        className={`absolute bg-clip-text font-bold tracking-[-0.005em] text-transparent ${card.titlePos}`}
+      >
+        {card.title.map((line) => (
+          <span key={line} className="block whitespace-nowrap">{line}</span>
+        ))}
+      </h3>
+
+      <p
+        style={{ backgroundImage: card.gradient }}
+        className={`absolute bg-clip-text font-semibold text-transparent ${card.textPos}`}
+      >
+        {card.text.map((line) => (
+          <span key={line} className="block whitespace-nowrap">{line}</span>
+        ))}
+      </p>
     </a>
   );
 }
 
+function StatTile() {
+  return (
+    <div className="relative h-[320px] w-full overflow-hidden rounded-[38px] bg-[linear-gradient(170deg,#7ba684_0%,#6a9373_55%,#5f8a69_100%)] text-white lg:absolute lg:left-[884px] lg:top-[541px] lg:h-[341px] lg:w-[216px]">
+      <span className="absolute left-[32px] top-[34px] text-[118px] font-bold leading-[118px]">4+</span>
+
+      <p className="absolute left-[47px] top-[149.5px] text-[29px] font-semibold leading-[31px]">
+        <span className="block">Key</span>
+        <span className="block">Industries</span>
+        <span className="block">Served</span>
+      </p>
+
+      <span
+        aria-hidden="true"
+        className="absolute left-[47px] top-[264px] block h-[1.6px] w-[134px] bg-[linear-gradient(90deg,rgb(255_255_255/.75),rgb(255_255_255/.08))]"
+      />
+
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="absolute left-[46px] top-[281px] h-[36px] w-[36px]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+        <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+        <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+      </svg>
+    </div>
+  );
+}
+
 export default function Industries() {
-  const viewport = useRef(null);
-  const [page, setPage] = useState(0);
-  const pages = pageStarts.length;
+  const sectionRef = useRef(null);
+  const [zoom, setZoom] = useState(MOBILE_ZOOM);
 
-  const goTo = (p) => {
-    const vp = viewport.current;
-    if (!vp) return;
-    const next = Math.max(0, Math.min(pages - 1, p));
-    vp.scrollTo({ left: next * vp.clientWidth, behavior: "smooth" });
-  };
-
-  const onScroll = () => {
-    const vp = viewport.current;
-    if (vp) setPage(Math.round(vp.scrollLeft / vp.clientWidth));
-  };
+  // Every size in this file is written in plain px at the 1672px design width.
+  // This one value scales the whole thing: 0.8 on mobile, fit-to-width on desktop.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const update = () => setZoom(desktop.matches ? section.clientWidth / DESIGN_WIDTH : MOBILE_ZOOM);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="industries" className="relative mt-[1.5rem] lg:h-[21rem]">
-      <div className="mx-auto grid w-full max-w-[64rem] gap-8 px-5 py-12 lg:h-full lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-center lg:gap-0 lg:px-0 lg:py-[2rem]">
-        <div className="lg:pl-[3rem]">
-          <p className="flex items-center gap-[0.55rem] text-[0.58rem] font-bold uppercase tracking-[0.16em]">
-            <span aria-hidden="true" className="h-px w-[1.4rem] bg-coral" />
-            {industries.eyebrow}
+    <section ref={sectionRef} id="industries" className="relative bg-[#fcf7f3]">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');`}</style>
+
+      <div
+        style={{ zoom }}
+        className="relative flex flex-col gap-[25px] px-[25px] py-[60px] lg:block lg:h-[941px] lg:w-[1672px] lg:p-0"
+      >
+        {/* ───────── Left column ───────── */}
+        <div className="flex flex-col items-start gap-[25px] lg:contents">
+          {/* eyebrow */}
+          <p className="flex h-[32px] items-center gap-[26px] text-[21px] font-bold uppercase tracking-[0.07em] text-[#1f4d37] lg:absolute lg:left-[45px] lg:top-[115px] lg:w-[340px]">
+            <span>
+              <span className="text-[#ea6652]">02 /</span> Industries
+            </span>
+            <span aria-hidden="true" className="block h-[1.6px] w-[96px] bg-[#2b5a41]" />
           </p>
-          <h2 className="mt-[1.3rem] text-[1.45rem] font-extrabold leading-[1.75rem] tracking-tight lg:ml-[1rem]">
-            {industries.title.map((l) => <span key={l} className="block">{l}</span>)}
+
+          {/* heading */}
+          <h2 className="text-[74px] tracking-[-0.015em] lg:absolute lg:left-[38px] lg:top-[205px] lg:w-[380px]">
+            <span className="block font-bold leading-[77px] text-[#1f4d37]">Tissue</span>
+            <span className="block font-bold leading-[77px] text-[#1f4d37]">solutions</span>
+            <span className="block bg-[linear-gradient(95deg,#ee6657_0%,#f4877a_55%,#f8a99d_100%)] bg-clip-text pr-[12px] font-semibold italic leading-[70px] text-transparent">
+              for every
+            </span>
+            <span className="block bg-[linear-gradient(95deg,#ee6657_0%,#f4877a_55%,#f8a99d_100%)] bg-clip-text pr-[12px] text-[64px] font-semibold italic leading-[70px] text-transparent">
+              environment
+            </span>
           </h2>
-          <p className="mt-[0.9rem] max-w-[13.5rem] text-[0.72rem] font-medium leading-[1.1rem] text-muted lg:ml-[1rem]">{industries.text}</p>
-          <CtaButton href={industries.cta.href} className="mt-[1.3rem] lg:ml-[0.8rem] !text-[0.7rem]">{industries.cta.label}</CtaButton>
-        </div>
 
-        <div className="min-w-0">
-          {/* Each page = exactly one viewport wide, so the next page never peeks in */}
-          <div
-            ref={viewport}
-            onScroll={onScroll}
-            className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          {/* swoosh underline (desktop only) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 300 45"
+            className="hidden h-[45px] lg:absolute lg:left-[55px] lg:top-[500px] lg:block lg:w-[300px]"
           >
-            {pageStarts.map((start, p) => (
-              <div
-                key={p}
-                className="grid w-full shrink-0 snap-start grid-cols-2 gap-x-[0.9rem] gap-y-[1.2rem] px-5 py-3 lg:flex lg:justify-center lg:gap-[0.5rem] lg:px-[2.4rem]"
-              >
-                {items.slice(start, start + PER_PAGE).map((item) => (
-                  <IndustryCard key={`${p}-${item.image}`} item={item} />
-                ))}
-              </div>
-            ))}
-          </div>
+            <defs>
+              <linearGradient id="ind-swoosh" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="#ee6657" />
+                <stop offset="1" stopColor="#f6a89c" stopOpacity=".35" />
+              </linearGradient>
+            </defs>
+            <path d="M0 42 C 75 14, 195 5, 298 9 C 200 11, 90 22, 0 42 Z" fill="url(#ind-swoosh)" />
+          </svg>
 
-          {/* Controls */}
-          <div className="mt-[0.4rem] flex items-center justify-center gap-[0.9rem] lg:justify-end lg:pr-[2.4rem]">
-            <Arrow dir="prev" onClick={() => goTo(page - 1)} disabled={page === 0} />
-            <div className="flex gap-[0.4rem]" role="tablist" aria-label="Industry pages">
-              {pageStarts.map((_, p) => (
-                <button
-                  key={p}
-                  type="button"
-                  role="tab"
-                  aria-selected={p === page}
-                  aria-label={`Page ${p + 1}`}
-                  onClick={() => goTo(p)}
-                  className={`h-[0.5rem] rounded-full transition-all ${p === page ? "w-[1.4rem] bg-coral" : "w-[0.5rem] bg-coral/30"}`}
-                />
-              ))}
-            </div>
-            <Arrow dir="next" onClick={() => goTo(page + 1)} disabled={page === pages - 1} />
-          </div>
+          {/* paragraph */}
+          <p className="text-[21px] font-medium leading-[27.5px] text-[#34393a] lg:absolute lg:left-[45px] lg:top-[577px] lg:w-[340px]">
+            <span className="block lg:whitespace-nowrap">Premium, hygienic and reliable</span>
+            <span className="block lg:whitespace-nowrap">tissue products designed to meet</span>
+            <span className="block lg:whitespace-nowrap">the needs of diverse industries.</span>
+          </p>
+
+          {/* button */}
+          <a
+            href="#contact"
+            className="inline-flex h-[55px] items-center justify-between rounded-[3px] bg-[#285b3f] px-[25px] text-[17.5px] font-semibold text-white transition-colors hover:bg-[#ea6652] lg:absolute lg:left-[45px] lg:top-[707px] lg:w-[296px]"
+          >
+            <span className="whitespace-nowrap">Explore Industry Solutions</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="ml-[14px] h-[22px] w-[22px]"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
         </div>
+
+        {/* ───────── Right collage ───────── */}
+        <IndustryCard card={cards[0]} />
+        <IndustryCard card={cards[1]} />
+        <IndustryCard card={cards[2]} />
+        <StatTile />
+        <IndustryCard card={cards[3]} />
       </div>
     </section>
   );

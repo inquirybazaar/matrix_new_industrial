@@ -33,7 +33,7 @@ function Card({ item, index }) {
       </svg>
       <div className="relative flex h-full flex-col items-center justify-center px-[0.9rem] py-[0.6rem] text-center text-ink">
         <Icon name={item.icon} className={`h-[2.6rem] w-[2.6rem] ${pink ? "text-coral" : "text-forest"}`} strokeWidth={1.3} />
-        <h3 className="mt-[0.8rem] text-[0.8rem] font-extrabold leading-[1rem]">
+        <h3 className="mt-[0.8rem] text-[0.8rem] font-bold leading-[1rem]">
           {item.title.map((l) => <span key={l} className="block">{l}</span>)}
         </h3>
         <p className="mt-[0.6rem] text-[0.62rem] font-medium leading-[0.88rem]">{item.text}</p>
@@ -72,7 +72,7 @@ export default function WhyChoose() {
         <div className="relative grid w-full gap-12 px-5 py-20 lg:block lg:h-full lg:p-0">
           <div className="lg:absolute lg:px-12 lg:top-[4.6rem]">
             <Eyebrow line="after" light className="!tracking-[0.16em]">{why.eyebrow}</Eyebrow>
-            <h2 className="mt-[1rem] text-[1.9rem] font-extrabold leading-[1.2] tracking-tight">
+            <h2 className="mt-[1rem] text-[1.9rem] font-bold leading-[1.2] tracking-tight">
               {why.title.map((l) => <span key={l} className="block">{l}</span>)}
             </h2>
             <p className="mt-[1rem] max-w-[14.5rem] text-[0.8rem] font-medium leading-[1.2rem]">{why.text}</p>

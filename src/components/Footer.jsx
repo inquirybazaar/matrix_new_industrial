@@ -21,7 +21,7 @@ export default function Footer() {
             <path d="M0 30C60 20 110 50 170 80H0Z" fill="#fff" opacity="0.08" />
           </svg>
           <div className="relative lg:w-[16.4rem] lg:shrink-0">
-            <h2 className="text-[1.25rem] font-extrabold leading-[1.3rem] tracking-tight">{connect.title}</h2>
+            <h2 className="text-[1.25rem] font-bold leading-[1.3rem] tracking-tight">{connect.title}</h2>
             <p className="mt-[0.2rem] max-w-[14.5rem] text-[0.53rem] font-medium leading-[0.7rem] text-white/90">{connect.text}</p>
           </div>
           <span aria-hidden="true" className="relative mx-[1.7rem] hidden h-[2.4rem] w-px bg-white/50 lg:block" />

@@ -29,7 +29,7 @@ export default function About() {
         {/* Text */}
         <div className="min-w-0 flex-1 lg:ml-[2.2rem] lg:max-w-[48rem] lg:pr-[2rem]">
           <Eyebrow line="after" className="!tracking-[0.14em] ml-[0.2rem]">{about.eyebrow}</Eyebrow>
-          <h2 className="mt-[0.8rem] text-[1.5rem] font-extrabold leading-[1.8rem] tracking-tight">
+          <h2 className="mt-[0.8rem] text-[1.5rem] font-bold leading-[1.8rem] tracking-tight">
             {about.title.map((l) => <span key={l} className="block">{l}</span>)}
           </h2>
           <p className="mt-[0.9rem] text-[0.7rem] font-medium leading-[1.1rem] text-muted">{about.text}</p>

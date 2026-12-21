@@ -27,7 +27,7 @@ export default function FeaturedProducts() {
             <span aria-hidden="true" className="h-px w-[1.4rem] bg-coral" />
             Our Bestsellers
           </p>
-          <h2 className="mt-[0.8rem] text-[1.8rem] font-extrabold leading-[1.2] tracking-tight">
+          <h2 className="mt-[0.8rem] text-[1.8rem] font-bold leading-[1.2] tracking-tight">
             Featured<br />Products
           </h2>
           <p className="mt-[0.8rem] max-w-[9.5rem] text-[0.75rem] font-medium leading-[1.1rem] text-muted">
