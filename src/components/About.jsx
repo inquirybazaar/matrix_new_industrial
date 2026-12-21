@@ -55,7 +55,7 @@ export default function About() {
               {about.eyebrow}
             </Eyebrow>
 
-            <h2 className="mt-[0.8rem] text-[1.8rem] font-bold leading-[2.2rem] tracking-tight lg:text-[2.2rem] lg:leading-[2.7rem]">
+            <h2 className="mt-[0.8rem] text-[1.2rem] font-bold leading-[2.2rem] tracking-tight lg:text-[1.8rem] lg:leading-[2.7rem]">
               {about.title.map((l) => (
                 <span key={l} className="block">
                   {l}
