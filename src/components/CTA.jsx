@@ -9,7 +9,7 @@ export default function CTA({
   primary = { label: "Request a Quote", href: "#contact" },
   secondary = { label: "Browse Products", href: "#featured" },
   points = ["Free samples", "Bulk pricing", "Fast delivery"],
-  images = ["/images/cta/cta-1.jpg", "/images/cta/cta-2.jpg"], // your two illustration images
+  images = ["/cta_1.png", "/cta_2.png"], 
 }) {
   return (
     <section id="cta" className=" py-[2.5rem] lg:py-[3rem]">
@@ -30,7 +30,7 @@ export default function CTA({
         {/* Image card 2 (bottom right) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-[4rem] right-[4rem] h-[14rem] w-[8rem] -skew-x-[10deg] overflow-hidden rounded-[1.8rem] bg-[linear-gradient(160deg,#dcead7,#b9d3b3)] opacity-80 lg:right-[13rem] lg:h-[17rem] lg:w-[9rem]"
+          className="pointer-events-none absolute -bottom-[4rem] right-[5rem] h-[14rem] w-[8rem] -skew-x-[10deg] overflow-hidden rounded-[1.8rem] bg-[linear-gradient(160deg,#dcead7,#b9d3b3)] opacity-80 lg:right-[18rem] lg:h-[17rem] lg:w-[9rem]"
         >
           <img
             src={images[1]}
