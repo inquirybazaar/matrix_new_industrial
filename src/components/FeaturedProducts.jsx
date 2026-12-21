@@ -34,7 +34,7 @@ export default function FeaturedProducts() {
     aria-hidden="true"
     className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
   />
-      <div className="relative mx-auto grid w-full max-w-full gap-6 px-5 py-10 lg:block lg:h-[17.6rem] lg:p-0">
+      <div className="relative mx-auto grid w-full max-w-full gap-6 px-5 py-10 lg:block lg:h-[20.6rem] lg:p-0">
 
         {/* LEFT CONTENT */}
         <div className="relative z-10 lg:absolute lg:left-[3rem] lg:top-[3rem]">
