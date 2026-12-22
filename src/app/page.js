@@ -10,6 +10,7 @@ import HowWeWork from "@/components/HowWeWork";
 import Industries from "@/components/Industries";
 import Marquee from "@/components/Marquee";
 import Reviews from "@/components/Reviews";
+import SliderImageGap from "@/components/SliderImageGap";
 import Story from "@/components/Story";
 import TissueTransition from "@/components/TissueTransition";
 import WhyChoose from "@/components/WhyChoose";
@@ -26,8 +27,11 @@ export default function Home() {
         <WhyChoose />
         <Commitment/>
         <TissueTransition/>
-        <CTA/>
-        <HowWeWork/>
+        <div>
+          <div className="relative z-10"><CTA/></div>
+          <SliderImageGap />
+          <div className="relative z-10"><HowWeWork/></div>
+        </div>
         <Story/>
         <Industries />
         <Reviews />

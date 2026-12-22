@@ -24,7 +24,7 @@ export default function Navbar() {
         className="mx-auto flex h-[3.5rem] w-full max-w-[64rem] items-center justify-between px-5 lg:px-[4.5rem]"
       >
         <Link href="/" onClick={close} aria-label="Matrix Tissues home">
-          <Logo />
+        <img src="/logo.webp" alt="logo"  width={220} height={180}/>
         </Link>
 
         {/* DESKTOP NAVIGATION */}

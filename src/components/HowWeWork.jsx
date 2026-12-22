@@ -46,7 +46,13 @@ export default function HowWeWork({
   ],
 }) {
   return (
-    <section id="how-we-work" className="bg-[#fcf7f3] py-[1rem] lg:py-[2.5rem]">
+   <section
+  id="how-we-work"
+  className="relative isolate overflow-hidden bg-cover bg-center bg-no-repeat py-[1rem] lg:py-[2.5rem]"
+  style={{
+    backgroundImage: "url('/u_bg_.png')",
+  }}
+>
       <div className="mx-auto max-w-[72rem] px-[1.25rem]">
         {/* Heading + quote button */}
 <div className="flex flex-col gap-[1.5rem] lg:flex-row lg:items-center lg:justify-between">

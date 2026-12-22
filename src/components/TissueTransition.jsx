@@ -11,9 +11,8 @@ const defaultMessages = [
 
 // ---- scroll feel ----
 const SCROLL_PER_SCENE = 260; // vh of scrolling per message. Higher = slower
-const SMOOTHING = 0.08; //       lower = floatier, higher = tighter to the scroll
-
-// ---- layout constants (all in cqw = 1% of the stage width) ----
+const SMOOTHING = 0.12; //       lower = floatier, higher = tighter to the scroll
+const START_EARLY = 0.35; // fraction of the screen height. Higher = starts sooner
 const H = 20; // paper width = roll height
 const X0 = 7; // where the strip starts
 const X1 = 93; // where the strip ends
@@ -51,7 +50,7 @@ export default function TissueRollScroll({ messages = defaultMessages, eyebrow =
   const [progress, setProgress] = useState(0);
   const [reduced, setReduced] = useState(false);
   const N = messages.length;
-
+const bannerOpacity = 1 - smooth(clamp((progress * N) / 0.05));
   useEffect(() => {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const el = wrap.current;
@@ -59,12 +58,13 @@ export default function TissueRollScroll({ messages = defaultMessages, eyebrow =
     let current = 0;
     let raf = 0;
 
-    const readTarget = () => {
-      const rect = el.getBoundingClientRect();
-      const total = rect.height - window.innerHeight;
-      target = total > 0 ? clamp(-rect.top / total) : 0;
-    };
-
+   const readTarget = () => {
+  const rect = el.getBoundingClientRect();
+  const total = rect.height - window.innerHeight;
+  // never more than the space above the section, so it still starts at 0 on page load
+  const lead = Math.max(0, Math.min(window.innerHeight * START_EARLY, rect.top + window.scrollY));
+  target = total > 0 ? clamp((lead - rect.top) / (total + lead)) : 0;
+};
     const tick = () => {
       current += (target - current) * SMOOTHING;
       if (Math.abs(target - current) < 0.0002) current = target;
@@ -95,8 +95,8 @@ export default function TissueRollScroll({ messages = defaultMessages, eyebrow =
   const isLast = i === N - 1;
 
   // scene timeline
-  const appear = smooth(clamp(tt / 0.1)); //          roll fades/scales in
-  const move = smooth(clamp((tt - 0.1) / 0.6)); //    roll travels, paper unrolls
+const appear = smooth(clamp(tt / 0.05)); //          roll fades/scales in
+const move = smooth(clamp((tt - 0.02) / 0.68)); //   roll travels, paper unrolls
   const exit = smooth(clamp((tt - 0.72) / 0.15)); //  roll leaves to the right
   const fadeOut = isLast || reduced ? 0 : smooth(clamp((tt - 0.88) / 0.12)); // strip fades before next scene
 
@@ -115,6 +115,16 @@ export default function TissueRollScroll({ messages = defaultMessages, eyebrow =
       style={{ height: `${N * SCROLL_PER_SCENE}vh` }}
     >
       <div className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#fdfaf8,#f1f6f0)]">
+       {/* banner shown before the transition starts */}
+<img
+  src="/logo.webp"
+  alt=""
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-0 z-20 h-full w-full object-contain object-center"
+ style={{ opacity: bannerOpacity * 0.35 }}
+  width={100}
+  height={90}
+/>
         <p className="mb-[1.2rem] flex items-center gap-[0.6rem] text-[0.7rem] font-bold uppercase tracking-[0.18em]">
           <span aria-hidden="true" className="h-px w-[1.6rem] bg-coral" />
           {eyebrow}
@@ -303,12 +313,12 @@ export default function TissueRollScroll({ messages = defaultMessages, eyebrow =
           ))}
         </div>
 
-        <p
-          className="absolute bottom-[1.6rem] text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-muted transition-opacity duration-300"
-          style={{ opacity: i === 0 && tt < 0.15 ? 1 : 0 }}
-        >
-          Scroll to unroll
-        </p>
+<p
+  className="absolute bottom-[1.6rem] z-30 rounded-full bg-white/80 px-[0.9rem] py-[0.4rem] text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-muted transition-opacity duration-300"
+  style={{ opacity: i === 0 && tt < 0.15 ? 1 : 0 }}
+>
+  Scroll to unroll
+</p>
       </div>
     </section>
   );

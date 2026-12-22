@@ -90,7 +90,7 @@ export default function Commitment({
   text = "At Papyrus, we are committed to delivering hygiene products that care for both people and the planet. From eco-friendly alternatives to responsibly manufactured essentials, we strive to make sustainability a part of everyday life.",
 }) {
   return (
-    <section id="commitment" className="relative overflow-hidden bg-[#fcf7f3] py-[2.75rem] lg:py-[4rem]">
+    <section id="commitment" className="relative overflow-hidden bg-[#ffd5da] py-[2.75rem] lg:py-[4rem]">
       <div className="relative mx-auto max-w-[72rem] px-[1.25rem]">
         {/* Heading */}
         <div className="mx-auto max-w-[40rem] text-center">
