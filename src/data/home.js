@@ -1,4 +1,3 @@
-
 export const company = {
   name: "Matrix Tissues",
   email: "info@matrixtissues.com",
@@ -10,7 +9,16 @@ export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/products", label: "Products", dropdown: true },
-    { href: "/b2b", label: "Products", dropdown: true },
+  {
+    href: "",
+    label: "B2B",
+    children: [
+      { href: "/b2b-wholesale", label: "B2B Wholesale" },
+      { href: "/bulk-order-and-export", label: "Bulk Order & export" },
+      { href: "/bulk-order-and-export", label: "Exports" },
+      { href: "/white-label-manufacturing", label: "White label Manufacturing" },
+    ],
+  },
   { href: "/#reviews", label: "Blogs" },
   { href: "/contact", label: "Contact Us" },
 ];

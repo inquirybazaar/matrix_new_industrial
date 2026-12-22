@@ -100,7 +100,7 @@ export default function SlideImageGap() {
             >
               <div className="absolute left-[21%] top-[12%] h-[8.5%] w-[58%] rounded-full bg-[#e00202]" />
 
-              <Image
+              <img
                 src="/base_box-tissue_1.webp"
                 alt="Papyrus Grand multi purpose tissue box"
                 fill
@@ -127,8 +127,8 @@ export default function SlideImageGap() {
                       className="relative h-full w-full"
                       style={{ transform: "translateY(85%)" }}
                     >
-                      <Image
-                        src="/tissue_fr.webp"
+                      <img
+                        src="https://i.ibb.co/ddndct8/tissue-fr.png"
                         alt="tissue"
                         fill
                         sizes="(max-width: 768px) 60vw, 25rem"
