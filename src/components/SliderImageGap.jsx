@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -30,11 +29,14 @@ export default function SlideImageGap() {
         ? 1
         : clamp((start - rect.top) / (start + rect.height - vh));
 
-      const drop = ease(clamp(p / 0.4));
-      const pull = ease(clamp((p - 0.45) / 0.45));
+      // 1) box lands  2) tissue is pulled out of the slot
+      const drop = ease(clamp(p / 0.35));
+      const pull = ease(clamp((p - 0.4) / 0.5));
+      const open = ease(clamp(pull / 0.8)); // tissue fans out as it rises
+      const stretch = Math.sin(pull * Math.PI) * 0.12; // tug, then settle
 
       box.current.style.transform = `translateY(${(drop - 1) * 100}vh)`;
-      tissue.current.style.transform = `translateY(${(1 - pull) * 85}%)`;
+      tissue.current.style.transform = `translateY(${(1 - pull) * 72}%) scale(${0.35 + 0.65 * open}, ${1 + stretch})`;
 
       // Text lines: slide in from the left, one after another
       Array.from(text.current.children).forEach((line, i) => {
@@ -92,46 +94,43 @@ export default function SlideImageGap() {
 </p>
 </div>
 
-          <div className="w-[min(90vw,40rem,90vh)] shrink-0 pt-[10%] md:w-[min(55vw,40rem,115vh)] md:pt-[5%]">
+          <div className="w-[min(90vw,40rem,90vh)] shrink-0 pt-[10%] md:w-[min(55vw,40rem,115vh)] md:pt-[5%] lg:pt-18">
             <div
               ref={box}
               className="relative aspect-[2/1]"
               style={{ transform: "translateY(-100vh)" }}
             >
-              <div className="absolute left-[21%] top-[12%] h-[8.5%] w-[58%] rounded-full bg-[#e00202]" />
+              <div className="absolute left-[21%] top-[9%] h-[8.5%] w-[58%] rounded-full bg-[#e00202]" />
 
               <img
                 src="/base_box-tissue_1.webp"
                 alt="Papyrus Grand multi purpose tissue box"
-                fill
-                sizes="(max-width: 768px) 90vw, 40rem"
-                className="pointer-events-none"
+                className="pointer-events-none block h-auto w-full"
               />
 
-              {/* Tissue: on top of the box, clipped at the slot's front edge */}
+              {/* Tissue: clipped inside the red slot, so a thin red lip stays in front */}
               <div
-                className="pointer-events-none absolute inset-x-0 -top-full bottom-[79.5%]"
+                className="pointer-events-none absolute inset-x-0 -top-full bottom-[84.5%]"
                 style={{
                   clipPath: `polygon(
-                    0% 0%, 100% 0%, 100% 88%,
-                    79% 96.47%, 78.72% 98.24%, 77.94% 99.53%, 76.88% 100%,
-                    23.13% 100%, 22.06% 99.53%, 21.28% 98.24%, 21% 96.47%,
-                    0% 88%
+                    0% 0%, 100% 0%, 100% 91.77%,
+                    78% 97.4%, 77.4% 99.22%, 76% 100%,
+                    24% 100%, 22.6% 99.22%, 22% 97.4%,
+                    0% 91.77%
                   )`,
                 }}
               >
-                <div className="absolute inset-x-0 top-[82.99%] aspect-[2/1]">
-                  <div className="absolute left-[19%] top-[-33.7%] h-[62%] w-[62%]">
+                <div className="absolute inset-x-0 top-[86.58%] aspect-[2/1]">
+                  <div className="absolute left-[19%] top-[-38%] h-[62%] w-[62%]">
                     <div
                       ref={tissue}
-                      className="relative h-full w-full"
-                      style={{ transform: "translateY(85%)" }}
+                      className="relative h-full w-full origin-bottom will-change-transform"
+                      style={{ transform: "translateY(72%) scale(0.35, 1)" }}
                     >
                       <img
                         src="https://i.ibb.co/ddndct8/tissue-fr.png"
                         alt="tissue"
-                        fill
-                        sizes="(max-width: 768px) 60vw, 25rem"
+                        className="block h-auto w-full"
                       />
                     </div>
                   </div>
