@@ -215,7 +215,7 @@ export default function Reviews() {
             role="region"
             aria-roledescription="carousel"
             aria-label="Customer testimonials"
-            className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {testimonials.map((t, i) => {
               const s = CARD_STYLES[i % CARD_STYLES.length];
