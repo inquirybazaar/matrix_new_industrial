@@ -49,7 +49,7 @@ export default function HowWeWork({
     <section id="how-we-work" className="bg-[#fcf7f3] py-[1rem] lg:py-[2.5rem]">
       <div className="mx-auto max-w-[72rem] px-[1.25rem]">
         {/* Heading + quote button */}
-        <div className="flex flex-col gap-[1.5rem] lg:flex-row lg:items-start lg:justify-between">
+<div className="flex flex-col gap-[1.5rem] lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-[34rem]">
             <p className="flex items-center gap-[0.6rem] text-[0.7rem] font-bold uppercase tracking-[0.18em] text-forest">
               {/* <span className="text-coral">03 /</span> {eyebrow}
@@ -67,7 +67,7 @@ export default function HowWeWork({
 
           <a
             href={cta.href}
-            className="group inline-flex shrink-0 items-center gap-[0.6rem] self-start rounded-full bg-coral py-[0.35rem] pl-[1.3rem] pr-[0.35rem] text-[0.8rem] font-bold text-white shadow-[0_0.4rem_0.8rem_-0.3rem_rgb(0_0_0/0.3)] transition hover:-translate-y-0.5 lg:self-start"
+            className="group inline-flex shrink-0 items-center gap-[0.6rem] self-start rounded-full bg-coral py-[0.35rem] pl-[1.3rem] pr-[0.35rem] text-[0.8rem] font-bold text-white shadow-[0_0.4rem_0.8rem_-0.3rem_rgb(0_0_0/0.3)] transition hover:-translate-y-0.5 lg:self-center"
           >
             {cta.label}
             <span className="grid h-[2rem] w-[2rem] place-items-center rounded-full bg-white transition-transform group-hover:translate-x-0.5 text-ink">
