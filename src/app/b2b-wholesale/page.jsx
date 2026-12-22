@@ -1,3 +1,4 @@
+import CTA from "@/components/CTA";
 import CtaButton from "@/components/CtaButton";
 import PageHero from "@/components/PageHero";
 
@@ -98,7 +99,7 @@ export default function B2BWholesalePage() {
           </div>
         </div>
       </section>
-
+<CTA/>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     </main>
   );
