@@ -96,9 +96,9 @@ export default function Hero() {
                 strokeWidth={1.3}
               />
 
-              <span>
+              <span className="flex-nowrap">
                 {h.label.map((l) => (
-                  <span key={l} className="block">
+                  <span key={l} >
                     {l}
                   </span>
                 ))}
