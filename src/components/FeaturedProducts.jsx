@@ -44,7 +44,7 @@ export default function FeaturedProducts() {
     >
       {/* FULL SECTION BACKGROUND */}
       <img
-        src="/fp_bg.png"
+        src="/fp_bg.webp"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
