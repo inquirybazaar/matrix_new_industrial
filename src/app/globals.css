@@ -81,3 +81,27 @@ section[id] {
     scroll-behavior: auto;
   }
 }
+
+@keyframes tissue-slide {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.tissue-track {
+  animation: tissue-slide 30s linear infinite;
+}
+
+.tissue-wrap:hover .tissue-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tissue-track {
+    animation: none;
+  }
+}

@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import HowWeWork from "@/components/HowWeWork";
 import Industries from "@/components/Industries";
+import Marquee from "@/components/Marquee";
 import Navbar from "@/components/Navbar";
 import Reviews from "@/components/Reviews";
 import Story from "@/components/Story";
@@ -21,6 +22,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-1 overflow-x-clip">
         <Hero />
+        <Marquee/>
         <Categories />
         <FeaturedProducts />
         <About />
