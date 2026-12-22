@@ -16,7 +16,7 @@ export default function Navbar() {
 
   return (
     <header
-      className="sticky top-0 z-30 bg-cream/95 backdrop-blur"
+      className="sticky top-0 z-40 bg-cream/95 backdrop-blur"
       onKeyDown={(e) => e.key === "Escape" && close()}
     >
       <nav

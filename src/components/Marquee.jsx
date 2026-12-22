@@ -57,9 +57,7 @@ export default function Marquee({ items = DEFAULT_ITEMS }) {
   const group = [...items, ...items];
 
   return (
-    <section aria-label="Product highlights" className="overflow-hidden bg-white py-4">
-      
-      {/* Hidden SVG filter that creates the crinkled paper relief */}
+    <section aria-label="Product highlights" className="relative z-20 -my-[2.1rem]">
       <svg width="0" height="0" aria-hidden="true" className="absolute">
         <filter id="tissue-crinkle" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="3" seed="7" result="noise" />
@@ -72,7 +70,7 @@ export default function Marquee({ items = DEFAULT_ITEMS }) {
       {/* Wrapper carries the shadow so it follows the wavy edges */}
       <div className="tissue-wrap -mx-8 -rotate-[0.8deg] [filter:drop-shadow(0_10px_10px_rgb(60_80_60/0.22))]">
         <div
-          className="relative bg-[#fffefb] py-[2.4rem]"
+         className="relative bg-[#fffefb] py-[1.9rem]"
           style={{
             backgroundImage: `${FOLDS}, ${EMBOSS}`,
             WebkitMask: PAPER_MASK,

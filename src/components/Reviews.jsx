@@ -140,8 +140,6 @@ export default function Reviews() {
     return track.children[1].offsetLeft - track.children[0].offsetLeft;
   }, []);
 
-  // Always move to an exact card position (index * step) instead of scrollBy,
-  // so sub-pixel drift can never leave a card half-cropped.
   const scrollByCard = useCallback(
     (dir) => {
       const track = trackRef.current;

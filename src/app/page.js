@@ -23,8 +23,8 @@ export default function Home() {
       <main className="flex-1 overflow-x-clip">
         <Hero />
         <Marquee/>
-        <Categories />
         <FeaturedProducts />
+        <Categories /> 
         <About />
         <WhyChoose />
         <Commitment/>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -40,7 +39,7 @@ export default function FeaturedProducts() {
   return (
     <section
       id="featured"
-      className="relative isolate overflow-hidden"
+      className="relative isolate overflow-hidden mt-4"
     >
       {/* FULL SECTION BACKGROUND */}
       <img
@@ -50,10 +49,10 @@ export default function FeaturedProducts() {
         className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
       />
 
-      <div className="relative mx-auto grid w-full max-w-full gap-6 px-5 py-10 lg:block lg:h-[20.6rem] lg:p-0">
+      <div className="relative mx-auto grid w-full max-w-full gap-6 px-5 py-10 lg:block lg:h-[26rem] lg:p-0">
 
         {/* LEFT CONTENT */}
-        <div className="relative z-10 lg:absolute lg:left-[3rem] lg:top-[3rem]">
+        <div className="relative z-10 lg:absolute lg:left-[3rem] lg:top-1/2 lg:-translate-y-1/2">
 
           <p className="flex items-center gap-[0.65rem] text-[0.6rem] font-bold uppercase tracking-[0.18em]">
             <span
@@ -83,10 +82,10 @@ export default function FeaturedProducts() {
         {/* PRODUCT CARDS AREA */}
         <div className="overflow-x-auto lg:overflow-visible">
 
-          <div className="relative h-[16.6rem] min-w-[49rem] lg:absolute lg:left-[15rem] lg:right-[1rem] lg:top-[0.8rem] lg:min-w-0">
+          <div className="relative h-[22rem] min-w-[49rem] lg:absolute lg:left-[15rem] lg:right-[1rem] lg:top-[0.8rem] lg:min-w-0">
 
             {/* LEFT AND RIGHT SLIDER BUTTONS */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-30 flex items-center justify-between px-[0.3rem]">
+            <div className="pointer-events-none absolute inset-y-0 left-0 -right-4 z-30 flex items-center justify-between px-[0.3rem]">
 
               {/* PREVIOUS BUTTON */}
               <button
@@ -126,7 +125,7 @@ export default function FeaturedProducts() {
                 <img
                   src={p.image}
                   alt={`${p.brand} ${p.name.join(" ")}`}
-                  className={`absolute h-auto max-h-[85%] scale-110 object-contain drop-shadow-[0_0.9rem_0.8rem_rgb(90_50_40/0.25)] ${slots[i].img}`}
+                  className={`absolute h-auto max-h-[85%] origin-bottom scale-125 object-contain drop-shadow-[0_0.9rem_0.8rem_rgb(90_50_40/0.25)] ${slots[i].img}`}
                 />
 
                 {/* PRODUCT LABEL */}
