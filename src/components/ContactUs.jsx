@@ -6,19 +6,19 @@ import { useState } from "react";
 const INFO = [
   {
     label: "Call us",
-    value: "+91 98765 43210",
-    href: "tel:+919876543210",
+    value: "+91-8810540823",
+    href: "tel:+91-8810540823",
     icon: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z",
   },
-  {
-    label: "Email us",
-    value: "sales@yourcompany.com",
-    href: "mailto:sales@yourcompany.com",
-    icon: "M3 6h18v12H3zM3 7l9 6 9-6",
-  },
+//   {
+//     label: "Email us",
+//     value: "sales@yourcompany.com",
+//     href: "mailto:sales@yourcompany.com",
+//     icon: "M3 6h18v12H3zM3 7l9 6 9-6",
+//   },
   {
     label: "Visit us",
-    value: "123 Industrial Area, Phase 2, New Delhi 110020",
+    value: "I-237, Sec-3, Bawana Industrial Area, Delhi-110039, India",
     href: "#",
     icon: "M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
   },
@@ -119,10 +119,10 @@ export default function ContactUs() {
                 <input id="name" name="name" type="text" required autoComplete="name" placeholder="Your name" className={fieldClass} />
               </Field>
               <Field label="Phone" id="phone">
-                <input id="phone" name="phone" type="tel" required autoComplete="tel" placeholder="+91 00000 00000" className={fieldClass} />
+                <input id="phone" name="phone" type="tel" required autoComplete="tel" placeholder="Mobile Number" className={fieldClass} />
               </Field>
               <Field label="Email" id="email">
-                <input id="email" name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={fieldClass} />
+                <input id="email" name="email" type="email" required autoComplete="email" placeholder="Email ID" className={fieldClass} />
               </Field>
               <Field label="Company" id="company">
                 <input id="company" name="company" type="text" autoComplete="organization" placeholder="Company name" className={fieldClass} />

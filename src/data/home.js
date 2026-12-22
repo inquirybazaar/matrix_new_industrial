@@ -1,6 +1,3 @@
-// All home page content lives here.
-// IMAGES: every picture on the page is a file in /public/images.
-// Replace a file with your own image using the SAME file name (or change the path below).
 
 export const company = {
   name: "Matrix Tissues",
