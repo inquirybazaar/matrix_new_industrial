@@ -70,27 +70,27 @@ export default function SlideImageGap() {
         <div className="pointer-events-none absolute inset-0 bg-white/10" />
 
         <div className="relative z-10 flex w-full max-w-6xl flex-col items-center justify-center px-6 md:flex-row md:gap-2 pt-16">
-          {/* Left side text */}
-          <div ref={text} className="text-center md:flex-1 md:text-left">
-            <h2
-              className="text-4xl font-extrabold text-[#e00202] lg:text-6xl"
-              style={{ opacity: 0 }}
-            >
-              PAPYRUS
-            </h2>
-            <h3
-              className="mt-2 text-2xl font-bold text-neutral-800 lg:text-4xl"
-              style={{ opacity: 0 }}
-            >
-              Facial Tissue
-            </h3>
-            <p
-              className="mt-4 text-base text-neutral-600 lg:text-xl"
-              style={{ opacity: 0 }}
-            >
-              Ultra Soft | Skin Friendly
-            </p>
-          </div>
+{/* Left side text */}
+<div ref={text} className="text-center md:flex-1 md:text-left">
+  <p
+    className="text-sm font-bold uppercase tracking-[0.25em] text-neutral-500 lg:text-base"
+    style={{ opacity: 0 }}
+  >
+    Papyrus Facial Tissue
+  </p>
+ <h2
+  className="mt-3 text-4xl font-black leading-[1.05] tracking-tight text-[#e00202] lg:text-5xl xl:text-6xl"
+  style={{ opacity: 0 }}
+>
+  Hey beautiful,
+</h2>
+<p
+  className="mt-4 text-xl font-semibold text-neutral-800 lg:text-3xl"
+  style={{ opacity: 0 }}
+>
+  be gentle with that glow.
+</p>
+</div>
 
           <div className="w-[min(90vw,40rem,90vh)] shrink-0 pt-[10%] md:w-[min(55vw,40rem,115vh)] md:pt-[5%]">
             <div
