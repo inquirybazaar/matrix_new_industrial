@@ -145,7 +145,7 @@ export default function Footer() {
 
 <div className="relative w-full px-8 pb-[28px] pt-[56px] lg:pt-[80px]">
           <div className="grid gap-[48px] lg:grid-cols-[1.5fr_0.8fr_0.8fr_1.3fr] lg:gap-[56px]">
-            <div className="rounded-[24px] bg-white/10 p-[24px] backdrop-blur-sm">
+            <div className="rounded-[24px] bg-white/10 p-[24px] backdrop-blur-sm h-[48px]">
               <Logo />
               <p className="mt-[20px] max-w-[340px] text-[17px] leading-[27px] text-white/80">
                 High-quality tissue products for homes, offices, hotels, restaurants and industry, delivered with care.

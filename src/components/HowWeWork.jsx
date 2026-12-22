@@ -25,6 +25,7 @@ export default function HowWeWork({
   eyebrow = "How we work",
   title = ["From inquiry to delivery,", "made simple."],
   text = "A clear four-step process so you always know what happens next, from your first message to the pallet arriving at your door.",
+  cta = { label: "Get a Quote", href: "#contact" },
   steps = [
     {
       title: "Share your needs",
@@ -47,20 +48,43 @@ export default function HowWeWork({
   return (
     <section id="how-we-work" className="bg-[#fcf7f3] py-[1rem] lg:py-[2.5rem]">
       <div className="mx-auto max-w-[72rem] px-[1.25rem]">
-        {/* Heading */}
-        <div className="max-w-[34rem]">
-          <p className="flex items-center gap-[0.6rem] text-[0.7rem] font-bold uppercase tracking-[0.18em] text-forest">
-            {/* <span className="text-coral">03 /</span> {eyebrow}
-            <span aria-hidden="true" className="h-px w-[3rem] bg-forest" /> */}
-          </p>
+        {/* Heading + quote button */}
+        <div className="flex flex-col gap-[1.5rem] lg:flex-row lg:items-start lg:justify-between">
+          <div className="max-w-[34rem]">
+            <p className="flex items-center gap-[0.6rem] text-[0.7rem] font-bold uppercase tracking-[0.18em] text-forest">
+              {/* <span className="text-coral">03 /</span> {eyebrow}
+              <span aria-hidden="true" className="h-px w-[3rem] bg-forest" /> */}
+            </p>
 
-          <h2 className="mt-[0.9rem] text-[2rem] font-bold leading-[1.1] tracking-tight text-forest lg:text-[2.8rem]">
-            {title[0]}
-            <br />
-            <span className="italic text-coral">{title[1]}</span>
-          </h2>
+            <h2 className="mt-[0.9rem] text-[2rem] font-bold leading-[1.1] tracking-tight text-forest lg:text-[2.8rem]">
+              {title[0]}
+              <br />
+              <span className="italic text-coral">{title[1]}</span>
+            </h2>
 
-          <p className="mt-[1rem] text-[0.9rem] font-medium leading-[1.5rem] text-[#34393a]">{text}</p>
+            <p className="mt-[1rem] text-[0.9rem] font-medium leading-[1.5rem] text-[#34393a]">{text}</p>
+          </div>
+
+          <a
+            href={cta.href}
+            className="group inline-flex shrink-0 items-center gap-[0.6rem] self-start rounded-full bg-coral py-[0.35rem] pl-[1.3rem] pr-[0.35rem] text-[0.8rem] font-bold text-white shadow-[0_0.4rem_0.8rem_-0.3rem_rgb(0_0_0/0.3)] transition hover:-translate-y-0.5 lg:self-start"
+          >
+            {cta.label}
+            <span className="grid h-[2rem] w-[2rem] place-items-center rounded-full bg-white transition-transform group-hover:translate-x-0.5 text-ink">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-[0.8rem] w-[0.8rem]"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </a>
         </div>
 
         {/* Steps */}

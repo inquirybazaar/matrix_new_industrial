@@ -1,6 +1,7 @@
 import About from "@/components/About";
 import Categories from "@/components/Categories";
 import Commitment from "@/components/Commitment";
+import ContactUs from "@/components/ContactUs";
 import CTA from "@/components/CTA";
 import Faq from "@/components/Faq";
 import FeaturedProducts from "@/components/FeaturedProducts";
@@ -32,6 +33,7 @@ export default function Home() {
         <Industries />
         <Reviews />
         <Faq />
+        <ContactUs/>
       </main>
       <Footer />
     </>
