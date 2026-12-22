@@ -173,8 +173,6 @@ export default function Industries() {
   const sectionRef = useRef(null);
   const [zoom, setZoom] = useState(MOBILE_ZOOM);
 
-  // Every size in this file is written in plain px at the 1672px design width.
-  // This one value scales the whole thing: 0.8 on mobile, fit-to-width on desktop.
   useEffect(() => {
     const section = sectionRef.current;
     const desktop = window.matchMedia("(min-width: 1024px)");
@@ -196,7 +194,7 @@ export default function Industries() {
           {/* eyebrow */}
           <p className="flex h-[32px] items-center gap-[26px] text-[21px] font-bold uppercase tracking-[0.07em] text-[#1f4d37] lg:absolute lg:left-[45px] lg:top-[115px] lg:w-[340px]">
             <span>
-              <span className="text-[#ea6652]">02 /</span> Industries
+              <span className="text-[#ea6652]"></span> Industries
             </span>
             <span aria-hidden="true" className="block h-[1.6px] w-[96px] bg-[#2b5a41]" />
           </p>
