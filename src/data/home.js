@@ -24,8 +24,8 @@ export const hero = {
   cta: { label: "Explore Our Products", href: "#categories" },
   highlights: [
     { icon: "leaf", label: ["Soft & Gentle"] },
-    { icon: "shield", label: ["Hygienic", "& Safe"] },
-    { icon: "layers", label: ["Strong &", "Absorbent"] },
+    { icon: "shield", label: ["Hygienic & Safe"] },
+    { icon: "layers", label: ["Strong & Absorbent"] },
   ],
   // Transparent PNGs recommended. Each one sits on the pedestals.
   images: {
