@@ -42,7 +42,7 @@ export default function Story({
     "With a commitment to innovation and sustainability, we continuously evolve our products and processes to deliver hygiene essentials that people trust while caring for the environment.",
   ],
   button = { label: "Learn more about us", href: "#about" },
-  image = "/images/cat-toilet_bg.png", 
+  image = "/images/cat-toilet_bg.webp", 
 }) {
   return (
     <section id="why-papyrus" className="bg-[#fcf7f3] py-[1rem] lg:py-[1rem]">

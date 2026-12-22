@@ -10,7 +10,7 @@ const cards = [
     no: "01",
     title: ["Hotels &", "Restaurants"],
     text: ["Hygienic & premium tissue", "solutions for a superior", "guest experience."],
-    image: "/industries/1_.png",
+    image: "/industries/1_.webp",
     dark: true,
     bg: "bg-[#8a7a62]",
     overlay:
@@ -26,7 +26,7 @@ const cards = [
     no: "02",
     title: ["Hospitals &", "Healthcare"],
     text: ["Safe, soft and", "hygienic tissues for", "a healthier environment."],
-    image: "/industries/2_.png",
+    image: "/industries/2_.webp",
     dark: false,
     bg: "bg-[#e4ebea]",
     overlay:
@@ -42,7 +42,7 @@ const cards = [
     no: "03",
     title: ["Corporate", "Offices"],
     text: ["Everyday hygiene", "and comfort for", "modern workplaces."],
-    image: "/industries/3.png",
+    image: "/industries/3.webp",
     dark: true,
     bg: "bg-[#8fa398]",
     overlay:
@@ -58,7 +58,7 @@ const cards = [
     no: "04",
     title: ["Industrial &", "Manufacturing"],
     text: ["Reliable tissue solutions", "for large-scale and", "workforce use."],
-    image: "/industries/4_.png",
+    image: "/industries/4_.webp",
     dark: false,
     bg: "bg-[#d9d9d4]",
     blob: true, // pink wave at the bottom-right of this card

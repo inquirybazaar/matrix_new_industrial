@@ -30,16 +30,14 @@ const columns = [
 ];
 
 const contacts = [
-  { type: "pin", text: "123 Industrial Area, Sector 1, New Delhi, India" },
-  { type: "phone", text: "+91 00000 00000", href: "tel:+910000000000" },
-  { type: "mail", text: "hello@example.com", href: "mailto:hello@example.com" },
+  { type: "pin", text: "I-237, Sec-3, Bawana Industrial Area, Delhi-110039, India" },
+  { type: "phone", text: "+91-8810540823", href: "tel:+91-8810540823" },
 ];
 
 const socials = [
-  { label: "Facebook", href: "#", type: "facebook" },
-  { label: "Instagram", href: "#", type: "instagram" },
-  { label: "LinkedIn", href: "#", type: "linkedin" },
-  { label: "YouTube", href: "#", type: "youtube" },
+  { label: "Facebook", href: "https://www.facebook.com/Matrix.Tissues/", type: "facebook" },
+  { label: "Instagram", href: "https://www.instagram.com/papyrusbymatrixtissues/", type: "instagram" },
+  { label: "YouTube", href: "https://www.youtube.com/@papyrusbymatrixtissues", type: "youtube" },
 ];
 
 const legal = [

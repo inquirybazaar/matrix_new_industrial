@@ -5,8 +5,8 @@ import { useEffect, useId, useRef, useState } from "react";
 const DESIGN_WIDTH = 1672;
 const MOBILE_ZOOM = 0.8;
 
-const CARD_IMAGE = "/industries/3.png";
-const PRODUCT_IMAGE = "/images/cat-kitchen_.png";
+const CARD_IMAGE = "/industries/3.webp";
+const PRODUCT_IMAGE = "/images/cat-kitchen_.webp";
 
 const EASE = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 

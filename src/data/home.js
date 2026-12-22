@@ -29,30 +29,30 @@ export const hero = {
   ],
   // Transparent PNGs recommended. Each one sits on the pedestals.
   images: {
-    greenBox: "/hero_slide_1.png",
-    pinkBox: "/hero_slide_2.png",
-    roll: "/hero_slide_3.png",
-    napkins: "/hero_slide_5.png",
+    greenBox: "/hero_slide_1.webp",
+    pinkBox: "/hero_slide_2.webp",
+    roll: "/hero_slide_3.webp",
+    napkins: "/hero_slide_5.webp",
   },
   slides: 4,
 };
 
 // tone: "green" or "pink" (card colour). Images: transparent PNG recommended.
 export const categories = [
-  { id: "facial", name: ["Facial", "Tissue"], icon: "facial", tone: "green", image: "/images/cat-facialbg_.png" },
-  { id: "kitchen", name: ["Kitchen", "Towel"], icon: "roll", tone: "pink", image: "/images/cat-kitchen_bg.png" },
-  { id: "napkins", name: ["Napkins"], icon: "layers", tone: "green", image: "/images/cat-multipurpose_bg.png" },
-  { id: "toilet", name: ["Toilet", "Roll"], icon: "roll", tone: "pink", image: "/images/cat-toilet_bg.png" },
-  { id: "clingfilm", name: ["Cling film"], icon: "layers", tone: "green", image: "/images/cf_bg_.png" },
-   { id: "butterpaper", name: ["Butter Paper"], icon: "layers", tone: "green", image: "/images/butter_p_bg.png" },
-    { id: "aluminium", name: ["Aluminium Foil"], icon: "layers", tone: "green", image: "/images/alu_bg.png" },
+  { id: "facial", name: ["Facial", "Tissue"], icon: "facial", tone: "green", image: "/images/cat-facialbg_.webp" },
+  { id: "kitchen", name: ["Kitchen", "Towel"], icon: "roll", tone: "pink", image: "/images/cat-kitchen_bg.webp" },
+  { id: "napkins", name: ["Napkins"], icon: "layers", tone: "green", image: "/images/cat-multipurpose_bg.webp" },
+  { id: "toilet", name: ["Toilet", "Roll"], icon: "roll", tone: "pink", image: "/images/cat-toilet_bg.webp" },
+  { id: "clingfilm", name: ["Cling film"], icon: "layers", tone: "green", image: "/images/cf_bg_.webp" },
+   { id: "butterpaper", name: ["Butter Paper"], icon: "layers", tone: "green", image: "/images/butter_p_bg.webp" },
+    { id: "aluminium", name: ["Aluminium Foil"], icon: "layers", tone: "green", image: "/images/alu_bg.webp" },
 ];
 
 export const products = [
-  { brand: "PAPYRUS®", name: ["Facial Tissue"], image: "/products/product-facial_.png" },
-  { brand: "PAPYRUS®", name: ["Kitchen Towel"], image: "/products/cat-kitchen_new.png" },
-  { brand: "PAPYRUS®", name: ["Napkins"], image: "/products/cat-napkins_new.png" },
-  { brand: "PAPYRUS®", name: ["Aluminium Foil", "72 mtr"], image: "/products/product-foil.png" },
+  { brand: "PAPYRUS®", name: ["Facial Tissue"], image: "/products/product-facial_.webp" },
+  { brand: "PAPYRUS®", name: ["Kitchen Towel"], image: "/products/cat-kitchen_new.webp" },
+  { brand: "PAPYRUS®", name: ["Napkins"], image: "/products/cat-napkins_new.webp" },
+  { brand: "PAPYRUS®", name: ["Aluminium Foil", "72 mtr"], image: "/products/product-foil.webp" },
 ];
 
 export const about = {
@@ -60,7 +60,7 @@ export const about = {
   title: ["A Leading Name in", "Tissue Solutions"],
   text: "Matrix Tissues is committed to delivering premium, hygienic and sustainable tissue products for homes, businesses and industries across India.",
   cta: { label: "Know More About Us", href: "#about" },
-  image: "/ah_2.png",
+  image: "/ah_2.webp",
 stats: [
   { icon: "building", value: "5+", label: "Years of Expertise", tone: "pink" },
   { icon: "layers", value: "50+", label: "Product Variants", tone: "green" },
