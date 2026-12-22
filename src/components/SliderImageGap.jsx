@@ -65,8 +65,7 @@ export default function SlideImageGap() {
   return (
     <div ref={wrap} className="relative h-[220vh] motion-reduce:h-screen">
       <div
-        className="sticky top-0 flex h-screen items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/u_bg_.webp')" }}
+        className="sticky top-0 flex h-screen items-center justify-center overflow-hidden "
       >
         {/* Optional overlay for better visual balance */}
         <div className="pointer-events-none absolute inset-0 bg-white/10" />

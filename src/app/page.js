@@ -28,11 +28,12 @@ export default function Home() {
         <Commitment/>
         <TissueTransition/>
         <div>
-          <div className="relative z-10"><CTA/></div>
-          <SliderImageGap />
+          <CTA/>
+         
           <div className="relative z-10"><HowWeWork/></div>
+         <SliderImageGap />
+        <div className="relative z-10"><Story/></div>
         </div>
-        <Story/>
         <Industries />
         <Reviews />
         <Faq />

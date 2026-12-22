@@ -136,7 +136,7 @@ export default function Footer() {
 
   return (
     <footer id="footer" className="relative overflow-hidden bg-[#f7f4ef] pt-[24px]">
-      <div className="relative overflow-hidden rounded-t-[40px] bg-[linear-gradient(160deg,#0e4d32_0%,#176239_100%)] text-white lg:rounded-t-[64px]">
+      <div className="relative overflow-hidden rounded-t-[40px] bg-[#f56a66] text-white lg:rounded-t-[64px]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute -right-[120px] -top-[160px] h-[420px] w-[420px] rounded-full bg-white/[0.05]" />
           <div className="absolute -bottom-[200px] -left-[140px] h-[460px] w-[460px] rounded-full bg-white/[0.05]" />
@@ -145,7 +145,7 @@ export default function Footer() {
 
 <div className="relative w-full px-8 pb-[28px] pt-[56px] lg:pt-[80px]">
           <div className="grid gap-[48px] lg:grid-cols-[1.5fr_0.8fr_0.8fr_1.3fr] lg:gap-[56px]">
-            <div className="rounded-[24px] bg-white/10 p-[24px] backdrop-blur-sm h-[250px]">
+            <div className="rounded-[24px] bg-white/30 p-[24px] backdrop-blur-lg h-[250px] pl-12">
               <Logo />
               <p className="mt-[20px] max-w-[340px] text-[17px] leading-[27px] text-white/80">
                 High-quality tissue products for homes, offices, hotels, restaurants and industry, delivered with care.

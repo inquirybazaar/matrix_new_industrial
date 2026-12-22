@@ -165,7 +165,7 @@ export default function Categories() {
   return (
     <section
       id="categories"
-      className="relative overflow-hidden"
+      className="relative overflow-hidden bg-[#e3ecdf] "
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}

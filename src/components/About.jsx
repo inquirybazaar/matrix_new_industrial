@@ -16,12 +16,12 @@ export default function About({ cta = about.cta }) {
       className="relative isolate mx-auto w-full max-w-full overflow-hidden px-5 py-14 lg:py-[4rem]"
     >
       {/* FULL SECTION BACKGROUND */}
-      <img
+      {/* <img
         src="/ab_bg_ani.gif"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
-      />
+      /> */}
 
       {/* OPTIONAL LIGHT OVERLAY FOR CONTENT READABILITY */}
       <div

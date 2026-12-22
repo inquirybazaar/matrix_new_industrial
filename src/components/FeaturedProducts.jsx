@@ -42,12 +42,12 @@ export default function FeaturedProducts() {
       className="relative isolate overflow-hidden mt-4"
     >
       {/* FULL SECTION BACKGROUND */}
-      <img
+      {/* <img
         src="/fp_bg.webp"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
-      />
+      /> */}
 
       <div className="relative mx-auto grid w-full max-w-full gap-6 px-5 py-10 lg:block lg:h-[26rem] lg:p-0">
 
