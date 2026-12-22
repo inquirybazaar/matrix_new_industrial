@@ -8,6 +8,13 @@ npm run dev     # http://localhost:3000
 npm run build
 ```
 
+## Pages
+`/`, `/about`, `/products`, `/contact`. Product cards on `/products` are edited in `src/data/products.js`.
+
+## Contact form
+Set `CONTACT_WEBHOOK_URL` (in `.env.local` or your host's settings) to an endpoint that accepts a JSON POST,
+such as a Formspree form. Without it, enquiries are not delivered and visitors see an error.
+
 ## Where things live
 - `src/data/home.js` - all text, product names, links, image paths
 - `src/components/` - one component per section (Navbar, Hero, Categories, FeaturedProducts, About, WhyChoose, Industries, Reviews, Faq, Footer)

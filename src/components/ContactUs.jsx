@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /* Replace these with your real details. */
 const INFO = [
@@ -19,7 +19,7 @@ const INFO = [
   {
     label: "Visit us",
     value: "I-237, Sec-3, Bawana Industrial Area, Delhi-110039, India",
-    href: "#",
+    href: "https://www.google.com/maps/search/?api=1&query=I-237%2C+Sector+3%2C+Bawana+Industrial+Area%2C+Delhi+110039",
     icon: "M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
   },
 ];
@@ -50,6 +50,15 @@ function InfoIcon({ d }) {
 
 export default function ContactUs() {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const messageRef = useRef(null);
+
+  // Prefill the message when arriving from a product's "Enquire now" button.
+  useEffect(() => {
+    const product = new URLSearchParams(window.location.search).get("product");
+    if (product && messageRef.current) {
+      messageRef.current.value = `I would like to enquire about ${product.slice(0, 80)}.`;
+    }
+  }, []);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -143,7 +152,7 @@ export default function ContactUs() {
               </div>
               <div className="sm:col-span-2">
                 <Field label="Message" id="message">
-                  <textarea id="message" name="message" rows={4} required placeholder="Products, quantities, delivery location..." className={`${fieldClass} resize-none`} />
+                  <textarea ref={messageRef} id="message" name="message" rows={4} required placeholder="Products, quantities, delivery location..." className={`${fieldClass} resize-none`} />
                 </Field>
               </div>
             </div>

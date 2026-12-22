@@ -7,18 +7,18 @@ export const company = {
 };
 
 export const navLinks = [
-  { href: "#top", label: "Home", active: true },
-  { href: "#about", label: "About Us" },
-  { href: "#categories", label: "Products", dropdown: true },
-  { href: "#reviews", label: "Blogs" },
-  { href: "#contact", label: "Contact Us" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: "/products", label: "Products", dropdown: true },
+  { href: "/#reviews", label: "Blogs" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 export const hero = {
   eyebrow: "Premium Tissue Solutions",
   title: ["Everyday", "Tissues for a", "Cleaner World"],
   text: "Soft, hygienic and reliable tissue products for homes, offices and every industry.",
-  cta: { label: "Explore Our Products", href: "#categories" },
+  cta: { label: "Explore Our Products", href: "/products" },
   highlights: [
     { icon: "leaf", label: ["Soft & Gentle"] },
     { icon: "shield", label: ["Hygienic & Safe"] },
@@ -56,7 +56,7 @@ export const about = {
   eyebrow: "About Matrix Tissues",
   title: ["A Leading Name in", "Tissue Solutions"],
   text: "Matrix Tissues is committed to delivering premium, hygienic and sustainable tissue products for homes, businesses and industries across India.",
-  cta: { label: "Know More About Us", href: "#about" },
+  cta: { label: "Know More About Us", href: "/about" },
   image: "/ah_2.webp",
 stats: [
   { icon: "building", value: "5+", label: "Years of Expertise", tone: "pink" },

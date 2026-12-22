@@ -10,21 +10,21 @@ const columns = [
   {
     title: "Products",
     links: [
-      { label: "Facial Tissues", href: "#products" },
-      { label: "Kitchen Towels", href: "#products" },
-      { label: "Napkins", href: "#products" },
-      { label: "Specialty Tissues", href: "#products" },
-      { label: "Bulk Supply", href: "#products" },
+      { label: "Facial Tissues", href: "/products" },
+      { label: "Kitchen Towels", href: "/products" },
+      { label: "Napkins", href: "/products" },
+      { label: "Specialty Tissues", href: "/products" },
+      { label: "Bulk Supply", href: "/products" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About Us", href: "#about" },
-      { label: "Industries", href: "#testimonials" },
-      { label: "FAQ", href: "#faq" },
+      { label: "About Us", href: "/about" },
+      { label: "Industries", href: "/#industries" },
+      { label: "FAQ", href: "/#faq" },
       { label: "Careers", href: "#careers" },
-      { label: "Contact", href: "#contact" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];

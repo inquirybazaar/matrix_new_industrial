@@ -9,13 +9,28 @@ const pill = {
   green: "bg-[linear-gradient(90deg,#e3eedf,#f4f8f2)]",
 };
 
-export default function About() {
+export default function About({ cta = about.cta }) {
   return (
     <section
       id="about"
-      className="mx-auto w-full max-w-full px-5 py-14 lg:py-[4rem]"
+      className="relative isolate mx-auto w-full max-w-full overflow-hidden px-5 py-14 lg:py-[4rem]"
     >
-      <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-10">
+      {/* FULL SECTION BACKGROUND */}
+      <img
+        src="/ab_bg_ani.gif"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
+      />
+
+      {/* OPTIONAL LIGHT OVERLAY FOR CONTENT READABILITY */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-white/15"
+      />
+
+      {/* MAIN CONTENT */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-col gap-10">
 
         {/* MAIN CONTENT: IMAGE + TEXT */}
         <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-[3rem]">
@@ -35,7 +50,6 @@ export default function About() {
 
             <div className="absolute left-[5rem] right-0 top-[0.5rem] h-[16rem] -skew-x-[14deg] overflow-hidden rounded-[1.4rem] border-[0.18rem] border-white shadow-[0_0.8rem_1.4rem_-0.5rem_rgb(0_0_0/0.35)] lg:left-[7rem] lg:h-[20rem]">
 
-              {/* IMAGE SLOT */}
               <img
                 src={about.image}
                 alt="Tissue paper manufacturing at Matrix Tissues"
@@ -68,16 +82,16 @@ export default function About() {
             </p>
 
             <CtaButton
-              href={about.cta.href}
+              href={cta.href}
               className="mt-[1.5rem] !text-[0.75rem]"
             >
-              {about.cta.label}
+              {cta.label}
             </CtaButton>
 
           </div>
         </div>
 
-        {/* STATS BELOW IMAGE + CONTENT */}
+        {/* STATS */}
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5 lg:px-[2rem]">
 
           {about.stats.map((s) => (

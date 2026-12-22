@@ -119,7 +119,7 @@ export default function Categories() {
   // Reusable category card.
   const CategoryCard = ({ category }) => (
     <a
-      href="#featured"
+      href={`/products#${category.id}`}
       className={`group relative block h-[13rem] w-full overflow-hidden
         rounded-[1.8rem]
         shadow-[0_0.6rem_1rem_-0.5rem_rgb(60_80_60/0.35)]

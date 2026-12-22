@@ -41,7 +41,7 @@ export default function Story({
     "Papyrus has been redefining everyday hygiene with products that combine comfort, quality, and care. From homes to businesses, we create solutions that make daily life cleaner, safer, and more convenient.",
     "With a commitment to innovation and sustainability, we continuously evolve our products and processes to deliver hygiene essentials that people trust while caring for the environment.",
   ],
-  button = { label: "Learn more about us", href: "#about" },
+  button = { label: "Learn more about us", href: "/about" },
   image = "/images/cat-toilet_bg.webp", 
 }) {
   return (
