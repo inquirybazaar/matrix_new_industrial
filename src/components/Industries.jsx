@@ -16,7 +16,7 @@ const cards = [
     overlay:
       "linear-gradient(90deg, rgb(36 69 48 / .95) 0%, rgb(40 74 52 / .92) 36%, rgb(40 74 52 / .4) 50%, rgb(40 74 52 / 0) 64%)",
     box: "lg:left-[414px] lg:top-[65px] lg:w-[793px] lg:h-[471px]",
-    blurPos: "left-0 top-0 w-[390px] h-[275px] rounded-br-[38px]",
+    blurPos: "left-0 top-0 w-[330px] h-[275px] rounded-br-[38px]",
     gradient: "linear-gradient(100deg, #000000 0%, #1c1c1c 50%, #4a4a4a 100%)",
     numberPos: "left-[56px] top-[43px]",
     titlePos: "left-[56px] top-[83px] text-[46px] leading-[43px]",
@@ -187,13 +187,11 @@ export default function Industries() {
 
   return (
     <section ref={sectionRef} id="industries" className="relative bg-[#fcf7f3]">
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');`}</style>
 
       <div
         style={{ zoom }}
         className="relative flex flex-col gap-[25px] px-[25px] py-[60px] lg:block lg:h-[941px] lg:w-[1672px] lg:p-0"
       >
-        {/* ───────── Left column ───────── */}
         <div className="flex flex-col items-start gap-[25px] lg:contents">
           {/* eyebrow */}
           <p className="flex h-[32px] items-center gap-[26px] text-[21px] font-bold uppercase tracking-[0.07em] text-[#1f4d37] lg:absolute lg:left-[45px] lg:top-[115px] lg:w-[340px]">

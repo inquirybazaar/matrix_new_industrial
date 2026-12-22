@@ -169,7 +169,7 @@ const toggle = (i) => {
         </div>
 
         {PRODUCT_IMAGE && (
-          <div className="pointer-events-none absolute bottom-[20px] left-0 hidden h-[410px] w-[600px] lg:block">
+          <div className="pointer-events-none absolute bottom-[20px] left-0 hidden h-[350px] w-[500px] lg:block">
             <img src={PRODUCT_IMAGE} alt="" className="h-full w-full object-contain object-left-bottom" />
           </div>
         )}
@@ -295,7 +295,7 @@ const toggle = (i) => {
                         isOpen ? "translate-y-0 opacity-100" : "translate-y-[40px] opacity-0"
                       }`}
                     >
-                      <img src={CARD_IMAGE} alt="" className="h-full w-full object-cover" />
+                      {/* <img src={CARD_IMAGE} alt="" className="h-full w-full object-cover" /> */}
                     </div>
                   )}
                 </div>
