@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 const DESIGN_WIDTH = 1672;
 const MOBILE_ZOOM = 0.8;
+const DEFAULT_OPEN = 0; // first question
 
 const CARD_IMAGE = "/industries/3.webp";
 const PRODUCT_IMAGE = "/images/cat-kitchen_.webp";
@@ -137,7 +138,7 @@ export default function Faq() {
   const sectionRef = useRef(null);
   const baseId = useId();
   const [zoom, setZoom] = useState(MOBILE_ZOOM);
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(DEFAULT_OPEN);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -149,9 +150,9 @@ export default function Faq() {
     return () => observer.disconnect();
   }, []);
 
-const toggle = (i) => {
-  setOpenIndex((cur) => (cur === i ? null : i));
-};
+  const toggle = (i) => {
+    setOpenIndex((cur) => (cur === i ? DEFAULT_OPEN : i));
+  };
 
   return (
     <section ref={sectionRef} id="faq" className="relative overflow-hidden bg-[#f7f4ef]">
@@ -203,10 +204,10 @@ const toggle = (i) => {
           </div>
         </div>
 
-<div className="relative z-10 lg:w-[1044px] lg:shrink-0 lg:pb-[31px] lg:pt-[72px]">
+        <div className="relative z-10 lg:w-[1044px] lg:shrink-0 lg:pb-[31px] lg:pt-[72px]">
           <div
             role="list"
-            className="relative flex flex-col gap-[15px] rounded-[40px] border-[1.5px] border-[#e7e5df] bg-[linear-gradient(180deg,#f9f8f4,#f6f4ef)] p-[16px] shadow-[0_14px_40px_rgba(70,80,60,0.12)] lg:rounded-[56px] lg:px-[20px] lg:pb-[26px] lg:pt-[24px]"
+            className="relative flex flex-col gap-[15px] rounded-[40px] p-[16px] lg:rounded-[56px] lg:px-[20px] lg:pb-[26px] lg:pt-[24px]"
           >
             {faqs.map((item, i) => {
               const isOpen = i === openIndex;
@@ -248,25 +249,26 @@ const toggle = (i) => {
                     />
                   </span>
 
-     <button
-  id={buttonId}
-  type="button"
-  aria-expanded={isOpen}
-  aria-controls={panelId}
-  onClick={() => toggle(i)}
-  style={{
-    outline: "none",
-    boxShadow: "none",
-    WebkitTapHighlightColor: "transparent",
-  }}
-  className={`relative z-20 block w-full cursor-pointer appearance-none rounded-[inherit] border-0 bg-transparent text-left font-bold tracking-[-0.005em] text-[#14231a] focus:outline-none focus-visible:outline-none transition-[padding,line-height] ${EASE} ${
-    isOpen
-      ? "pb-0 pl-[92px] pr-[80px] pt-[24px] text-[22px] leading-[30px] lg:pl-[134px] lg:pt-[28px] lg:text-[27px] lg:leading-[36px]"
-      : "py-[16px] pl-[84px] pr-[60px] text-[20px] leading-[28px] lg:py-[25px] lg:pl-[131px] lg:text-[27px] lg:leading-[28px]"
-  }`}
->
-  {item.q}
-</button>
+                  <button
+                    id={buttonId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggle(i)}
+                    style={{
+                      outline: "none",
+                      boxShadow: "none",
+                      WebkitTapHighlightColor: "transparent",
+                    }}
+                    className={`relative z-20 block w-full cursor-pointer appearance-none rounded-[inherit] border-0 bg-transparent text-left font-bold tracking-[-0.005em] text-[#14231a] focus:outline-none focus-visible:outline-none transition-[padding,line-height] ${EASE} ${
+                      isOpen
+                        ? "pb-0 pl-[92px] pr-[80px] pt-[24px] text-[22px] leading-[30px] lg:pl-[134px] lg:pt-[28px] lg:text-[27px] lg:leading-[36px]"
+                        : "py-[16px] pl-[84px] pr-[60px] text-[20px] leading-[28px] lg:py-[25px] lg:pl-[131px] lg:text-[27px] lg:leading-[28px]"
+                    }`}
+                  >
+                    {item.q}
+                  </button>
+
                   <div
                     id={panelId}
                     role="region"
