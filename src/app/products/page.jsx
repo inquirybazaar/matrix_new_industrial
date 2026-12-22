@@ -1,6 +1,4 @@
 import CTA from "@/components/CTA";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
 import ProductGrid from "@/components/ProductGrid";
 
@@ -12,14 +10,13 @@ export const metadata = {
 export default function ProductsPage() {
   return (
     <>
-      <Navbar />
       <main className="flex-1 overflow-x-clip">
         <PageHero
           crumb="Products"
           eyebrow="Our Range"
           title="Tissue and hygiene essentials by Papyrus"
           text="Explore our products for homes, offices, hotels, restaurants and industry. Send an enquiry for pricing and bulk supply."
-          image="/images/cat-kitchen_bg.webp"
+          image="/industries/1_.webp"
         />
         <ProductGrid />
         <CTA
@@ -27,7 +24,6 @@ export default function ProductsPage() {
           secondary={{ label: "About Us", href: "/about" }}
         />
       </main>
-      <Footer />
     </>
   );
 }

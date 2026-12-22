@@ -1,6 +1,4 @@
 import ContactUs from "@/components/ContactUs";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
 
 export const metadata = {
@@ -13,14 +11,13 @@ const MAP_QUERY = encodeURIComponent("I-237, Sector 3, Bawana Industrial Area, D
 export default function ContactPage() {
   return (
     <>
-      <Navbar />
       <main className="flex-1 overflow-x-clip">
         <PageHero
           crumb="Contact Us"
           eyebrow="Let’s Connect"
           title="Get in touch with our team"
           text="Ask about products, bulk supply or partnerships. Call us or send the form below."
-          image="/images/cat-facialbg_.webp"
+          image="/contact_bg.png"
         />
         <ContactUs />
         <section aria-label="Our location" className="mx-auto w-full max-w-[72rem] px-[1.25rem] pb-[3rem]">
@@ -33,7 +30,6 @@ export default function ContactPage() {
           />
         </section>
       </main>
-      <Footer />
     </>
   );
 }
