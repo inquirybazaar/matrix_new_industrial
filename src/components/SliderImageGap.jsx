@@ -64,7 +64,7 @@ export default function SlideImageGap() {
     <div ref={wrap} className="relative h-[220vh] motion-reduce:h-screen">
       <div
         className="sticky top-0 flex h-screen items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/u_bg_.png')" }}
+        style={{ backgroundImage: "url('/u_bg_.webp')" }}
       >
         {/* Optional overlay for better visual balance */}
         <div className="pointer-events-none absolute inset-0 bg-white/10" />
@@ -92,19 +92,16 @@ export default function SlideImageGap() {
             </p>
           </div>
 
-          {/* Right side box */}
           <div className="w-[min(90vw,40rem,90vh)] shrink-0 pt-[10%] md:w-[min(55vw,40rem,115vh)] md:pt-[5%]">
             <div
               ref={box}
               className="relative aspect-[2/1]"
               style={{ transform: "translateY(-100vh)" }}
             >
-              {/* Inside of the box */}
               <div className="absolute left-[21%] top-[12%] h-[8.5%] w-[58%] rounded-full bg-[#e00202]" />
 
-              {/* Tissue box */}
               <Image
-                src="/base_box-tissue_1.png"
+                src="/base_box-tissue_1.webp"
                 alt="Papyrus Grand multi purpose tissue box"
                 fill
                 sizes="(max-width: 768px) 90vw, 40rem"
@@ -131,8 +128,8 @@ export default function SlideImageGap() {
                       style={{ transform: "translateY(85%)" }}
                     >
                       <Image
-                        src="/tissue_fr.png"
-                        alt=""
+                        src="/tissue_fr.webp"
+                        alt="tissue"
                         fill
                         sizes="(max-width: 768px) 60vw, 25rem"
                       />

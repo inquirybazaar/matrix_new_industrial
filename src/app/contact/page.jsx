@@ -17,7 +17,7 @@ export default function ContactPage() {
           eyebrow="Let’s Connect"
           title="Get in touch with our team"
           text="Ask about products, bulk supply or partnerships. Call us or send the form below."
-          image="/contact_bg.png"
+          image="/contact_bg.webp"
         />
         <ContactUs />
         <section aria-label="Our location" className="mx-auto w-full max-w-[72rem] px-[1.25rem] pb-[3rem]">

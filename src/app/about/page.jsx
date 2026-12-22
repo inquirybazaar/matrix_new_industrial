@@ -19,7 +19,7 @@ export default function AboutPage() {
           eyebrow="Who We Are"
           title="Everyday hygiene, made with care"
           text="Matrix Tissues makes Papyrus tissue and hygiene products for homes, businesses and industries across India."
-          image="/ab_hero.png"
+          image="/ab_hero.webp"
         />
         <About cta={{ label: "View Our Products", href: "/products" }} />
         <Story button={{ label: "Explore our products", href: "/products" }} />

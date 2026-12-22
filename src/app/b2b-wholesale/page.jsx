@@ -48,7 +48,7 @@ export default function B2BWholesalePage() {
             Looking for a reliable <strong>Tissue Paper Manufacturer and Wholesale Supplier in India?</strong>
           </>
         }
-        image="/contact_bg.png"
+        image="/contact_bg.webp"
       />
 
       <section className="py-[2.5rem] lg:py-[4rem]">
