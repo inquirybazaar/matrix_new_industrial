@@ -6,7 +6,7 @@ const defaultMessages = [
   { text: "Soft on every touch", tone: "forest" },
   { text: "Strong when it counts", tone: "coral" },
   { text: "Hygienic by design", tone: "forest" },
-  { text: "Made for every industry", tone: "coral" },
+  // { text: "Made for every industry", tone: "coral" },
 ];
 
 // ---- scroll feel ----
