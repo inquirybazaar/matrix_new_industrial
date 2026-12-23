@@ -395,7 +395,7 @@ const openTab = (id) => {
           </div>
 
           {/* spaces + why choose */}
-          <div className="grid grid-cols-[repeat(4,1fr)_1.45fr] gap-2 border-b border-[#e6e6e6] py-3">
+          <div className="grid grid-cols-[repeat(4,1fr)_1.45fr] gap-2 border-b border-[#e6e6e6] py-6">
             <h2 className="col-span-4 text-base font-bold text-[#111]">Ideal For Every Space</h2>
 
             <div
@@ -454,7 +454,7 @@ const openTab = (id) => {
           {/* comparison + certifications */}
           <div
             id="pd-features"
-            className="grid grid-cols-[24rem_1fr_21rem] gap-4 border-b border-[#e6e6e6] py-3"
+            className="grid grid-cols-[24rem_1fr_21rem] gap-4 border-b border-[#e6e6e6] py-6"
           >
             <div className="col-span-2 grid grid-cols-subgrid">
               <h2 className="col-span-2 mb-1 text-base font-bold text-[#111]">
@@ -515,7 +515,7 @@ const openTab = (id) => {
 
           {/* Reviews */}
           {reviewCount > 0 && (
-            <div id="pd-reviews" className="border-b border-[#e6e6e6] py-3">
+            <div id="pd-reviews" className="border-b border-[#e6e6e6] py-6">
               <h2 className="mb-2 text-base font-bold text-[#111]">
                 Customer Reviews ({reviewCount})
               </h2>
