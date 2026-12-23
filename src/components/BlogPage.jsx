@@ -11,7 +11,7 @@ export default async function BlogPage() {
 
   return (
     <section className="bg-white py-16 max-[720px]:py-10">
-      <div className="mx-auto max-w-[1200px] px-5">
+      <div className="mx-auto max-w-[1600px] px-5">
         {blogs.length === 0 && <p className="text-center text-slate-500">No blogs yet. Please check back soon.</p>}
 
         <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">

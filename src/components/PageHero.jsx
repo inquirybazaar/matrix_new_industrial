@@ -14,7 +14,6 @@ export default function PageHero({ eyebrow, title, text, image, crumb }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[#e3ecdf]/85 lg:bg-transparent lg:bg-[linear-gradient(90deg,#e3ecdf_0%,rgb(227_236_223/0.92)_35%,rgb(227_236_223/0.4)_55%,transparent_75%)]"
       />
-
       <div className="mx-auto flex min-h-[20rem] max-w-[90%] items-center px-[1.25rem] py-[2.5rem] lg:min-h-[26rem] lg:py-[3rem]">
         <div className="max-w-[32rem]">
           <nav aria-label="Breadcrumb" className="text-[0.7rem] font-semibold text-muted">
