@@ -32,7 +32,8 @@ export default function LoginForm() {
 
   return (
     <form onSubmit={submit} className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-[0_18px_50px_rgba(15,40,90,0.12)]">
-      <span className="block h-1 w-12 rounded-full bg-brand" />
+      <img src="/logo.webp" alt="Matrix" className="mb-6 h-10 w-auto" />
+      <span className="block h-1 w-12 rounded-full bg-[#f5a623]" />
       <h1 className="mt-3 text-2xl font-extrabold text-navy">Admin login</h1>
       <p className="mt-1 text-sm text-slate-500">Matrix – blog management</p>
 

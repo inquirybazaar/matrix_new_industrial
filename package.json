@@ -9,10 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1196.0",
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-semi-condensed": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "jodit": "^4.22.3",
+    "jodit-react": "^5.11.7",
     "lucide-react": "^1.94.0",
     "mongoose": "^9.13.6",
     "next": "16.5.1",
