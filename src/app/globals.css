@@ -251,3 +251,50 @@ html:has(.admin-root) {
 .admin-root .jodit-wysiwyg h2 { font-size: 1.5rem; font-weight: 700; }
 .admin-root .jodit-wysiwyg h3 { font-size: 1.25rem; font-weight: 700; }
 .admin-root .jodit-wysiwyg a { color: #253970; text-decoration: underline; }
+
+/* ---------- Blog post body (HTML written in the admin editor) ---------- */
+.blog-content {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--color-muted);
+  overflow-wrap: break-word;
+}
+
+.blog-content > * + * { margin-top: 1.1em; }
+.blog-content > :first-child { margin-top: 0; }
+
+.blog-content :is(h1, h2, h3, h4) {
+  color: #0b2a5b;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.8em;
+}
+
+.blog-content h1 { font-size: 1.7em; }
+.blog-content h2 { font-size: 1.5em; }
+.blog-content h3 { font-size: 1.25em; }
+.blog-content h4 { font-size: 1.1em; }
+.blog-content :is(h1, h2, h3, h4) + * { margin-top: 0.6em; }
+
+.blog-content ul { list-style: disc; padding-left: 1.4em; }
+.blog-content ol { list-style: decimal; padding-left: 1.4em; }
+.blog-content li + li { margin-top: 0.4em; }
+.blog-content li::marker { color: #f5a623; font-weight: 700; }
+
+.blog-content a { color: #253970; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.blog-content blockquote {
+  border-left: 4px solid #f5a623;
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: #f4f6fb;
+  padding: 0.9em 1.2em;
+  color: #0b2a5b;
+  font-style: italic;
+}
+
+.blog-content img { max-width: 100%; height: auto; border-radius: 0.6rem; }
+.blog-content hr { border-color: #e2e8f0; margin-block: 2em; }
+
+.blog-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.blog-content :is(th, td) { border: 1px solid #e2e8f0; padding: 0.55em 0.8em; text-align: left; }
+.blog-content th { background: #f4f6fb; color: #0b2a5b; }

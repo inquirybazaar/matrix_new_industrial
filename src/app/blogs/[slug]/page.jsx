@@ -22,53 +22,63 @@ export default async function BlogDetailPage({ params }) {
   const blog = await getBlog(slug)
   if (!blog) notFound()
 
-  // const date = new Date(blog.date).toLocaleDateString("en-IN", {
-  //   day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
-  // })
-  const minutes = Math.max(1, Math.round(plainText(blog.content).split(" ").length / 200))
-
   return (
     <>
-      <section className="relative isolate flex min-h-[46svh] items-end justify-center overflow-hidden bg-[#253970] px-6 pb-24 pt-40 text-center text-white max-[720px]:pt-36">
+      {/* Hero */}
+      <header className="relative isolate overflow-hidden bg-[#253970] px-5 pb-[7rem] pt-[2.5rem] text-center text-white">
+        <div
+          className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_15%_0%,rgba(245,166,35,0.22),transparent_45%),radial-gradient(circle_at_90%_100%,rgba(120,160,255,0.28),transparent_50%)]"
+          aria-hidden="true"
+        />
+        <div className="mx-auto max-w-[42rem]">
+          <nav aria-label="Breadcrumb" className="flex justify-center gap-2 text-[0.7rem] font-semibold text-white/70">
+            <Link href="/" className="hover:text-white">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/blogs" className="hover:text-white">Blogs</Link>
+          </nav>
+          <span className="mx-auto mt-5 block h-1 w-12 rounded-full bg-[#f5a623]" aria-hidden="true" />
+          <h1 className="mt-4 text-balance break-words text-[length:clamp(1.5rem,3.4vw,2.5rem)] leading-[1.2]">
+            {blog.title}
+          </h1>
+        </div>
+      </header>
+
+      {/* Cover image, overlapping the hero */}
+      <div className="relative z-10 mx-auto -mt-[5rem] w-full max-w-[52rem] px-4">
         <img
           src={thumb(blog.image, 1600)}
-          alt=""
-          aria-hidden="true"
+          alt={blog.title}
           fetchPriority="high"
-          className="absolute inset-0 -z-[2] h-full w-full object-cover object-center"
+          className="aspect-[16/9] w-full rounded-[1.25rem] bg-slate-100 object-cover shadow-[0_1.2rem_3rem_rgba(15,40,90,0.22)]"
         />
-        <div className="absolute inset-0 -z-[1] bg-[linear-gradient(180deg,rgba(11,42,91,0.55)_0%,rgba(11,42,91,0.75)_100%)]" aria-hidden="true" />
+      </div>
 
-        <div className="mx-auto w-full max-w-[860px]">
-          {/* <p className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#f5a623]">
-            {date} · {minutes} min read
-          </p> */}
-          <h1 className="mt-3 text-[length:clamp(2rem,5.2vw,3.6rem)] leading-[1.1] text-white">{blog.title}</h1>
-        </div>
-      </section>
+      <div className="mx-auto grid w-full max-w-[60rem] gap-10 px-5 py-[2.5rem] lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-12">
+        <article className="min-w-0">
+          <div className="blog-content" dangerouslySetInnerHTML={{ __html: blog.content }} />
 
-      <article className="relative z-10 mx-auto -mt-30 mb-16 w-full max-w-[1180px] px-4 bg-[#ffffff]">
-        <div className="rounded-[28px] bg-white p-6 shadow-[0_18px_50px_rgba(15,40,90,0.12)] md:p-12">
-          <div className="grid items-start gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
-            <div className="md:sticky md:top-28 md:self-start">
-              <img
-                src={thumb(blog.image, 900)}
-                alt={blog.title}
-                className="w-full rounded-2xl object-cover shadow-[0_10px_30px_rgba(15,40,90,0.15)] md:max-h-[calc(100svh-8rem)]"
-              />
-            </div>
-
-            <div className="blog-content min-w-0" dangerouslySetInnerHTML={{ __html: blog.content }} />
+          <div className="mt-10 border-t border-slate-200 pt-6">
+            <Link href="/blogs" className="text-[0.8rem] font-semibold text-[#253970] hover:underline">
+              ← Back to all blogs
+            </Link>
           </div>
+        </article>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
-            <Link href="/blogs" className="font-semibold text-[#253970] hover:underline">← Back to all blogs</Link>
-            <Link href="/contact" className="rounded-full bg-[#f5a623] px-6 py-3 font-bold text-[#0b2a5b] transition hover:brightness-95">
+        <aside className="lg:sticky lg:top-[5rem] lg:self-start">
+          <div className="rounded-2xl bg-[#253970] p-6 text-white shadow-[0_0.9rem_2.2rem_rgba(15,40,90,0.18)]">
+            <h2 className="text-[1.1rem] leading-snug">Need tissues in bulk?</h2>
+            <p className="mt-2 text-[0.75rem] leading-relaxed text-white/75">
+              Tell us what you need and our team will get back to you with a quote.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-5 block rounded-full bg-[#f5a623] px-5 py-3 text-center text-[0.8rem] font-bold text-[#0b2a5b] transition hover:brightness-95"
+            >
               Get a quote
             </Link>
           </div>
-        </div>
-      </article>
+        </aside>
+      </div>
     </>
   )
 }
