@@ -53,7 +53,6 @@ export default function Hero() {
       }}
     >
       {/* Dark Overlay */}
-      {/* Dark Overlay */}
 <div className="pointer-events-none absolute inset-0 z-0 bg-black/45 lg:bg-transparent lg:bg-gradient-to-r lg:from-black/65 lg:via-black/35 lg:via-40% lg:to-transparent" />
 
       {/* Left Content */}
