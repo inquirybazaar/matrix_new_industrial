@@ -122,3 +122,32 @@ section[id] {
     --text-2xl: 1.75rem;    /* was 1.5 */
   }
 }
+
+
+/* 1. Standard properties (Firefox & modern Chrome/Edge) */
+* {
+  scrollbar-width: thin; /* Options: auto | thin | none */
+  scrollbar-color: #64748b #f1f5f9; /* thumb color | track color */
+}
+
+/* 2. WebKit browsers (Chrome, Safari, Edge) for deeper styling */
+::-webkit-scrollbar {
+  width: 10px;  /* Vertical scrollbar width */
+  height: 10px; /* Horizontal scrollbar height */
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 100vw;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 100vw;
+  /* Creates a padded "floating" effect inside the track */
+  border: 2px solid #f1f5f9; 
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

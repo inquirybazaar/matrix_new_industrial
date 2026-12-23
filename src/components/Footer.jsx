@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Logo from "./Logo";
 
 const BRAND = "Papyrus";
@@ -13,7 +12,6 @@ const columns = [
       { label: "Kitchen Towels", href: "/products/kitchen" },
       { label: "Napkins", href: "/products/napkins" },
       { label: "Specialty Tissues", href: "/products" },
-      { label: "Bulk Supply", href: "/products" },
     ],
   },
   {
@@ -97,14 +95,6 @@ function Icon({ type, className }) {
         </Svg>
       );
 
-    case "mail":
-      return (
-        <Svg className={className}>
-          <rect width="20" height="16" x="2" y="4" rx="2" />
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-        </Svg>
-      );
-
     case "facebook":
       return (
         <Svg className={className}>
@@ -118,15 +108,6 @@ function Icon({ type, className }) {
           <rect width="20" height="20" x="2" y="2" rx="5" />
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
           <path d="M17.5 6.5h.01" />
-        </Svg>
-      );
-
-    case "linkedin":
-      return (
-        <Svg className={className}>
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-          <rect width="4" height="12" x="2" y="9" />
-          <circle cx="4" cy="4" r="2" />
         </Svg>
       );
 
@@ -148,36 +129,31 @@ function Icon({ type, className }) {
 }
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
-  };
-
   return (
     <footer
       id="footer"
       className="relative overflow-hidden bg-[#f7f4ef] pt-[24px]"
     >
-      <div className="relative overflow-hidden rounded-t-[40px] bg-[#f56a66] text-white lg:rounded-t-[64px]">
+      <div className="relative overflow-hidden rounded-t-[40px] bg-gradient-to-br from-[#347F75] via-[#286F66] to-[#225F58] text-white lg:rounded-t-[64px]">
+
+        {/* Background Decorations */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-[120px] -top-[160px] h-[420px] w-[420px] rounded-full bg-white/[0.05]" />
-          <div className="absolute -bottom-[200px] -left-[140px] h-[460px] w-[460px] rounded-full bg-white/[0.05]" />
-          <div className="absolute bottom-[60px] right-[18%] hidden h-[150px] w-[220px] rounded-[0_100%_0_100%] bg-white/[0.04] lg:block" />
+          <div className="absolute -right-[120px] -top-[160px] h-[420px] w-[420px] rounded-full bg-white/[0.07]" />
+
+          <div className="absolute -bottom-[200px] -left-[140px] h-[460px] w-[460px] rounded-full bg-[#B5E58A]/[0.07]" />
+
+          <div className="absolute bottom-[60px] right-[18%] hidden h-[150px] w-[220px] rounded-[0_100%_0_100%] bg-white/[0.05] lg:block" />
         </div>
 
         <div className="relative w-full px-8 pb-[28px] pt-[56px] lg:pt-[80px]">
+
           <div className="grid gap-[48px] lg:grid-cols-[1.5fr_0.8fr_0.8fr_1.3fr] lg:gap-[56px]">
 
             {/* Brand */}
-            <div className="h-[250px] rounded-[24px] bg-white/30 p-[24px] pl-12 backdrop-blur-lg">
+            <div className="h-[250px] rounded-[24px] border border-white/20 bg-[#65A69A]/65 p-[24px] pl-12 backdrop-blur-lg">
               <Logo />
 
-              <p className="mt-[20px] max-w-[340px] text-[17px] leading-[27px] text-white/80">
+              <p className="mt-[20px] max-w-[340px] text-[17px] leading-[27px] text-white/90">
                 High-quality tissue products for homes, offices, hotels,
                 restaurants and industry, delivered with care.
               </p>
@@ -192,7 +168,7 @@ export default function Footer() {
 
                 <span
                   aria-hidden="true"
-                  className="mt-[12px] block h-[2px] w-[40px] bg-[#f4958a]"
+                  className="mt-[12px] block h-[3px] w-[40px] rounded-full bg-[#B5E58A]"
                 />
 
                 <ul className="mt-[22px] flex flex-col gap-[14px]">
@@ -200,7 +176,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="inline-block text-[17px] font-semibold leading-[24px] text-white/80 transition-all duration-200 hover:translate-x-[4px] hover:text-white focus-visible:text-white"
+                        className="inline-block text-[17px] font-semibold leading-[24px] text-white/85 transition-all duration-200 hover:translate-x-[4px] hover:text-[#B5E58A] focus-visible:text-[#B5E58A]"
                       >
                         {link.label}
                       </a>
@@ -218,7 +194,7 @@ export default function Footer() {
 
               <span
                 aria-hidden="true"
-                className="mt-[12px] block h-[2px] w-[40px] bg-[#f4958a]"
+                className="mt-[12px] block h-[3px] w-[40px] rounded-full bg-[#B5E58A]"
               />
 
               <ul className="mt-[22px] flex flex-col gap-[18px]">
@@ -227,7 +203,7 @@ export default function Footer() {
                     <>
                       <span
                         aria-hidden="true"
-                        className="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-full bg-white/10 text-[#cfe0c8]"
+                        className="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-full border border-white/20 bg-[#65A69A] text-white"
                       >
                         <Icon
                           type={c.type}
@@ -235,7 +211,7 @@ export default function Footer() {
                         />
                       </span>
 
-                      <span className="pt-[7px] text-[17px] font-semibold leading-[24px] text-white/80">
+                      <span className="pt-[7px] text-[17px] font-semibold leading-[24px] text-white/90">
                         {c.text}
                       </span>
                     </>
@@ -246,7 +222,7 @@ export default function Footer() {
                       {c.href ? (
                         <a
                           href={c.href}
-                          className="flex items-start gap-[14px] transition-colors duration-200 hover:[&_span:last-child]:text-white"
+                          className="flex items-start gap-[14px] transition-colors duration-200 hover:[&_span:last-child]:text-[#B5E58A]"
                         >
                           {body}
                         </a>
@@ -272,7 +248,7 @@ export default function Footer() {
                       aria-label={s.label}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="grid h-[44px] w-[44px] place-items-center rounded-full border border-white/30 text-white transition-colors duration-200 hover:border-[#f4958a] hover:bg-[#f4958a] hover:text-[#0e4d32] focus-visible:border-[#f4958a] focus-visible:bg-[#f4958a] focus-visible:text-[#0e4d32]"
+                      className="grid h-[44px] w-[44px] place-items-center rounded-full border border-white/40 text-white transition-all duration-200 hover:border-[#B5E58A] hover:bg-[#B5E58A] hover:text-[#225F58] focus-visible:border-[#B5E58A] focus-visible:bg-[#B5E58A] focus-visible:text-[#225F58]"
                     >
                       <Icon
                         type={s.type}
@@ -286,7 +262,8 @@ export default function Footer() {
           </div>
 
           {/* Copyright */}
-          <div className="mt-[56px] flex flex-col gap-[14px] border-t border-white/20 pt-[24px] text-[15px] text-white/70 lg:mt-[64px] lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-[56px] flex flex-col gap-[14px] border-t border-white/25 pt-[24px] text-[15px] text-white/80 lg:mt-[64px] lg:flex-row lg:items-center lg:justify-between">
+
             <p>
               &copy; {new Date().getFullYear()} {BRAND}. All rights reserved.
             </p>
@@ -296,7 +273,7 @@ export default function Footer() {
                 <li key={l.label}>
                   <a
                     href={l.href}
-                    className="font-semibold transition-colors duration-200 hover:text-white focus-visible:text-white"
+                    className="font-semibold transition-colors duration-200 hover:text-[#B5E58A] focus-visible:text-[#B5E58A]"
                   >
                     {l.label}
                   </a>
@@ -304,6 +281,7 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
         </div>
       </div>
     </footer>

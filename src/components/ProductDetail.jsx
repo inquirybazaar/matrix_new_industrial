@@ -1,5 +1,5 @@
 "use client";
-
+import { FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import {
@@ -251,8 +251,11 @@ const openTab = (id) => {
     const lines = product.features?.[i] ?? label;
 
     return (
-      <li key={label[0]} className="flex flex-col items-center gap-2.5 rounded-t-full rounded-b-2xl bg-linear-to-b from-[#fbdde0] to-[#fff6f6] px-1 pt-2 pb-3.5 text-center">
-        <span className="grid size-14 place-items-center rounded-full bg-brand text-white shadow-lg shadow-brand/25 ring-4 ring-white">
+      <li
+        key={label[0]}
+        className="flex flex-col items-center gap-2.5 rounded-t-full rounded-b-2xl bg-gradient-to-b from-[#E5F2E7] to-[#F8FCF8] px-1 pt-2 pb-3.5 text-center"
+      >
+        <span className="grid size-14 place-items-center rounded-full bg-[#A8CDAE] text-white shadow-lg shadow-[#A8CDAE]/25 ring-4 ring-white">
           <Icon className="size-6" strokeWidth={1.7} />
         </span>
 
@@ -303,12 +306,13 @@ const openTab = (id) => {
                 >
                   <Headset className="size-4" /> Call Us
                 </a>
-                <a
-                  href={company.phoneHref}
-                  className="flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-md border border-brand bg-[#25D366] text-white"
-                >
-                  <Headset className="size-4" /> Whatsapp
-                </a>
+             <a
+  href={company.phoneHref}
+  className="flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-md border border-[#25D366] bg-[#25D366] text-white"
+>
+  <FaWhatsapp className="size-5" />
+  Whatsapp
+</a>
               </div>
 
 <div className="mt-4 grid grid-cols-4 gap-2">
@@ -325,10 +329,10 @@ const openTab = (id) => {
 </div>
 
       <div className="min-w-0">
-        <span className="block text-[11px] font-bold leading-tight text-[#222]">
+        <span className="block text-[14px] font-bold leading-tight text-[#222]">
           {label[0]}
         </span>
-        <span className="mt-1 block text-[12px] leading-tight text-[#777]">
+        <span className="mt-1 block text-[13px] leading-tight text-[#777]">
           {label[1]}
         </span>
       </div>
