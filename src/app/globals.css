@@ -16,6 +16,8 @@
   --color-mint: #dbe9d6;
   --color-blush: #fcd6cd;
   --color-star: #fdb720;
+  --color-brand: #d9141c;
+  --color-brand-soft: #fdeeee;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
   --font-display: var(--font-serif);
@@ -104,4 +106,69 @@ section[id] {
   .tissue-track {
     animation: none;
   }
+}
+
+/*
+  Product detail artboard: coordinates come from a 1024px-wide design.
+  --u is one design pixel, so e.g. "ax-36 aw-72 fs-11" scales with the container.
+*/
+.artboard {
+  --u: calc(100cqw / 1024);
+  container-type: inline-size;
+}
+
+@utility ax-* {
+  left: calc(var(--u) * --value(number, [*]));
+}
+
+@utility ay-* {
+  top: calc(var(--u) * --value(number, [*]));
+}
+
+@utility aw-* {
+  width: calc(var(--u) * --value(number, [*]));
+}
+
+@utility ah-* {
+  height: calc(var(--u) * --value(number, [*]));
+}
+
+@utility fs-* {
+  font-size: calc(var(--u) * --value(number, [*]));
+}
+
+@utility lh-* {
+  line-height: calc(var(--u) * --value(number, [*]));
+}
+
+@utility br-* {
+  border-radius: calc(var(--u) * --value(number, [*]));
+}
+
+@utility bw-* {
+  border-width: calc(var(--u) * --value(number, [*]));
+}
+
+@utility gp-* {
+  gap: calc(var(--u) * --value(number, [*]));
+}
+
+@utility apx-* {
+  padding-inline: calc(var(--u) * --value(number, [*]));
+}
+
+@utility apy-* {
+  padding-block: calc(var(--u) * --value(number, [*]));
+}
+
+@utility pad-* {
+  padding: calc(var(--u) * --value(number, [*]));
+}
+
+@utility amt-* {
+  margin-top: calc(var(--u) * --value(number, [*]));
+}
+
+@utility shift-* {
+  transform: translateY(calc(var(--u) * --value(number, [*])));
 }

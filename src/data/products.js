@@ -38,14 +38,70 @@ const groups = {
 };
 
 const range = [
-  { id: "facial", name: "Facial Tissue", group: "tissue", image: "/images/cat-facialbg_.webp", text: "Soft, gentle tissues in a box for homes, desks and guest tables.", tags: ["200 pulls"] },
-  { id: "napkins", name: "Napkins", group: "tissue", image: "/images/cat-multipurpose_bg.webp", text: "Premium napkins for dining, catering and hospitality.", tags: ["2 ply"] },
-  { id: "toilet", name: "Toilet Roll", group: "tissue", image: "/images/cat-toilet_bg.webp", text: "Soft, strong and absorbent rolls for homes and washrooms.", tags: ["2 ply", "Pack of 4"] },
-  { id: "multipurpose", name: "Multipurpose Tissue", group: "tissue", image: "/images/cat-multipurpose_.webp", text: "One pack for the car, kitchen, home and quick cleaning.", tags: ["2 ply"] },
-  { id: "kitchen", name: "Kitchen Towel", group: "kitchen", image: "/images/cat-kitchen_bg.webp", text: "Durable, highly absorbent towels for everyday kitchen work.", tags: ["4 ply", "Pack of 3"] },
-  { id: "aluminium", name: "Aluminium Foil", group: "kitchen", image: "/images/alu_bg.webp", text: "Foil for wrapping, packing and keeping food fresh.", tags: ["72 m", "1 kg"] },
-  { id: "clingfilm", name: "Cling Film", group: "kitchen", image: "/images/cf_bg_.webp", text: "Clear film to cover and protect food.", tags: [] },
-  { id: "butterpaper", name: "Butter Paper", group: "kitchen", image: "/images/butter_p_bg.webp", text: "Food wrapping paper for rolls, snacks and bakery items.", tags: [] },
+  { 
+    id: "facial", 
+    name: "Facial Tissue", 
+    group: "tissue", 
+    image: "/images/cat-facialbg_.webp", 
+    text: "Soft, gentle facial tissues designed for everyday comfort at home, on desks, or on guest tables. Made from high-quality pulp, these tissues offer a smooth, non-irritating feel that is kind to sensitive skin. Perfect for wiping faces, hands, or surfaces, they come in a convenient boxed format that keeps them clean and easy to access. Ideal for families, offices, and hospitality settings where softness and reliability matter most every single day.", 
+    tags: ["200 pulls"] 
+  },
+  { 
+    id: "napkins", 
+    name: "Napkins", 
+    group: "tissue", 
+    image: "/images/cat-multipurpose_bg.webp", 
+    text: "Premium quality napkins crafted for dining tables, catering events, and hospitality environments. These 2-ply napkins combine strength with a soft touch, making them suitable for both casual meals and formal occasions. They absorb spills effectively while maintaining a neat appearance throughout service. Whether used in restaurants, hotels, or home gatherings, they add a refined touch and practical performance that guests and hosts can rely on without compromising on elegance or durability.", 
+    tags: ["2 ply"] 
+  },
+  { 
+    id: "toilet", 
+    name: "Toilet Roll", 
+    group: "tissue", 
+    image: "/images/cat-toilet_bg.webp", 
+    text: "Soft yet strong toilet rolls that deliver reliable absorbency for homes and commercial washrooms. The balanced 2-ply construction provides comfort during use while resisting tearing under pressure. Suitable for daily household needs and higher-traffic restrooms, these rolls maintain consistency from the first sheet to the last. Packaged for convenience, they offer a dependable solution that prioritizes hygiene, softness, and long-lasting performance for families and businesses alike.", 
+    tags: ["2 ply", "Pack of 4"] 
+  },
+  { 
+    id: "multipurpose", 
+    name: "Multipurpose Tissue", 
+    group: "tissue", 
+    image: "/images/cat-multipurpose_.webp", 
+    text: "Versatile multipurpose tissues built for the car, kitchen, home, and quick cleaning tasks. These 2-ply sheets handle light spills, wiping surfaces, and everyday messes with ease. Compact and portable, they are ideal for keeping in vehicles, drawers, or cleaning stations. Soft enough for personal use yet strong enough for practical jobs, they serve as a reliable all-rounder that simplifies daily routines across multiple spaces without the need for specialized products.", 
+    tags: ["2 ply"] 
+  },
+  { 
+    id: "kitchen", 
+    name: "Kitchen Towel", 
+    group: "kitchen", 
+    image: "/images/cat-kitchen_bg.webp", 
+    text: "Durable and highly absorbent kitchen towels engineered for everyday cooking and cleaning tasks. The 4-ply construction soaks up spills, wipes countertops, and handles greasy messes effectively while remaining strong when wet. Perfect for drying hands, cleaning appliances, or managing food preparation areas, these towels reduce the need for frequent changes. Suitable for busy home kitchens and professional settings, they deliver consistent performance that supports efficient and hygienic food handling routines.", 
+    tags: ["4 ply", "Pack of 3"] 
+  },
+  { 
+    id: "aluminium", 
+    name: "Aluminium Foil", 
+    group: "kitchen", 
+    image: "/images/alu_bg.webp", 
+    text: "Heavy-duty aluminium foil designed for wrapping, packing, and preserving food freshness. It creates an effective barrier against moisture, air, and odours, helping leftovers and prepared dishes stay longer. Ideal for covering baking trays, lining pans, or storing refrigerated items, this foil is strong enough for everyday kitchen use yet easy to shape and tear. A practical essential for homes and commercial kitchens that need reliable food protection and convenient packaging solutions.", 
+    tags: ["72 m", "1 kg"] 
+  },
+  { 
+    id: "clingfilm", 
+    name: "Cling Film", 
+    group: "kitchen", 
+    image: "/images/cf_bg_.webp", 
+    text: "Clear cling film that seals tightly to cover and protect food from air and contamination. It clings securely to bowls, plates, and containers, helping maintain freshness and prevent spills in the fridge or during transport. Transparent enough to identify contents at a glance, it is ideal for leftovers, meal prep, and short-term storage. Easy to use and versatile across kitchen tasks, this film supports hygienic food handling while keeping meals looking and tasting their best.", 
+    tags: [] 
+  },
+  { 
+    id: "butterpaper", 
+    name: "Butter Paper", 
+    group: "kitchen", 
+    image: "/images/butter_p_bg.webp", 
+    text: "Food-grade butter paper specially made for wrapping rolls, snacks, bakery items, and greasy foods. It provides a non-stick surface that prevents sticking while allowing items to breathe slightly, helping maintain texture. Suitable for sandwich wraps, pastry packaging, and lining baking trays, this paper is a kitchen staple for both home bakers and food businesses. Clean, practical, and reliable, it simplifies food presentation and storage without transferring unwanted flavours or moisture.", 
+    tags: [] 
+  },
 ];
 
 // Extra details per product. Anything set here overrides the group defaults above.
