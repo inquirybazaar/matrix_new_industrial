@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import {
   ArrowRight, BadgeCheck, Check, CirclePlus, ClipboardList, Droplet, Feather, Headset,
-  House, Layers, Leaf, Monitor, Package, ShieldCheck, Star, Truck, X,
+  House, Layers, Leaf, MessageCircle, Monitor, Package, ShieldCheck, Star, Truck, X,
 } from "lucide-react";
 import { company, enquiryHref, productRange } from "@/data/products";
 import CTA from "./CTA";
@@ -78,7 +78,9 @@ export default function ProductDetail({ product }) {
   const rating = reviewCount
     ? (product.reviews.reduce((t, r) => t + r.rating, 0) / reviewCount).toFixed(1)
     : null;
-  const save = product.mrp ? Math.round((1 - product.price / product.mrp) * 100) : 0;
+  const save = product.price && product.mrp
+    ? Math.round((1 - product.price / product.mrp) * 100)
+    : 0;
   const specs = [["Brand", "Papyrus"], ...product.specs];
   const related = productRange
     .filter((p) => p.id !== product.id)
@@ -198,21 +200,48 @@ const openTab = (id) => {
                 </div>
               )}
 
-              <div className="mt-3 flex items-center gap-3.5">
-                <span
-                  className={`${product.price ? "text-2xl" : "text-xl"} font-bold text-brand`}
-                >
-                  {product.price ? `₹ ${product.price.toFixed(2)}` : "Price on request"}
-                </span>
-                {product.price && product.mrp && (
-                  <>
-                    <span className="text-xs text-[#777] line-through">
-                      ₹{product.mrp.toFixed(2)}
+              <div className="mt-4">
+                {product.price ? (
+                  <div className="flex items-center gap-3.5">
+                    <span className="text-2xl font-bold text-brand">
+                      ₹ {product.price.toFixed(2)}
                     </span>
-                    <span className="rounded bg-brand px-2.5 py-0.5 text-3xs font-bold text-white">
-                      Save {save}%
-                    </span>
-                  </>
+                    {product.mrp && (
+                      <>
+                        <span className="text-xs text-[#777] line-through">
+                          ₹{product.mrp.toFixed(2)}
+                        </span>
+                        <span className="rounded bg-brand px-2.5 py-0.5 text-3xs font-bold text-white">
+                          Save {save}%
+                        </span>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  <div className="group relative flex max-w-md items-center justify-between gap-3 overflow-hidden rounded-xl border border-brand/20 bg-gradient-to-r from-[#fff1f2] via-white to-[#fff7f7] p-3.5 shadow-sm transition-all duration-300 hover:border-brand/40 hover:shadow-md">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-md shadow-brand/20">
+                        <MessageCircle className="size-5" strokeWidth={2} />
+                      </span>
+                      <div className="min-w-0">
+                        <span className="block text-[10px] font-semibold uppercase tracking-[1.5px] text-brand/70">
+                          Get the best deal
+                        </span>
+                        <span className="mt-0.5 block text-base font-extrabold text-[#222]">
+                          Price on Request
+                        </span>
+                        <span className="mt-0.5 block text-[10px] text-[#777]">
+                          Contact us for pricing &amp; bulk enquiries
+                        </span>
+                      </div>
+                    </div>
+                    <Link
+                      href={enquiry}
+                      className="flex shrink-0 items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-[11px] font-bold text-white transition-colors hover:bg-brand/90"
+                    >
+                      Get Quote <ArrowRight className="size-3.5" />
+                    </Link>
+                  </div>
                 )}
               </div>
 
@@ -532,30 +561,37 @@ const openTab = (id) => {
             </div>
           </div>
 
-          <h2 className="mt-3 mb-1 text-base font-bold text-[#111]">You May Also Like</h2>
-          <div className="grid grid-cols-3 gap-3 pb-6">
-            {related.map((r) => (
-              <Link
-                key={r.id}
-                href={`/products/${r.id}`}
-                className="flex h-24 items-center gap-3 rounded-lg border border-[#e8e8e8] p-2.5 shadow-sm"
-              >
-                <img
-                  src={r.image}
-                  alt=""
-                  className="h-18.5 w-28 rounded-md object-cover"
-                />
-                <span>
-                  <span className="block text-3xs font-bold text-[#111]">
-                    Papyrus {r.name}
-                  </span>
-                  <span className="mt-2 inline-flex items-center gap-1 rounded bg-brand px-2 py-0.5 text-3xs font-bold text-white">
-                    View Product <ArrowRight className="size-2" />
-                  </span>
-                </span>
-              </Link>
-            ))}
-          </div>
+     <h2 className="mt-5 mb-3 text-base font-bold text-[#111]">You May Also Like</h2>
+<div className="grid grid-cols-3 gap-4 pb-6">
+  {related.map((r) => (
+    <Link
+      key={r.id}
+      href={`/products/${r.id}`}
+      className="group flex flex-col overflow-hidden rounded-xl border border-[#e8e8e8] shadow-sm transition-shadow hover:shadow-md"
+    >
+      <img src={r.image} alt="" className="h-44 w-full object-cover" />
+
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="text-sm font-bold text-[#111]">Papyrus {r.name}</h3>
+
+        {r.intro && (
+          <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-[#555]">
+            {r.intro}
+          </p>
+        )}
+
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+          <span className="text-sm font-bold text-brand">
+            {r.price ? `₹ ${r.price.toFixed(2)}` : "Price on request"}
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-brand px-3 py-1.5 text-2xs font-bold text-white">
+            View Product <ArrowRight className="size-3" />
+          </span>
+        </div>
+      </div>
+    </Link>
+  ))}
+</div>
         </div>
 
         {/* bottom banner */}
@@ -619,9 +655,32 @@ function MobileDetail({
       />
       <div>
         <h1 className="text-3xl font-bold">Papyrus {product.name}</h1>
-        <p className="mt-2 text-xl font-bold text-brand">
-          {product.price ? `₹ ${product.price.toFixed(2)}` : "Price on request"}
-        </p>
+        {product.price ? (
+          <p className="mt-2 text-xl font-bold text-brand">
+            ₹ {product.price.toFixed(2)}
+          </p>
+        ) : (
+          <Link
+            href={enquiry}
+            className="mt-4 flex items-center gap-3 rounded-xl border border-brand/20 bg-gradient-to-r from-[#fff1f2] to-[#fff8f8] p-3.5 shadow-sm transition-all hover:border-brand/40 hover:shadow-md"
+          >
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white">
+              <MessageCircle className="size-5" strokeWidth={2} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[10px] font-semibold uppercase tracking-wider text-brand/70">
+                Get the best deal
+              </span>
+              <span className="block text-base font-extrabold text-[#222]">
+                Price on Request
+              </span>
+              <span className="block text-[10px] text-[#777]">
+                Ask us for the latest price
+              </span>
+            </span>
+            <ArrowRight className="size-5 shrink-0 text-brand" />
+          </Link>
+        )}
         <p className="mt-3 text-sm leading-relaxed">{product.intro}</p>
       </div>
 
@@ -699,23 +758,30 @@ function MobileDetail({
         </div>
       </div>
 
-      <div>
-        <h2 className="text-xl font-bold">You May Also Like</h2>
-        <ul className="mt-3 grid grid-cols-3 gap-3 text-center text-sm">
-          {related.map((r) => (
-            <li key={r.id}>
-              <Link href={`/products/${r.id}`}>
-                <img
-                  src={r.image}
-                  alt=""
-                  className="aspect-square w-full rounded-lg object-cover"
-                />
-                {r.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+<div>
+  <h2 className="text-xl font-bold">You May Also Like</h2>
+  <ul className="mt-3 space-y-3">
+    {related.map((r) => (
+      <li key={r.id}>
+        <Link
+          href={`/products/${r.id}`}
+          className="flex gap-3 rounded-xl border border-[#e8e8e8] p-3 shadow-sm"
+        >
+          <img src={r.image} alt="" className="size-24 shrink-0 rounded-lg object-cover" />
+          <div className="min-w-0">
+            <h3 className="text-sm font-bold">Papyrus {r.name}</h3>
+            {r.intro && (
+              <p className="mt-1 line-clamp-2 text-xs text-[#555]">{r.intro}</p>
+            )}
+            <p className="mt-2 text-sm font-bold text-brand">
+              {r.price ? `₹ ${r.price.toFixed(2)}` : "Price on request"}
+            </p>
+          </div>
+        </Link>
+      </li>
+    ))}
+  </ul>
+</div>
     </div>
   );
 }
