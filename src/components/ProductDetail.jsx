@@ -184,24 +184,25 @@ export default function ProductDetail({ product }) {
               </div>
 
               <p className="py-4 text-xs">{product.intro}</p>
+<ul className="my-5 grid grid-cols-5 gap-2.5">
+  {FEATURES.map(({ Icon, label }, i) => {
+    const lines = product.features?.[i] ?? label;
 
-              <div className="mt-2 grid grid-cols-5 gap-2">
-                {FEATURES.map(({ Icon, label }, i) => (
-                  <div
-                    key={label[0]}
-                    className="flex h-19 flex-col items-center justify-center gap-1 rounded-lg bg-brand-soft text-center text-3xs"
-                  >
-                    <Icon className="size-7 text-brand" strokeWidth={1.3} />
-                    <div>
-                      {(product.features?.[i] ?? label).map((line) => (
-                        <span key={line} className="block">
-                          {line}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
+    return (
+      <li key={label[0]} className="flex flex-col items-center gap-2.5 rounded-t-full rounded-b-2xl bg-linear-to-b from-[#fbdde0] to-[#fff6f6] px-1 pt-2 pb-3.5 text-center">
+        <span className="grid size-14 place-items-center rounded-full bg-brand text-white shadow-lg shadow-brand/25 ring-4 ring-white">
+          <Icon className="size-6" strokeWidth={1.7} />
+        </span>
+
+        <span className="text-[18px] leading-tight font-bold text-[#222]">
+          {lines[0]}
+          <br />
+          {lines[1]}
+        </span>
+      </li>
+    );
+  })}
+</ul>
 
               {product.packs.length > 0 && (
                 <>
