@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowRight, BadgeCheck, Check, CirclePlus, ClipboardList, Droplet, Feather, Headset,
   House, Layers, Leaf, Monitor, Package, ShieldCheck, Star, Truck, X,
@@ -88,20 +88,53 @@ export default function ProductDetail({ product }) {
   const tabs = [
     { id: "details", label: "Product Details" },
     { id: "specifications", label: "Specifications" },
-    { id: "features", label: "Features" },
+    // { id: "features", label: "Features" },
     { id: "why", label: "Why Choose Us" },
     ...(reviewCount ? [{ id: "reviews", label: `Reviews (${reviewCount})` }] : []),
     { id: "faqs", label: "FAQs" },
   ];
+useEffect(() => {
+  const sectionIds = tabs.map((tab) => `pd-${tab.id}`);
 
-  const openTab = (id) => {
-    if (id === "how-to-use") return; // disabled for now
-    setActiveTab(id);
-    const el = document.getElementById(`pd-${id}`);
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top - 90, behavior: "smooth" });
+  const handleScroll = () => {
+    const offset = 160;
+    let currentSection = tabs[0].id;
+
+    sectionIds.forEach((id, index) => {
+      const section = document.getElementById(id);
+
+      if (section && section.getBoundingClientRect().top <= offset) {
+        currentSection = tabs[index].id;
+      }
+    });
+
+    setActiveTab(currentSection);
   };
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+
+  handleScroll();
+
+  return () => window.removeEventListener("scroll", handleScroll);
+}, [product.id]);
+
+const openTab = (id) => {
+  setActiveTab(id);
+
+  const el = document.getElementById(`pd-${id}`);
+
+  if (!el) return;
+
+  const top =
+    el.getBoundingClientRect().top +
+    window.scrollY -
+    150;
+
+  window.scrollTo({
+    top,
+    behavior: "smooth",
+  });
+};
 
   return (
     <>
@@ -277,7 +310,7 @@ export default function ProductDetail({ product }) {
           </div>
 
           {/* tabs */}
-          <div className="mt-6 flex gap-4 border-b border-[#dcdcdc]">
+<div className="sticky top-12 z-30 -mx-12 mt-6 flex gap-4 border-b border-[#dcdcdc] bg-white px-12 py-2 shadow-sm">
             {tabs.map(({ id, label }) => (
               <button
                 key={id}
