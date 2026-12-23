@@ -163,9 +163,10 @@ export default function Categories() {
   );
 
   return (
-    <section
-      id="categories"
-      className="relative overflow-hidden bg-[#e3ecdf] "
+<section
+  id="categories"
+  className="relative w-full max-w-full overflow-x-clip bg-[#e3ecdf]"
+
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -244,9 +245,7 @@ export default function Categories() {
           {/* DESKTOP: GROUPED 3-CARD SLIDER */}
           <div
             ref={sliderRef}
-            className="hidden overflow-x-auto snap-x snap-mandatory
-              [scrollbar-width:none]
-              [&::-webkit-scrollbar]:hidden lg:block"
+         className="no-scrollbar hidden w-full max-w-full overflow-x-auto overflow-y-hidden snap-x snap-mandatory lg:block"
           >
             <div className="flex">
 
@@ -270,10 +269,7 @@ export default function Categories() {
 
           {/* MOBILE / TABLET: HORIZONTAL CATEGORY SCROLL */}
           <div
-            className="flex gap-[0.75rem] overflow-x-auto
-              snap-x snap-mandatory pb-8 pt-5
-              [scrollbar-width:none]
-              [&::-webkit-scrollbar]:hidden lg:hidden"
+        className="no-scrollbar flex w-full max-w-full gap-[0.75rem] overflow-x-auto overflow-y-hidden snap-x snap-mandatory pb-8 pt-5 lg:hidden"
           >
             {categories.map((category) => (
               <div

@@ -19,7 +19,7 @@ const slots = [
     label: "left-[54%] w-[16%]",
   },
   {
-    img: "left-[73%] w-[26%] bottom-[14%]",
+    img: "left-[73%] w-[22%] bottom-[12%]",
     label: "left-[78%] w-[16%]",
   },
 ];
@@ -86,7 +86,10 @@ export default function FeaturedProducts() {
           <div className="relative h-[22rem] min-w-[49rem] lg:absolute lg:left-[15rem] lg:right-[1rem] lg:top-[0.8rem] lg:min-w-0">
 
             {/* LEFT AND RIGHT SLIDER BUTTONS */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 -right-4 z-30 flex items-center justify-between px-[0.3rem]">
+            <div
+              style={{ top: "66%" }}
+              className="pointer-events-none absolute left-0 -right-4 z-30 flex -translate-y-1/2 items-center justify-between px-[0.3rem]"
+            >
 
               {/* PREVIOUS BUTTON */}
               <button
@@ -127,7 +130,7 @@ export default function FeaturedProducts() {
                   <img
                     src={p.image}
                     alt={`${p.brand} ${p.name.join(" ")}`}
-                    className={`absolute h-auto max-h-[85%] origin-bottom scale-125 object-contain drop-shadow-[0_0.9rem_0.8rem_rgb(90_50_40/0.25)] ${slots[i].img}`}
+                    className={`absolute h-auto max-h-[85%] origin-bottom scale-[1.18] object-contain drop-shadow-[0_0.9rem_0.8rem_rgb(90_50_40/0.25)] ${slots[i].img}`}
                   />
                 </Link>
 
