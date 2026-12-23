@@ -40,10 +40,14 @@ export default function ProductGrid() {
             id={p.id}
             className="flex scroll-mt-[5rem] flex-col overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0.8rem_1.6rem_-1.2rem_rgb(60_80_60/0.55)]"
           >
-            <img src={p.image} alt={`Papyrus ${p.name}`} loading="lazy" className="aspect-[3/2] w-full object-cover" />
+            <Link href={`/products/${p.id}`} tabIndex={-1}>
+              <img src={p.image} alt={`Papyrus ${p.name}`} loading="lazy" className="aspect-[3/2] w-full object-cover" />
+            </Link>
             <div className="flex flex-1 flex-col p-[1.2rem]">
               <p className="text-[0.62rem] font-bold uppercase tracking-[0.18em] text-coral-dark">Papyrus®</p>
-              <h2 className="mt-[0.3rem] text-[1.2rem] font-bold text-forest">{p.name}</h2>
+              <h2 className="mt-[0.3rem] text-[1.2rem] font-bold text-forest">
+                <Link href={`/products/${p.id}`} className="hover:underline">{p.name}</Link>
+              </h2>
               <p className="mt-[0.5rem] text-[0.78rem] font-medium leading-[1.25rem] text-muted">{p.text}</p>
               {p.tags.length > 0 && (
                 <ul className="mt-[0.8rem] flex flex-wrap gap-[0.4rem]">
@@ -52,7 +56,10 @@ export default function ProductGrid() {
                   ))}
                 </ul>
               )}
-              <div className="mt-auto pt-[1rem]">
+              <div className="mt-auto flex flex-wrap items-center gap-[0.8rem] pt-[1rem]">
+                <Link href={`/products/${p.id}`} className="text-[0.72rem] font-bold text-forest underline">
+                  View details<span className="sr-only"> of {p.name}</span>
+                </Link>
                 <Link
                   href={`/contact?product=${encodeURIComponent(p.name)}#contact`}
                   className="inline-flex items-center gap-[0.4rem] rounded-full bg-coral px-[1.1rem] py-[0.55rem] text-[0.72rem] font-bold text-white transition hover:bg-coral-dark"

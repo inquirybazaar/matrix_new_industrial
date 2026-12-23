@@ -20,7 +20,7 @@ export default function PageHero({ eyebrow, title, text, image, crumb }) {
           <nav aria-label="Breadcrumb" className="text-[0.7rem] font-semibold text-muted">
             <Link href="/" className="hover:text-forest">Home</Link>
             <span aria-hidden="true"> / </span>
-            <span aria-current="page" className="text-forest">{crumb}</span>
+            <span aria-current="page" className="text-">{crumb}</span>
           </nav>
           <p className="mt-[1.2rem] text-[0.7rem] font-bold uppercase tracking-[0.18em] text-coral-dark">{eyebrow}</p>
           <h1 className="mt-[0.6rem] text-[2.1rem] font-bold leading-[1.12] tracking-tight text-forest-deep lg:text-[2.8rem]">

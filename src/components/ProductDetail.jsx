@@ -1,32 +1,12 @@
 "use client";
 
+import Link from "next/link";
+import { useState } from "react";
+import { company, enquiryHref, productRange } from "@/data/products";
 
 const RED = "#d9141c";
 const PINK = "#fdeeee";
 const GOLD = "#f5b400";
-
-const IMG = {
-  main: "/images/product/main.jpg",
-  thumbs: [
-    "/images/product/thumb-1.jpg",
-    "/images/product/thumb-2.jpg",
-    "/images/product/thumb-3.jpg",
-    "/images/product/thumb-4.jpg",
-    "/images/product/thumb-5.jpg",
-  ],
-  texture: "/images/product/texture.jpg",
-  spaces: [
-    "/images/spaces/home.jpg",
-    "/images/spaces/office.jpg",
-    "/images/spaces/travel.jpg",
-    "/images/spaces/daily-use.jpg",
-  ],
-  compare: "/images/product/compare.jpg",
-  avatars: ["/images/people/rohit.jpg", "/images/people/priya.jpg", "/images/people/amit.jpg"],
-  related: ["/images/related/kitchen-towel.png", "/images/related/napkins.png", "/images/related/foil.png"],
-  banner: "/images/product/banner-box.png",
-};
-
 
 const U = (n) => `calc(var(--u) * ${n})`;
 const KEEP = new Set(["fontWeight", "opacity", "zIndex", "flex", "flexGrow", "flexShrink", "order"]);
@@ -145,9 +125,16 @@ const RedCheck = ({ cx, cy, size = 16 }) => (
   </span>
 );
 
-/* ───────────────────────── page ───────────────────────── */
 
-export default function ProductDetail() {
+export default function ProductDetail({ product }) {
+  const [pack, setPack] = useState(0);
+  const [thumb, setThumb] = useState(0);
+  const gallery = product.gallery.slice(0, 5);
+  const enquiry = enquiryHref(product, product.packs[pack]);
+  const reviewCount = product.reviews.length;
+  const rating = reviewCount ? (product.reviews.reduce((t, r) => t + r.rating, 0) / reviewCount).toFixed(1) : null;
+  const shift = reviewCount ? 0 : -125; // close the gap when there are no reviews
+  const save = product.mrp ? Math.round((1 - product.price / product.mrp) * 100) : 0;
   const features = [
     { i: "feather", l: ["Ultra Soft", "Touch"], x: 554, w: 80 },
     { i: "droplet", l: ["Highly", "Absorbent"], x: 643, w: 80 },
@@ -155,164 +142,122 @@ export default function ProductDetail() {
     { i: "shield", l: ["Hygienic", "& Safe"], x: 824, w: 80 },
     { i: "leaf", l: ["Multi", "Purpose"], x: 914, w: 84 },
   ];
-  const packs = [
-    { x: 554, w: 139, a: "200 Pulls", b: "(Single Box)", on: true },
-    { x: 705, w: 141, a: "Pack of 3", b: "(200 Pulls Each)" },
-    { x: 858, w: 140, a: "Pack of 6", b: "(200 Pulls Each)" },
-  ];
   const trust = [
     { i: "truck", cx: 570, tx: 591, l: ["Fast Delivery", "Across India"] },
-    { i: "shield", cx: 696, tx: 718, l: ["Secure", "Payments"] },
+    { i: "shield", cx: 696, tx: 718, l: ["Quality", "Assured"] },
     { i: "headset", cx: 809, tx: 830, l: ["Dedicated", "Support"] },
     { i: "package", cx: 921, tx: 941, l: ["Bulk Orders", "Available"] },
   ];
-  const specs = [
-    ["Brand", "Papyrus"], ["Product Type", "Facial Tissue"], ["Material", "Premium Quality Tissue"],
-    ["Ply", "2 Ply"], ["Pulls per Box", "200 Pulls"], ["Box Dimensions", "Approx. 22 cm × 11 cm × 8 cm"],
-    ["Ideal For", "Home, Office, Travel, Daily Use"],
-  ];
-  const spaces = [
-    { x: 36, w: 168, label: "Home", icon: "house", plain: true, pill: [82, 82], tint: "#cfc4b2" },
-    { x: 213, w: 168, label: "Office", icon: "monitor", pill: [258, 82], tint: "#c9d3c9" },
-    { x: 391, w: 164, label: "Travel", icon: "car", pill: [435, 82], tint: "#8a8478" },
-    { x: 564, w: 167, label: "Daily Use", icon: "shield", pill: [603, 89], tint: "#e3d9c9" },
-  ];
-  const compare = ["Soft & Gentle on Skin", "High Absorbency", "Strong & Tear-Resistant", "Hygienic Packaging", "Multi-Purpose Use"];
+  const specs = [["Brand", "Papyrus"], ...product.specs];
+  const spaces = product.spaces.map((s, i) => ({
+    ...s,
+    ...[{ x: 36, w: 168 }, { x: 213, w: 168 }, { x: 391, w: 164 }, { x: 564, w: 167 }][i],
+  }));
+  const compare = product.compare;
   const certs = [
     { i: "medical", l: ["Hygienically", "Processed"], x: 666, w: 83 },
     { i: "leaf", l: ["Skin", "Friendly"], x: 750, w: 82 },
     { i: "badge", l: ["Quality", "Assured"], x: 834, w: 80 },
     { i: "shield", l: ["Safe for", "Daily Use"], x: 917, w: 80 },
   ];
-  const reviews = [
-    { x: 243, w: 233, nx: 304, tx: 304, name: "Rohit Mehta", text: ["Super soft and highly absorbent. Perfect", "for daily use at home."] },
-    { x: 496, w: 234, nx: 558, tx: 558, name: "Priya Sharma", text: ["Gentle on skin and great quality. I keep", "it at my office desk."] },
-    { x: 750, w: 236, nx: 814, tx: 811, name: "Amit Verma", text: ["Very useful and hygienic. Value for money!"] },
-  ];
-  const related = [
-    { x: 36, w: 286, ix: 59, iw: 112, tx: 190, ty: 1343, name: "Papyrus Kitchen Towel", bx: 190 },
-    { x: 335, w: 292, ix: 357, iw: 110, tx: 495, ty: 1342, name: "Papyrus Napkins", bx: 492 },
-    { x: 641, w: 298, ix: 653, iw: 133, tx: 803, ty: 1342, name: "Papyrus Aluminium Foil", bx: 803 },
-  ];
+  const reviews = product.reviews.slice(0, 3).map((r, i) => ({ ...r, x: [243, 496, 750][i] }));
+  const related = productRange
+    .filter((p) => p.id !== product.id)
+    .sort((a, b) => (b.group === product.group) - (a.group === product.group))
+    .slice(0, 3)
+    .map((p, i) => ({ ...p, x: [36, 351, 666][i] }));
 
   return (
-    <section id="product-detail" className="relative bg-white font-['Inter',system-ui,sans-serif] text-[#222]">
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@1,800&display=swap');`}</style>
+    <section id="product-detail" className="relative bg-white text-[#222]">
 
-      <div className="mx-auto max-w-[1600px] [--u:calc(100cqw/1024)] [container-type:inline-size]">
-        <div className="relative w-full overflow-hidden" style={{ height: U(1536) }}>
+      <MobileDetail product={product} enquiry={enquiry} specs={specs} related={related} pack={pack} setPack={setPack} />
 
-          {/* ───── top red bar ───── */}
-          <A x={0} y={0} w={1024} h={24} style={{ background: RED }} />
-          <Ico n="check" cx={41} cy={12} size={10} color="#fff" sw={2.6} />
-          <T x={51} y={12} size={9.5} weight={500} color="#fff">Premium Tissue Solutions for Home, Office & Business</T>
-          <A x={600} y={0} w={392} h={24} className="flex items-center justify-end text-white" style={{ gap: 13, fontSize: 8.2, fontWeight: 500 }}>
-            <span className="flex items-center whitespace-nowrap" style={{ gap: 5 }}><Ico n="truck" size={11} />Fast Delivery Across India</span>
-            <span className="block bg-white/80" style={{ width: 1, height: 12 }} />
-            <span className="flex items-center whitespace-nowrap" style={{ gap: 5 }}><Ico n="package" size={11} />Bulk Orders</span>
-            <span className="block bg-white/80" style={{ width: 1, height: 12 }} />
-            <span className="flex items-center whitespace-nowrap" style={{ gap: 5 }}><Ico n="shield" size={11} />Secure Payments</span>
-          </A>
-
-          {/* ───── header ───── */}
-          <A x={0} y={24} w={1024} h={47} style={{ borderBottom: "1px solid #e6e6e6" }} />
-          {/* logo */}
-          <A x={38} y={33} w={30} h={30} className="grid place-items-center rounded-full" style={{ border: `${2.4 * 1}px solid ${RED}`, borderWidth: 0 }}>
-            <span className="grid h-full w-full place-items-center rounded-full font-['Poppins',sans-serif] font-extrabold italic" style={{ color: RED, fontSize: U(15), boxShadow: `inset 0 0 0 ${U(2.4)} ${RED}` }}>M</span>
-          </A>
-          <T x={73} y={48} size={21} weight={800} color={RED} className="font-['Poppins',sans-serif] italic" style={{ letterSpacing: "-0.02em" }}>PAPYRUS</T>
-          <T x={160} y={39} size={6} weight={700} color={RED}>®</T>
-          {/* nav */}
-          <T x={352} y={47} size={11.5} weight={500}>Home</T>
-          <T x={411} y={47} size={11.5} weight={500}>Products</T>
-          <Ico n="down" cx={465} cy={48} size={9} sw={2.2} color="#222" />
-          <T x={495} y={47} size={11.5} weight={500}>About Us</T>
-          <T x={572} y={47} size={11.5} weight={500}>Blog</T>
-          <T x={624} y={47} size={11.5} weight={500}>Contact Us</T>
-          {/* header icons */}
-          <Ico n="search" cx={880} cy={47} size={19} sw={1.7} color="#222" />
-          <Ico n="user" cx={913} cy={47} size={19} sw={1.7} color="#222" />
-          <Ico n="heart" cx={945} cy={47} size={19} sw={1.7} color="#222" />
-          <Ico n="cart" cx={980} cy={48} size={19} sw={1.7} color="#222" />
-          <A x={986} y={34} w={12} h={12} className="grid place-items-center rounded-full text-white" style={{ background: RED, fontSize: 7.5, fontWeight: 700 }}>0</A>
-
-          {/* ───── breadcrumb ───── */}
-          <A x={36} y={80} h={18} className="flex items-center whitespace-nowrap text-[#555]" style={{ fontSize: 9.5, gap: 9 }}>
-            <span>Home</span><Ico n="right" size={8} sw={2} />
-            <span>Products</span><Ico n="right" size={8} sw={2} />
-            <span>Facial Tissue</span><Ico n="right" size={8} sw={2} />
-            <span style={{ color: RED, fontWeight: 500 }}>Papyrus Facial Tissue</span>
-          </A>
+      <div className="mx-auto hidden max-w-full [--u:calc(100cqw/1024)] [container-type:inline-size] lg:block">
+        <div className="relative w-full overflow-hidden" style={{ height: U(1465 + shift) }}>
+        <div className="absolute inset-x-0" style={{ top: U(-71) }}>
 
           {/* ───── gallery ───── */}
-          <Ico n="up" cx={72} cy={115} size={14} sw={2.2} color="#222" />
-          {[127, 196, 264, 336, 409].map((y, i) => (
-            <A key={i} x={36} y={y} w={72} h={64} className="overflow-hidden bg-[#f1f1f1]"
-              style={{ borderRadius: 6, border: i === 0 ? `${U(2)} solid ${RED}` : "1px solid #e4e4e4" }}>
-              {/* IMAGE SLOT thumb */}
-              <Img src={IMG.thumbs[i]} />
-            </A>
+          {gallery.length > 1 && gallery.map((src, i) => (
+            <button key={src} type="button" aria-label={`Show image ${i + 1}`} aria-pressed={i === thumb} onClick={() => setThumb(i)}
+              className="absolute cursor-pointer overflow-hidden bg-[#f1f1f1]"
+              style={{ left: U(36), top: U(115 + i * 72), width: U(72), height: U(64), borderRadius: U(6), border: i === thumb ? `${U(2)} solid ${RED}` : "1px solid #e4e4e4" }}>
+              <Img src={src} contain />
+            </button>
           ))}
-          <Ico n="down" cx={72} cy={487} size={14} sw={2.2} color="#222" />
-          <A x={121} y={115} w={406} h={418} className="overflow-hidden bg-[#ececea]" style={{ borderRadius: 8 }}>
-            {/* IMAGE SLOT main */}
-            <Img src={IMG.main} />
+          <A x={gallery.length > 1 ? 121 : 36} y={115} w={gallery.length > 1 ? 406 : 491} h={418} className="overflow-hidden bg-white" style={{ borderRadius: 8, border: "1px solid #eee" }}>
+            <Img src={gallery[thumb]} contain />
           </A>
 
           {/* ───── info ───── */}
-          <T x={552} y={127} size={25.5} weight={700} color="#111" style={{ letterSpacing: "-0.01em" }}>Papyrus Facial Tissue</T>
+          <T x={552} y={127} size={25.5} weight={700} color="#111" style={{ letterSpacing: "-0.01em" }}>Papyrus {product.name}</T>
           <A x={554} y={141} h={24} className="flex items-center whitespace-nowrap" style={{ fontSize: 14, gap: 9, color: "#222" }}>
-            <span>Ultra Soft</span><span className="block bg-[#555]" style={{ width: 1, height: 12 }} />
-            <span>Skin Friendly</span><span className="block bg-[#555]" style={{ width: 1, height: 12 }} />
-            <span>Hygienic & Safe</span>
+            {product.highlights.map((h, i) => (
+              <span key={h} className="flex items-center" style={{ gap: U(9) }}>
+                {i > 0 && <span className="block bg-[#555]" style={{ width: 1, height: U(12) }} />}
+                {h}
+              </span>
+            ))}
           </A>
-          <Stars x={562} y={177} size={15} step={15.8} />
-          <T x={642} y={177} size={10.5} color="#222">4.8 (128 Reviews)</T>
-          <T x={555} y={205} size={24} weight={700} color="#d8141c">₹ 145.00</T>
-          <T x={657} y={205} size={11.5} color="#777" style={{ textDecoration: "line-through" }}>₹160.00</T>
-          <A x={724} y={194} w={64} h={21} className="grid place-items-center text-white" style={{ background: RED, borderRadius: 4, fontSize: 10, fontWeight: 700 }}>Save 9%</A>
-          <T x={555} y={229} size={12} lh={17.5} color="#222">
-            <Line>Experience everyday comfort with Papyrus Facial Tissue.  Made from</Line>
-            <Line>premium quality material, it is ultra soft, gentle on skin, and ideal for home,</Line>
-            <Line>office, travel and daily use.</Line>
-          </T>
+          {rating && (
+            <>
+              <Stars x={562} y={177} size={15} step={15.8} />
+              <T x={642} y={177} size={10.5} color="#222">{rating} ({reviewCount} Reviews)</T>
+            </>
+          )}
+          <A x={555} y={192} h={26} className="flex items-center whitespace-nowrap" style={{ gap: 14 }}>
+            {product.price ? (
+              <>
+                <span style={{ fontSize: U(24), fontWeight: 700, color: "#d8141c" }}>₹ {product.price.toFixed(2)}</span>
+                {product.mrp && (
+                  <>
+                    <span style={{ fontSize: U(11.5), color: "#777", textDecoration: "line-through" }}>₹{product.mrp.toFixed(2)}</span>
+                    <span className="text-white" style={{ background: RED, borderRadius: U(4), fontSize: U(10), fontWeight: 700, padding: `${U(3)} ${U(10)}` }}>Save {save}%</span>
+                  </>
+                )}
+              </>
+            ) : (
+              <span style={{ fontSize: U(20), fontWeight: 700, color: "#d8141c" }}>Price on request</span>
+            )}
+          </A>
+          <div className="absolute" style={{ left: U(555), top: U(221), width: U(440), fontSize: U(12), lineHeight: U(17.5) }}>
+            {product.intro}
+          </div>
 
           {/* feature tiles */}
-          {features.map((f) => (
+          {features.map((f, fi) => (
             <A key={f.i + f.x} x={f.x} y={279} w={f.w} h={75} style={{ background: PINK, borderRadius: 8 }}>
               <Ico n={f.i} cx={f.w / 2} cy={20} size={28} sw={1.3} color={RED} />
               <div className="absolute inset-x-0 text-center" style={{ top: U(40), fontSize: U(10), lineHeight: U(13), color: "#222" }}>
-                <span className="block">{f.l[0]}</span><span className="block">{f.l[1]}</span>
+                <span className="block">{(product.features?.[fi] ?? f.l)[0]}</span><span className="block">{(product.features?.[fi] ?? f.l)[1]}</span>
               </div>
             </A>
           ))}
 
           {/* pack size */}
-          <T x={555} y={376} size={11.5} weight={700} color="#111">Select Pack Size</T>
-          {packs.map((p) => (
-            <A key={p.a} x={p.x} y={389} w={p.w} h={42}
+          {product.packs.length > 0 && <T x={555} y={376} size={11.5} weight={700} color="#111">Select Pack Size</T>}
+          {product.packs.map((p, i) => (
+            <button key={p} type="button" aria-pressed={i === pack} onClick={() => setPack(i)}
+              className="absolute cursor-pointer"
               style={{
-                borderRadius: 8, textAlign: "center",
-                background: p.on ? "#fff5f5" : "#f3f3f3",
-                border: p.on ? `${U(1.5)} solid ${RED}` : "1px solid #e2e2e2",
+                left: U(554 + i * 152), top: U(389), width: U(139), height: U(42), borderRadius: U(8),
+                fontSize: U(11.5), fontWeight: i === pack ? 700 : 500, color: i === pack ? RED : "#333",
+                background: i === pack ? "#fff5f5" : "#f3f3f3",
+                border: i === pack ? `${U(1.5)} solid ${RED}` : "1px solid #e2e2e2",
               }}>
-              <div className="absolute inset-x-0" style={{ top: U(7), fontSize: U(11.5), lineHeight: U(14), fontWeight: p.on ? 700 : 500, color: p.on ? RED : "#333" }}>{p.a}</div>
-              <div className="absolute inset-x-0" style={{ top: U(21.5), fontSize: U(10.3), lineHeight: U(13), color: p.on ? RED : "#666" }}>{p.b}</div>
-              {p.on && <RedCheck cx={p.w - 11} cy={4} size={16} />}
-            </A>
+              {p}
+              {i === pack && <RedCheck cx={128} cy={4} size={16} />}
+            </button>
           ))}
 
-          {/* qty + buttons */}
-          <A x={554} y={447} w={96} h={34} style={{ border: "1px solid #cfcfcf", borderRadius: 6 }} />
-          <Ico n="minus" cx={571} cy={464} size={12} sw={2} color="#222" />
-          <T x={598} y={464} w={8} size={12} weight={500} align="center" color="#111">1</T>
-          <Ico n="plus" cx={632} cy={464} size={12} sw={2} color="#222" />
-          <A x={666} y={447} w={180} h={34} style={{ background: RED, borderRadius: 6 }} />
-          <Ico n="cart" cx={720} cy={464} size={16} sw={2} color="#fff" />
-          <T x={738} y={464} size={12} weight={700} color="#fff">Add to Cart</T>
-          <A x={860} y={447} w={138} h={34} style={{ border: `${U(1.5)} solid ${RED}`, borderRadius: 6 }} />
-          <Ico n="bolt" cx={903} cy={464} size={16} sw={2} color={RED} />
-          <T x={918} y={464} size={12} weight={700} color={RED}>Buy Now</T>
+          {/* buttons */}
+          <Link href={enquiry} className="absolute flex items-center justify-center text-white"
+            style={{ left: U(554), top: U(447), width: U(292), height: U(34), gap: U(8), background: RED, borderRadius: U(6), fontSize: U(12), fontWeight: 700 }}>
+            Enquire Now <Ico n="arrow" size={14} sw={2.2} />
+          </Link>
+          <a href={company.phoneHref} className="absolute flex items-center justify-center"
+            style={{ left: U(860), top: U(447), width: U(138), height: U(34), gap: U(6), border: `${U(1.5)} solid ${RED}`, borderRadius: U(6), fontSize: U(12), fontWeight: 700, color: RED }}>
+            <Ico n="headset" size={15} sw={2} /> Call Us
+          </a>
 
           {/* trust row */}
           {trust.map((t) => (
@@ -327,19 +272,16 @@ export default function ProductDetail() {
           {/* ───── tabs ───── */}
           <A x={32} y={587} w={960} h={1} style={{ background: "#dcdcdc" }} />
           <A x={32} y={557} w={144} h={31} className="grid place-items-center text-white" style={{ background: RED, borderRadius: 6, fontSize: 11.5, fontWeight: 600 }}>Product Details</A>
-          {[["Specifications", 250], ["Features", 380], ["How to Use", 500], ["Reviews (128)", 634], ["FAQs", 751]].map(([l, c]) => (
+          {[["Specifications", 250], ["Features", 380], ["How to Use", 500], ...(reviewCount ? [[`Reviews (${reviewCount})`, 634]] : []), ["FAQs", 751]].map(([l, c]) => (
             <T key={l} x={c - 60} w={120} y={570} size={11.5} weight={500} align="center" color="#222">{l}</T>
           ))}
 
           {/* ───── product details ───── */}
           <T x={39} y={616} size={15.5} weight={700} color="#111">Product Details</T>
-          <T x={39} y={636} size={11} lh={15.4} color="#222">
-            <Line>Papyrus Facial Tissue is designed to bring softness, strength, and hygiene</Line>
-            <Line>together in one essential product. With its gentle texture and high absorbency,</Line>
-            <Line>it offers a refreshing and comfortable experience for everyday use.</Line>
-            <Line>Perfect for home, office, travel, and on-the-go needs.</Line>
+          <T x={39} y={636} w={420} size={11} lh={15.4} color="#222" className="!whitespace-normal">
+            {product.details.map((l) => <Line key={l}>{l}</Line>)}
           </T>
-          {["Made from premium quality tissue", "Soft, smooth, and gentle on skin", "High absorbency for effective use", "Hygienically packed for everyday safety", "Convenient and multipurpose use"].map((t, i) => {
+          {product.points.map((t, i) => {
             const y = [707, 726, 744, 762, 781][i];
             return (
               <div key={t}>
@@ -364,13 +306,7 @@ export default function ProductDetail() {
             );
           })}
           <A x={814} y={618} w={168} h={162} className="overflow-hidden bg-[#f1f1f1]" style={{ borderRadius: 12 }}>
-            {/* IMAGE SLOT texture */}
-            <Img src={IMG.texture} />
-            <div className="absolute bottom-0 right-0 flex flex-col items-center justify-center text-white"
-              style={{ width: U(76), height: U(38), background: RED, borderTopLeftRadius: U(6) }}>
-              <span style={{ fontSize: U(13.5), fontWeight: 700, lineHeight: U(15) }}>2 Ply</span>
-              <span style={{ fontSize: U(10), lineHeight: U(12) }}>Extra Soft</span>
-            </div>
+            <Img src={product.image} />
           </A>
 
           <A x={32} y={812} w={960} h={1} style={{ background: "#e6e6e6" }} />
@@ -381,7 +317,7 @@ export default function ProductDetail() {
             <div key={s.label}>
               <A x={s.x} y={849} w={s.w} h={135} className="overflow-hidden" style={{ borderRadius: 8, background: s.tint }}>
                 {/* IMAGE SLOT space */}
-                <Img src={IMG.spaces[spaces.indexOf(s)]} />
+                <Img src={s.image} />
               </A>
               <A x={s.pill[0]} y={956} w={s.pill[1]} h={22} className="flex items-center justify-center bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12)]" style={{ borderRadius: 11, gap: 5 }}>
                 {s.plain ? (
@@ -406,7 +342,7 @@ export default function ProductDetail() {
           </A>
           <T x={776} y={852} size={14} weight={700} color="#111">Why Choose</T>
           <T x={776} y={873} size={24} weight={700} color={RED}>Papyrus?</T>
-          {[["Softness you can feel", 908], ["Strength you can trust", 936], ["Hygiene for your family", 962]].map(([t, y]) => (
+          {product.why.map((t, i) => [t, 908 + i * 27]).map(([t, y]) => (
             <div key={t}>
               <RedCheck cx={786} cy={y} size={17} />
               <T x={805} y={y} size={12.2} weight={500} color="#222">{t}</T>
@@ -417,14 +353,14 @@ export default function ProductDetail() {
 
           {/* ───── comparison ───── */}
           <T x={39} y={1019} size={16} weight={700} color="#111">
-            Papyrus <span style={{ color: RED, fontStyle: "italic", letterSpacing: "-0.06em" }}>vs</span> Ordinary Facial Tissue
+            Papyrus <span style={{ color: RED, fontStyle: "italic", letterSpacing: "-0.06em" }}>vs</span> Ordinary {product.name}
           </T>
           <A x={36} y={1037} w={386} h={119} className="overflow-hidden bg-white" style={{ border: "1px solid #dcdcdc", borderRadius: 4 }}>
             <div className="absolute inset-x-0 top-0" style={{ height: U(23), background: "#f0f0f0" }} />
             <div className="absolute top-0" style={{ left: U(142), width: U(128), height: U(23), background: RED }} />
             <div className="absolute flex items-center" style={{ left: U(8), top: 0, height: U(23), fontSize: U(9.5), fontWeight: 700, color: "#222" }}>Features</div>
-            <div className="absolute flex items-center justify-center text-white" style={{ left: U(142), width: U(128), top: 0, height: U(23), fontSize: U(9.5), fontWeight: 700 }}>Papyrus Facial Tissue</div>
-            <div className="absolute flex items-center justify-center" style={{ left: U(270), width: U(116), top: 0, height: U(23), fontSize: U(9.5), fontWeight: 700, color: "#222" }}>Ordinary Tissue</div>
+            <div className="absolute flex items-center justify-center text-white" style={{ left: U(142), width: U(128), top: 0, height: U(23), fontSize: U(9.5), fontWeight: 700 }}>Papyrus {product.name}</div>
+            <div className="absolute flex items-center justify-center" style={{ left: U(270), width: U(116), top: 0, height: U(23), fontSize: U(9.5), fontWeight: 700, color: "#222" }}>Ordinary</div>
             {compare.map((c, i) => {
               const top = 23 + i * 19.2;
               return (
@@ -441,75 +377,58 @@ export default function ProductDetail() {
           </A>
           <A x={439} y={1031} w={200} h={125} className="overflow-hidden" style={{ borderRadius: 8, background: "linear-gradient(135deg,#f3c4c6,#fbe2e2)" }}>
             {/* IMAGE SLOT compare */}
-            <Img src={IMG.compare} />
+            <Img src={product.image} />
           </A>
 
           {/* certifications */}
           <T x={669} y={1034} size={15.6} weight={700} color="#111">Certifications & Trust</T>
-          {certs.map((c) => (
+          {certs.map((c, i) => (
             <A key={c.i + c.x} x={c.x} y={1054} w={c.w} h={90} style={{ background: PINK, borderRadius: 6 }}>
               <Ico n={c.i} cx={c.w / 2} cy={28} size={30} sw={1.3} color={RED} />
               <div className="absolute inset-x-0 text-center" style={{ top: U(48), fontSize: U(10.3), lineHeight: U(14), fontWeight: 500, color: "#222" }}>
-                <span className="block">{c.l[0]}</span><span className="block">{c.l[1]}</span>
+                <span className="block">{(product.certs[i] ?? c.l)[0]}</span><span className="block">{(product.certs[i] ?? c.l)[1]}</span>
               </div>
             </A>
           ))}
 
           <A x={32} y={1168} w={960} h={1} style={{ background: "#e6e6e6" }} />
 
-          {/* ───── reviews ───── */}
-          <T x={32} y={1184} size={16} weight={700} color="#111">Customer Reviews (128)</T>
-          <T x={880} y={1187} w={96} size={10.5} weight={500} color={RED} align="right">View All Reviews</T>
-          <Ico n="arrow" cx={987} cy={1187} size={11} sw={2.2} color={RED} />
+          {/* ───── reviews (only when the product has real ones) ───── */}
+          {reviewCount > 0 && (
+            <>
+              <T x={32} y={1184} size={16} weight={700} color="#111">Customer Reviews ({reviewCount})</T>
+              <A x={36} y={1206} w={164} h={73} style={{ background: PINK, borderRadius: 8 }} />
+              <T x={63} y={1227} size={26} weight={700} color="#111">{rating}</T>
+              <T x={108} y={1230} size={13} color="#333">/5</T>
+              <T x={63} y={1262} size={11} weight={500} color="#222">Based on {reviewCount} reviews</T>
+              {reviews.map((r) => (
+                <A key={r.name} x={r.x} y={1207} w={r.w ?? 236} h={70} className="overflow-hidden bg-white" style={{ borderRadius: 8, border: "1px solid #e8e8e8", padding: 8, fontSize: 8.5 }}>
+                  <strong className="block">{r.name} · {r.rating}/5</strong>
+                  <span className="text-[#555]">{r.text}</span>
+                </A>
+              ))}
+              <A x={32} y={1293} w={960} h={1} style={{ background: "#e6e6e6" }} />
+            </>
+          )}
 
-          <A x={36} y={1206} w={164} h={73} style={{ background: PINK, borderRadius: 8 }} />
-          <T x={63} y={1227} size={26} weight={700} color="#111">4.8</T>
-          <T x={108} y={1230} size={13} color="#333">/5</T>
-          <Stars x={71} y={1249} size={16} step={17.4} />
-          <T x={63} y={1266} size={11} weight={500} color="#222">Based on 128 reviews</T>
-          <A x={222} y={1210} w={1} h={65} style={{ background: "#dcdcdc" }} />
-
-          {reviews.map((r, i) => (
-            <div key={r.name}>
-              <A x={r.x} y={1207} w={r.w} h={67} className="bg-white shadow-[0_1px_4px_rgba(0,0,0,0.1)]" style={{ borderRadius: 8, border: "1px solid #e8e8e8" }} />
-              <A x={r.x + 14} y={1212} w={32} h={32} className="overflow-hidden rounded-full bg-[#ddd]">
-                {/* IMAGE SLOT avatar */}
-                <Img src={IMG.avatars[i]} />
-              </A>
-              <T x={r.nx} y={1221} size={9.2} weight={700} color="#111">{r.name}</T>
-              <Stars x={r.nx + 4.5} y={1234} size={9.5} step={10.2} />
-              <T x={r.tx} y={1248} size={8.2} lh={12} color="#555">
-                {r.text.map((l) => <Line key={l}>{l}</Line>)}
-              </T>
-            </div>
-          ))}
-
-          <A x={32} y={1293} w={960} h={1} style={{ background: "#e6e6e6" }} />
-
+          <div className="absolute inset-x-0 top-0" style={{ transform: `translateY(${U(shift)})`, height: 0 }}>
           {/* ───── you may also like ───── */}
           <T x={33} y={1309} size={15.5} weight={700} color="#111">You May Also Like</T>
-          {related.map((r, i) => (
-            <div key={r.name}>
-              <A x={r.x} y={1326} w={r.w} h={95} className="bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)]" style={{ borderRadius: 10, border: "1px solid #e8e8e8" }} />
-              <A x={r.ix} y={1337} w={r.iw} h={74}>
-                {/* IMAGE SLOT related */}
-                <Img src={IMG.related[i]} contain />
-              </A>
-              <T x={r.tx} y={r.ty} size={10.3} weight={700} color="#111">{r.name}</T>
-              <A x={r.bx} y={1379} w={86} h={18} className="flex items-center justify-center text-white" style={{ background: RED, borderRadius: 4, gap: 4, fontSize: 8.5, fontWeight: 700 }}>
-                View Product <Ico n="arrow" size={8} sw={2.6} />
-              </A>
-            </div>
+          {related.map((r) => (
+            <Link key={r.id} href={`/products/${r.id}`} className="absolute flex items-center bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)]"
+              style={{ left: U(r.x), top: U(1326), width: U(304), height: U(95), gap: U(12), padding: U(10), borderRadius: U(10), border: "1px solid #e8e8e8" }}>
+              <img src={r.image} alt="" className="object-cover" style={{ width: U(112), height: U(74), borderRadius: U(6) }} />
+              <span>
+                <span className="block" style={{ fontSize: U(10.3), fontWeight: 700, color: "#111" }}>Papyrus {r.name}</span>
+                <span className="inline-flex items-center text-white" style={{ marginTop: U(8), background: RED, borderRadius: U(4), gap: U(4), padding: `${U(3)} ${U(8)}`, fontSize: U(8.5), fontWeight: 700 }}>
+                  View Product <Ico n="arrow" size={8} sw={2.6} />
+                </span>
+              </span>
+            </Link>
           ))}
-          <A x={951} y={1358} w={20} h={20} className="grid place-items-center" style={{ border: "1px solid #cfcfcf", borderRadius: 4 }}>
-            <Ico n="left" size={12} sw={2.2} color="#333" />
-          </A>
-          <A x={977} y={1358} w={20} h={20} className="grid place-items-center" style={{ border: `1px solid ${RED}`, borderRadius: 4 }}>
-            <Ico n="right" size={12} sw={2.2} color={RED} />
-          </A>
 
           {/* ───── bottom banner ───── */}
-          <A x={0} y={1447} w={1024} h={89} className="overflow-hidden" style={{ background: "linear-gradient(90deg,#c8111a 0%,#df151d 45%,#cf121b 100%)" }}>
+          <A x={0} y={1447} w={1024} h={89} className="overflow-hidden bg-[#adc7a2]">
             <svg viewBox="0 0 1024 89" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full">
               <path d="M690 0 C 790 4, 860 30, 1024 14 L1024 0 Z" fill="#fff" opacity=".95" />
               <path d="M720 6 C 820 14, 900 34, 1024 28 L1024 14 C 870 30, 800 6, 720 6Z" fill="#fff" opacity=".12" />
@@ -529,15 +448,63 @@ export default function ProductDetail() {
             <Line>Bring Home Everyday</Line>
             <Line>Softness & Hygiene</Line>
           </T>
-          <A x={418} y={1418} w={185} h={118}>
-            {/* IMAGE SLOT banner product */}
-            <Img src={IMG.banner} contain />
-          </A>
-          <A x={732} y={1478} w={157} h={36} className="flex items-center justify-center bg-white" style={{ borderRadius: 18, gap: 8, fontSize: 14.5, fontWeight: 700, color: RED }}>
+          <Link href={enquiry} className="absolute flex items-center justify-center bg-white"
+            style={{ left: U(732), top: U(1478), width: U(157), height: U(36), borderRadius: U(18), gap: U(8), fontSize: U(14.5), fontWeight: 700, color: RED }}>
             Order Now <Ico n="arrow" size={15} sw={2.4} color={RED} />
-          </A>
+          </Link>
+          </div>
+        </div>
         </div>
       </div>
     </section>
+  );
+}
+/* Stacked layout for phones and tablets (the artboard above is too small to read there). */
+function MobileDetail({ product, enquiry, specs, related, pack, setPack }) {
+  return (
+    <div className="space-y-6 px-5 py-6 text-base lg:hidden">
+     
+      <img src={product.gallery[0]} alt={`Papyrus ${product.name}`} className="w-full rounded-xl object-contain" />
+      <div>
+        <h1 className="text-3xl font-bold">Papyrus {product.name}</h1>
+        <p className="mt-2 text-xl font-bold" style={{ color: RED }}>
+          {product.price ? `₹ ${product.price.toFixed(2)}` : "Price on request"}
+        </p>
+        <p className="mt-3 leading-relaxed">{product.intro}</p>
+      </div>
+      {product.packs.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {product.packs.map((p, i) => (
+            <button key={p} type="button" aria-pressed={i === pack} onClick={() => setPack(i)}
+              className="rounded-lg border px-4 py-2 text-sm" style={i === pack ? { borderColor: RED, color: RED } : undefined}>
+              {p}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="flex gap-3">
+        <Link href={enquiry} className="flex-1 rounded-md py-3 text-center font-bold text-white" style={{ background: RED }}>Enquire Now</Link>
+        <a href={company.phoneHref} className="rounded-md border px-5 py-3 font-bold" style={{ borderColor: RED, color: RED }}>Call Us</a>
+      </div>
+      <ul className="list-disc space-y-1 pl-5">{product.points.map((p) => <li key={p}>{p}</li>)}</ul>
+      <dl className="rounded-xl p-4 text-sm" style={{ background: PINK }}>
+        {specs.map(([k, v]) => (
+          <div key={k} className="flex justify-between gap-4 py-1.5"><dt className="font-bold">{k}</dt><dd className="text-right">{v}</dd></div>
+        ))}
+      </dl>
+      <div>
+        <h2 className="text-xl font-bold">You May Also Like</h2>
+        <ul className="mt-3 grid grid-cols-3 gap-3 text-center text-sm">
+          {related.map((r) => (
+            <li key={r.id}>
+              <Link href={`/products/${r.id}`}>
+                <img src={r.image} alt="" className="aspect-square w-full rounded-lg object-cover" />
+                {r.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }

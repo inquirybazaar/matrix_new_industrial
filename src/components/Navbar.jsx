@@ -34,6 +34,7 @@ export default function Navbar() {
           {navLinks.map((link) => {
             const active =
               pathname === link.href ||
+              (link.href === "/products" && pathname.startsWith("/products/")) ||
               link.children?.some((child) => child.href === pathname);
 
             return (

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import Icon from "@/components/Icon";
 import { products } from "@/data/home";
@@ -122,15 +123,18 @@ export default function FeaturedProducts() {
               <div key={`${p.image}-${i}`}>
 
                 {/* PRODUCT IMAGE */}
-                <img
-                  src={p.image}
-                  alt={`${p.brand} ${p.name.join(" ")}`}
-                  className={`absolute h-auto max-h-[85%] origin-bottom scale-125 object-contain drop-shadow-[0_0.9rem_0.8rem_rgb(90_50_40/0.25)] ${slots[i].img}`}
-                />
+                <Link href={`/products/${p.id}`} tabIndex={-1} aria-hidden="true">
+                  <img
+                    src={p.image}
+                    alt={`${p.brand} ${p.name.join(" ")}`}
+                    className={`absolute h-auto max-h-[85%] origin-bottom scale-125 object-contain drop-shadow-[0_0.9rem_0.8rem_rgb(90_50_40/0.25)] ${slots[i].img}`}
+                  />
+                </Link>
 
                 {/* PRODUCT LABEL */}
-                <div
-                  className={`absolute top-[75.4%] flex min-h-[3.2rem] flex-col items-center justify-center rounded-[0.8rem] bg-white px-[0.6rem] py-[0.5rem] text-center shadow-[0_0.4rem_1rem_rgb(80_60_50/0.18)] ${slots[i].label}`}
+                <Link
+                  href={`/products/${p.id}`}
+                  className={`absolute z-10 top-[75.4%] flex min-h-[3.2rem] flex-col items-center justify-center rounded-[0.8rem] bg-white px-[0.6rem] py-[0.5rem] text-center shadow-[0_0.4rem_1rem_rgb(80_60_50/0.18)] ${slots[i].label}`}
                 >
                   <span className="text-[0.74rem] font-extrabold leading-[1rem]">
                     {p.brand}
@@ -144,7 +148,7 @@ export default function FeaturedProducts() {
                       {l}
                     </span>
                   ))}
-                </div>
+                </Link>
 
               </div>
             ))}

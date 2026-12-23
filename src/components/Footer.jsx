@@ -10,9 +10,9 @@ const columns = [
   {
     title: "Products",
     links: [
-      { label: "Facial Tissues", href: "/products" },
-      { label: "Kitchen Towels", href: "/products" },
-      { label: "Napkins", href: "/products" },
+      { label: "Facial Tissues", href: "/products/facial" },
+      { label: "Kitchen Towels", href: "/products/kitchen" },
+      { label: "Napkins", href: "/products/napkins" },
       { label: "Specialty Tissues", href: "/products" },
       { label: "Bulk Supply", href: "/products" },
     ],
