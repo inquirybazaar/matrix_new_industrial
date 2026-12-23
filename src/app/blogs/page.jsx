@@ -1,22 +1,19 @@
-import Map from "@/components/Map"
 import BlogPage from "@/components/BlogPage"
-import BgHeader from "@/components/BgHeader"
-import { pageSeo, buildMetadata } from "@/data/seo";
+import PageHero from "@/components/PageHero";
 
-export const metadata = buildMetadata(pageSeo.blogs);
 
 export const revalidate = 60
 
 export default function Blogs() {
   return (
     <>
-     <BgHeader
-          title="Blogs"
-          eyebrow="Latest Blogs"
-        accent="#f9c32f"
-          text="Insights That Shape Smarter, Better and Efficient Construction"
-          backgroundImage="/blogs_hero_.png"
-        />
+        <PageHero
+              crumb="Contact Us"
+              eyebrow="Let’s Connect"
+              title="Get in touch with our team"
+              text="Ask about products, bulk supply or partnerships. Call us or send the form below."
+              image="/contact_bg.webp"
+            />
       <BlogPage/>
 
      

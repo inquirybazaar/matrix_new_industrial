@@ -29,7 +29,7 @@ export const navLinks = [
       { href: "/white-label-manufacturing", label: "White label Manufacturing" },
     ],
   },
-  { href: "/#reviews", label: "Blogs" },
+  { href: "/blogs", label: "Blogs" },
   { href: "/contact", label: "Contact Us" },
 ];
 

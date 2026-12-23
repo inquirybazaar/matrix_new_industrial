@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Admin | R.V. Infrastructural",
+  title: "Admin | Matrix",
   robots: { index: false, follow: false },
 };
 
