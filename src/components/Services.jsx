@@ -9,11 +9,11 @@ export default function Services() {
     <section id="services" className="overflow-hidden bg-tint">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:py-24">
         <div>
-          <h2 className="font-display text-4xl font-bold">Support after the sale</h2>
+          <h2 className="text-4xl font-bold">Support after the sale</h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2">
             {services.map((s) => (
               <li key={s.title} className="border-t-2 border-enamel pt-3">
-                <h3 className="font-display text-2xl font-semibold">{s.title}</h3>
+                <h3 className="text-2xl font-semibold">{s.title}</h3>
                 <p className="mt-1 text-muted">{s.text}</p>
               </li>
             ))}

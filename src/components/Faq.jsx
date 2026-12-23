@@ -183,7 +183,6 @@ export default function Faq() {
             </div>
 
             <h2
-              style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
               className="mt-[16px] text-[56px] font-bold leading-[56px] tracking-[-0.01em] text-[#0b0b0b] lg:mt-[30px] lg:text-[60px] lg:leading-[76px]"
             >
               <span className="block">Frequently</span>

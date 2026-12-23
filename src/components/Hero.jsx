@@ -62,7 +62,7 @@ export default function Hero() {
           {hero.eyebrow}
         </p>
 
-        <h1 className="mt-[0.5rem] font-serif text-[2.1rem] font-bold leading-[1.1] text-white lg:text-[2.5rem] lg:leading-[2.4rem]">
+        <h1 className="mt-[0.5rem] text-[2.1rem] font-bold leading-[1.1] text-white lg:text-[2.5rem] lg:leading-[2.4rem]">
           {hero.title.map((line) => (
             <span key={line} className="block">
               {line}

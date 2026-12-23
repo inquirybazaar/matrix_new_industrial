@@ -71,7 +71,7 @@ export default function BulkOrderExportPage() {
             {faqs.map(([q, a], i) => (
               <details key={q} open={i === 0} className="group rounded-[1rem] bg-white px-[1.25rem] py-[1rem] shadow-sm">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-[1rem] text-[0.95rem] font-bold [&::-webkit-details-marker]:hidden">
-                  <h3 className="font-sans">{q}</h3>
+                  <h3>{q}</h3>
                   <span aria-hidden="true" className="text-[1.4rem] leading-none text-coral transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-[0.7rem] text-[0.9rem] leading-[1.5rem] text-muted">{a}</p>

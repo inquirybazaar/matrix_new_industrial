@@ -28,7 +28,7 @@ export default async function ProductPage({ params }) {
   crumb={product.name}
   eyebrow="Our Products"
   title={`Papyrus ${product.name}`}
-  text={product.text}
+  text={product.highlights.join(" · ")}
   image="/contact_bg.webp"
 />
       <ProductDetail key={product.id} product={product} />

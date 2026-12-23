@@ -19,7 +19,7 @@ export default function QuoteForm() {
     <section id="quote" className="bg-tint">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[1fr_1.2fr] lg:py-24">
         <div>
-          <h2 className="font-display text-4xl font-bold">Request a quote</h2>
+          <h2 className="text-4xl font-bold">Request a quote</h2>
           <p className="mt-4 max-w-sm leading-relaxed text-muted">
             Describe the job. The request opens in your email app, ready to send.
           </p>

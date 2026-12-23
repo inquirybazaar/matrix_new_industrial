@@ -66,6 +66,35 @@ const RedCheck = ({ className = "" }) => (
   </span>
 );
 
+// Uses company.whatsappHref if defined, otherwise builds a wa.me link from the phone number
+const whatsappHref =
+  company.whatsappHref ?? `https://wa.me/${company.phoneHref.replace(/\D/g, "")}`;
+
+// Three equal-width buttons, shared by desktop and mobile
+function ActionButtons({ enquiry, className = "" }) {
+  const base =
+    "flex h-12 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:flex-row sm:gap-2 sm:text-[0.8rem]";
+
+  return (
+    <div className={`grid grid-cols-3 gap-2.5 ${className}`}>
+      <Link href={enquiry} className={`${base} border-brand bg-brand text-white hover:border-[#111] hover:bg-[#111]`}>
+        Enquire Now <ArrowRight className="size-3.5" />
+      </Link>
+      <a href={company.phoneHref} className={`${base} border-brand bg-white text-brand hover:bg-brand hover:text-white`}>
+        <Headset className="size-4" /> Call Us
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${base} border-[#128C4A] bg-[#128C4A] text-white hover:bg-white hover:text-[#128C4A]`}
+      >
+        <FaWhatsapp className="size-4.5" /> WhatsApp
+      </a>
+    </div>
+  );
+}
+
 export default function ProductDetail({ product }) {
   const [pack, setPack] = useState(0);
   const [thumb, setThumb] = useState(0);
@@ -218,26 +247,26 @@ const openTab = (id) => {
                     )}
                   </div>
                 ) : (
-                  <div className="group relative flex max-w-md items-center justify-between gap-3 overflow-hidden rounded-xl border border-brand/20 bg-gradient-to-r from-[#fff1f2] via-white to-[#fff7f7] p-3.5 shadow-sm transition-all duration-300 hover:border-brand/40 hover:shadow-md">
+                  <div className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-xl border border-brand/20 bg-gradient-to-r from-[#fff1f2] via-white to-[#fff7f7] p-3.5 shadow-sm transition-all duration-300 hover:border-brand/40 hover:shadow-md">
                     <div className="flex min-w-0 items-center gap-3">
                       <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-md shadow-brand/20">
                         <MessageCircle className="size-5" strokeWidth={2} />
                       </span>
                       <div className="min-w-0">
-                        <span className="block text-[10px] font-semibold uppercase tracking-[1.5px] text-brand/70">
+                        <span className="block text-[0.7rem] font-bold uppercase tracking-wider text-brand">
                           Get the best deal
                         </span>
-                        <span className="mt-0.5 block text-base font-extrabold text-[#222]">
+                        <span className="mt-0.5 block text-lg font-extrabold text-[#111]">
                           Price on Request
                         </span>
-                        <span className="mt-0.5 block text-[10px] text-[#777]">
+                        <span className="mt-0.5 block text-[0.75rem] text-[#444]">
                           Contact us for pricing &amp; bulk enquiries
                         </span>
                       </div>
                     </div>
                     <Link
                       href={enquiry}
-                      className="flex shrink-0 items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-[11px] font-bold text-white transition-colors hover:bg-brand/90"
+                      className="flex shrink-0 items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-[0.75rem] font-bold text-white transition-colors hover:bg-brand/90"
                     >
                       Get Quote <ArrowRight className="size-3.5" />
                     </Link>
@@ -245,21 +274,21 @@ const openTab = (id) => {
                 )}
               </div>
 
-              <p className="py-4 text-xs">{product.intro}</p>
-<ul className="my-5 grid grid-cols-5 gap-2.5">
+              <p  className="mt-4 text-[0.85rem] leading-7 text-[#444]">{product.intro}</p>
+<ul className="my-5 grid grid-cols-5 gap-1.5">
   {FEATURES.map(({ Icon, label }, i) => {
     const lines = product.features?.[i] ?? label;
 
     return (
       <li
         key={label[0]}
-        className="flex flex-col items-center gap-2.5 rounded-t-full rounded-b-2xl bg-gradient-to-b from-[#E5F2E7] to-[#F8FCF8] px-1 pt-2 pb-3.5 text-center"
+        className="flex flex-col items-center gap-2 rounded-t-full rounded-b-2xl bg-gradient-to-b from-[#E5F2E7] to-[#F8FCF8] px-1 pt-2 pb-3.5 text-center"
       >
-        <span className="grid size-14 place-items-center rounded-full bg-[#A8CDAE] text-white shadow-lg shadow-[#A8CDAE]/25 ring-4 ring-white">
-          <Icon className="size-6" strokeWidth={1.7} />
+        <span className="grid size-11 place-items-center rounded-full bg-[#A8CDAE] text-white shadow-lg shadow-[#A8CDAE]/25 ring-4 ring-white">
+          <Icon className="size-5" strokeWidth={1.8} />
         </span>
 
-        <span className="text-[18px] leading-tight font-bold text-[#222]">
+        <span className="text-[0.7rem] leading-snug font-bold text-[#111]">
           {lines[0]}
           <br />
           {lines[1]}
@@ -293,46 +322,26 @@ const openTab = (id) => {
                 </>
               )}
 
-              <div className="mt-4 flex gap-3.5 text-xs font-bold">
-                <Link
-                  href={enquiry}
-                  className="flex h-8.5 flex-2 items-center justify-center gap-2 rounded-md bg-brand text-white"
-                >
-                  Enquire Now <ArrowRight className="size-3.5" />
-                </Link>
-                <a
-                  href={company.phoneHref}
-                  className="flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-md border border-brand bg-brand text-white"
-                >
-                  <Headset className="size-4" /> Call Us
-                </a>
-             <a
-  href={company.phoneHref}
-  className="flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-md border border-[#25D366] bg-[#25D366] text-white"
->
-  <FaWhatsapp className="size-5" />
-  Whatsapp
-</a>
-              </div>
+              <ActionButtons enquiry={enquiry} className="mt-4" />
 
-<div className="mt-4 grid grid-cols-4 gap-2">
+<div className="mt-4 grid grid-cols-2 gap-2.5">
   {TRUST.map(({ Icon, label }) => (
     <div
       key={label[0]}
-      className="group flex items-center gap-2 rounded-xl border border-[#f0dfe1] bg-linear-to-br from-white to-[#fff5f6] px-2.5 py-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-md"
+      className="group flex items-center gap-3 rounded-xl border border-[#f0dfe1] bg-linear-to-br from-white to-[#fff5f6] px-2.5 py-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-md"
     >
-   <div className="grid size-7 shrink-0 place-items-center rounded-md bg-brand/10 transition-colors group-hover:bg-brand">
+   <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand/10 transition-colors group-hover:bg-brand">
   <Icon
-    className="size-3.5 text-brand transition-colors group-hover:text-white"
+    className="size-5 text-brand transition-colors group-hover:text-white"
     strokeWidth={1.7}
   />
 </div>
 
       <div className="min-w-0">
-        <span className="block text-[14px] font-bold leading-tight text-[#222]">
+        <span className="block text-sm font-bold leading-snug text-[#111]">
           {label[0]}
         </span>
-        <span className="mt-1 block text-[13px] leading-tight text-[#777]">
+        <span className="mt-0.5 block text-[0.8rem] font-medium leading-snug text-[#333]">
           {label[1]}
         </span>
       </div>
@@ -362,39 +371,49 @@ const openTab = (id) => {
 
           {/* details + specifications */}
           <div className="grid grid-cols-[1fr_31.5rem] gap-4 border-b border-[#e6e6e6] py-4">
-            <div id="pd-details" className="px-2">
-              <h2 className="text-base font-bold text-[#111]">Product Details</h2>
-              {product.details.map((line) => (
-                <p key={line} className="mt-2 text-2xs">
-                  {line}
-                </p>
-              ))}
-              <ul className="mt-8 space-y-1 text-2xs">
+            <div
+              id="pd-details"
+              className="rounded-2xl border border-[#f0dfe1] bg-white p-6 shadow-sm"
+            >
+              <h2 className="text-lg font-bold text-[#111]">Product Details</h2>
+              <span aria-hidden="true" className="mt-1.5 block h-1 w-12 rounded-full bg-brand" />
+
+              {product.details.map((line) =>
+               (
+                  <p key={line} className="mt-4 text-[0.85rem] leading-7 text-[#444]">
+                    {line}
+                  </p>
+                )
+              )}
+
+              <ul className="mt-5 grid grid-cols-2 gap-2.5 border-t border-[#f0dfe1] pt-5 text-xs font-medium text-[#222]">
                 {product.points.map((point) => (
-                  <li key={point} className="flex items-center gap-3">
-                    <Check className="size-3 text-brand" strokeWidth={2.6} />
+                  <li
+                    key={point}
+                    className="flex items-center gap-2.5 rounded-xl border border-transparent bg-[#fff7f7] px-3 py-2.5 transition-colors hover:border-brand/30 hover:bg-[#fff1f2]"
+                  >
+                    <RedCheck />
                     {point}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div
-              id="pd-specifications"
-              className="h-fit rounded-xl bg-linear-to-br from-[#fdeef0] to-[#fceaec] p-4"
-            >
-              <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-brand">
-                <ClipboardList className="size-4" />
-                Product Specifications
-              </h2>
-              <dl className="divide-y divide-[#e9d6d9] text-2xs">
-                {specs.map(([key, value]) => (
-                  <div key={key} className="flex justify-between gap-4 py-2">
-                    <dt className="font-bold text-[#111]">{key}</dt>
-                    <dd className="text-right text-[#333]">{value}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div id="pd-specifications">
+              <div className="sticky top-28 flex h-78 flex-col rounded-2xl bg-linear-to-br from-[#fdeef0] to-[#fceaec] p-5">
+                <h2 className="mb-3 flex shrink-0 items-center gap-2 text-sm font-bold text-brand">
+                  <ClipboardList className="size-4" />
+                  Product Specifications
+                </h2>
+                <dl className="min-h-0 flex-1 divide-y divide-[#e9d6d9] overflow-y-auto pr-1 text-xs">
+                  {specs.map(([key, value]) => (
+                    <div key={key} className="flex justify-between gap-4 py-2">
+                      <dt className="font-bold text-[#111]">{key}</dt>
+                      <dd className="text-right text-[#333]">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
           </div>
 
@@ -501,7 +520,7 @@ const openTab = (id) => {
                 {CERT_ICONS.map((Icon, i) => (
                   <div
                     key={i}
-                    className="flex h-23 flex-col items-center justify-center gap-1.5 rounded-md bg-brand-soft text-center text-3xs font-medium"
+                    className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-lg bg-brand-soft px-2 py-3 text-center text-xs font-semibold leading-snug text-[#111]"
                   >
                     <Icon className="size-7.5 text-brand" strokeWidth={1.3} />
                     <div>
@@ -550,7 +569,7 @@ const openTab = (id) => {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left text-sm font-medium"
+                    className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left text-sm font-medium font-semibold"
                   >
                     {item.q}
                     <span className="text-brand">{openFaq === i ? "−" : "+"}</span>
@@ -672,13 +691,13 @@ function MobileDetail({
               <MessageCircle className="size-5" strokeWidth={2} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-brand/70">
+              <span className="block text-[0.65rem] font-bold uppercase tracking-wider text-brand">
                 Get the best deal
               </span>
               <span className="block text-base font-extrabold text-[#222]">
                 Price on Request
               </span>
-              <span className="block text-[10px] text-[#777]">
+              <span className="block text-[0.7rem] text-[#444]">
                 Ask us for the latest price
               </span>
             </span>
@@ -706,20 +725,7 @@ function MobileDetail({
         </div>
       )}
 
-      <div className="flex gap-3">
-        <Link
-          href={enquiry}
-          className="flex-1 rounded-md bg-brand py-3 text-center font-bold text-white"
-        >
-          Enquire Now
-        </Link>
-        <a
-          href={company.phoneHref}
-          className="rounded-md border border-brand px-5 py-3 font-bold text-brand"
-        >
-          Call Us
-        </a>
-      </div>
+      <ActionButtons enquiry={enquiry} />
 
       <ul className="list-disc space-y-1 pl-5">
         {product.points.map((p) => (

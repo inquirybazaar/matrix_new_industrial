@@ -10,7 +10,7 @@ export default function SizingGuide() {
 
   return (
     <section id="sizing" className="mx-auto max-w-7xl px-5 py-16 lg:py-24">
-      <h2 className="font-display text-4xl font-bold">Sizing guide</h2>
+      <h2 className="text-4xl font-bold">Sizing guide</h2>
       <p className="mt-3 max-w-lg text-muted">Work these out before you ask for a price.</p>
 
       <div role="group" aria-label="Machine type" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-b border-line">
@@ -31,7 +31,7 @@ export default function SizingGuide() {
         <dl aria-live="polite">
           {sizing[activeId].map(([term, text]) => (
             <div key={term} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[1fr_2fr] sm:gap-6">
-              <dt className="font-display text-xl font-semibold">{term}</dt>
+              <dt className="text-xl font-semibold">{term}</dt>
               <dd className="text-muted">{text}</dd>
             </div>
           ))}

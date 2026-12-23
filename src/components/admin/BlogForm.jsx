@@ -52,7 +52,7 @@ export default function BlogForm({ initial, originalSlug }) {
       defaultActionOnPaste: "insert_clear_html",
       uploader: { insertImageAsBase64URI: true },
       buttons:
-        "bold,italic,underline,strikethrough,|,ul,ol,|,font,fontsize,paragraph,brush,|,link,image,table,|,align,undo,redo,|,hr,eraser,source,fullsize",
+        "bold,italic,underline,strikethrough,|,ul,ol,|,fontsize,paragraph,brush,|,link,image,table,|,align,undo,redo,|,hr,eraser,source,fullsize",
     }),
     []
   );

@@ -22,8 +22,6 @@
   --text-2xs: 0.6875rem;
   --text-3xs: 0.625rem;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-display: var(--font-serif);
 }
 
 /*
@@ -49,14 +47,16 @@ body {
   overflow-x: hidden;
 }
 
-/* Headings share the hero title font (Playfair Display, bold) */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-serif);
+/* One font site-wide (--font-sans). Headings default to bold; utilities can override. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 700;
+  }
 }
 
 section[id] {
@@ -171,10 +171,6 @@ section[id] {
 /* The public site scales 1rem with the viewport; the admin keeps a normal 16px */
 html:has(.admin-root) {
   font-size: 16px;
-}
-
-.admin-root :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--font-sans);
 }
 
 .admin-root :focus-visible {
@@ -298,3 +294,8 @@ html:has(.admin-root) {
 .blog-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .blog-content :is(th, td) { border: 1px solid #e2e8f0; padding: 0.55em 0.8em; text-align: left; }
 .blog-content th { background: #f4f6fb; color: #0b2a5b; }
+/* Posts pasted from Word or other sites can carry their own fonts */
+.blog-content *,
+.admin-root .jodit-wysiwyg * {
+  font-family: inherit !important;
+}
