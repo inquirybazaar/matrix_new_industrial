@@ -146,7 +146,7 @@ export default function ProductDetail({ product }) {
               <div className="text-2xl font-bold tracking-tight text-[#111]">
                 Papyrus {product.name}
               </div>
-              <div className="flex divide-x divide-[#555] text-sm">
+              <div className="flex divide-x divide-[#555] text-xs py-2">
                 {product.highlights.map((h) => (
                   <span key={h} className="px-2 first:pl-0">
                     {h}
