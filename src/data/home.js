@@ -15,7 +15,7 @@ export const navLinks = [
     children: [
       { href: "/b2b-wholesale", label: "B2B Wholesale" },
       { href: "/bulk-order-and-export", label: "Bulk Order & export" },
-      { href: "/bulk-order-and-export", label: "Exports" },
+      // { href: "/bulk-order-and-export", label: "Exports" },
       { href: "/white-label-manufacturing", label: "White label Manufacturing" },
     ],
   },

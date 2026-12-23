@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   ArrowRight, BadgeCheck, Check, CirclePlus, ClipboardList, Droplet, Feather, Headset,
@@ -20,19 +19,44 @@ const FEATURES = [
   { Icon: ShieldCheck, label: ["Hygienic", "& Safe"] },
   { Icon: Leaf, label: ["Multi", "Purpose"] },
 ];
+
 const TRUST = [
   { Icon: Truck, label: ["Fast Delivery", "Across India"] },
   { Icon: ShieldCheck, label: ["Quality", "Assured"] },
   { Icon: Headset, label: ["Dedicated", "Support"] },
   { Icon: Package, label: ["Bulk Orders", "Available"] },
 ];
+
 const CERT_ICONS = [CirclePlus, Leaf, BadgeCheck, ShieldCheck];
 
-// image that hides itself if the file is missing
+// Simple product FAQs (you can later move these into product data)
+const PRODUCT_FAQS = [
+  {
+    q: "What pack sizes are available?",
+    a: "Pack sizes vary by product. Select your preferred pack above or contact us for bulk options.",
+  },
+  {
+    q: "Do you deliver across India?",
+    a: "Yes, we deliver across India. Delivery time depends on your location and order quantity.",
+  },
+  {
+    q: "Is this suitable for commercial / bulk use?",
+    a: "Yes. We supply both retail and bulk orders for homes, offices, hotels, and institutions.",
+  },
+  {
+    q: "How can I place an order or get a quote?",
+    a: "Click “Enquire Now” or call/WhatsApp us. Share the product and quantity and we’ll respond quickly.",
+  },
+];
+
 function Img({ src }) {
   return (
-    <img src={src} alt="" onError={(e) => (e.currentTarget.style.display = "none")}
-      className="absolute inset-0 size-full object-cover" />
+    <img
+      src={src}
+      alt=""
+      onError={(e) => (e.currentTarget.style.display = "none")}
+      className="absolute inset-0 size-full object-cover"
+    />
   );
 }
 
@@ -43,334 +67,605 @@ const RedCheck = ({ className = "" }) => (
 );
 
 export default function ProductDetail({ product }) {
-  const router = useRouter();
   const [pack, setPack] = useState(0);
   const [thumb, setThumb] = useState(0);
+  const [activeTab, setActiveTab] = useState("details");
+  const [openFaq, setOpenFaq] = useState(0);
+
   const gallery = product.gallery.slice(0, 5);
   const enquiry = enquiryHref(product, product.packs[pack]);
   const reviewCount = product.reviews.length;
-  const rating = reviewCount ? (product.reviews.reduce((t, r) => t + r.rating, 0) / reviewCount).toFixed(1) : null;
+  const rating = reviewCount
+    ? (product.reviews.reduce((t, r) => t + r.rating, 0) / reviewCount).toFixed(1)
+    : null;
   const save = product.mrp ? Math.round((1 - product.price / product.mrp) * 100) : 0;
   const specs = [["Brand", "Papyrus"], ...product.specs];
   const related = productRange
     .filter((p) => p.id !== product.id)
-    .sort((a, b) => (b.group === product.group) - (a.group === product.group))
+    .sort((a, b) => (b.group === product.group ? 1 : 0) - (a.group === product.group ? 1 : 0))
     .slice(0, 3);
-  const [activeTab, setActiveTab] = useState("details");
+
   const tabs = [
     { id: "details", label: "Product Details" },
     { id: "specifications", label: "Specifications" },
     { id: "features", label: "Features" },
-    { id: "how-to-use", label: "How to Use" }, // no content yet
+    { id: "why", label: "Why Choose Us" },
     ...(reviewCount ? [{ id: "reviews", label: `Reviews (${reviewCount})` }] : []),
     { id: "faqs", label: "FAQs" },
   ];
 
-  // scroll to the tab's section; FAQs live on the home page
   const openTab = (id) => {
-    if (id === "faqs") return router.push("/#faq");
+    if (id === "how-to-use") return; // disabled for now
     setActiveTab(id);
-    const top = document.getElementById(`pd-${id}`).getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top - 90 });
+    const el = document.getElementById(`pd-${id}`);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top - 90, behavior: "smooth" });
   };
 
   return (
     <>
-    <section id="product-detail" className="relative bg-white text-[#222]">
-      <MobileDetail product={product} enquiry={enquiry} specs={specs} related={related} pack={pack} setPack={setPack} />
+      <section id="product-detail" className="relative bg-white text-[#222]">
+        <MobileDetail
+          product={product}
+          enquiry={enquiry}
+          specs={specs}
+          related={related}
+          pack={pack}
+          setPack={setPack}
+        />
 
-      <div className="mx-auto hidden max-w-full px-12 pt-11 leading-snug lg:block">
-        {/* gallery + info */}
-        <div className="grid grid-cols-[31rem_1fr] gap-6">
-          <div className="flex h-104 gap-3">
-            {gallery.length > 1 && (
-              <div className="flex w-18 flex-col gap-2">
-                {gallery.map((src, i) => (
-                  <button key={src} type="button" aria-label={`Show image ${i + 1}`} aria-pressed={i === thumb} onClick={() => setThumb(i)}
-                    className={`relative h-16 cursor-pointer overflow-hidden rounded-md bg-[#f1f1f1] ${i === thumb ? "border-2 border-brand" : "border border-[#e4e4e4]"}`}>
-                    <Img src={src} />
-                  </button>
-                ))}
-              </div>
-            )}
-            <div className="relative flex-1 overflow-hidden rounded-lg border border-[#eee]">
-              <Img src={gallery[thumb]} />
-            </div>
-          </div>
-
-          <div>
-            <div className="text-2xl font-bold tracking-tight text-[#111]">Papyrus {product.name}</div>
-            <div className="flex divide-x divide-[#555] text-sm">
-              {product.highlights.map((h) => <span key={h} className="px-2 first:pl-0">{h}</span>)}
-            </div>
-            {rating && (
-              <div className="mt-2 flex items-center gap-0.5 text-2xs">
-                {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-3.5 fill-[#f5b400]" strokeWidth={0} />)}
-                <span className="ml-2">{rating} ({reviewCount} Reviews)</span>
-              </div>
-            )}
-            <div className="mt-3 flex items-center gap-3.5">
-              <span className={`${product.price ? "text-2xl" : "text-xl"} font-bold text-brand`}>{product.price ? `₹ ${product.price.toFixed(2)}` : "Price on request"}</span>
-              {product.price && product.mrp && (
-                <>
-                  <span className="text-xs text-[#777] line-through">₹{product.mrp.toFixed(2)}</span>
-                  <span className="rounded bg-brand px-2.5 py-0.5 text-3xs font-bold text-white">Save {save}%</span>
-                </>
-              )}
-            </div>
-            <p className="text-xs py-4">{product.intro}</p>
-
-            <div className="mt-2 grid grid-cols-5 gap-2">
-              {FEATURES.map(({ Icon, label }, i) => (
-                <div key={label[0]} className="flex h-19 flex-col items-center justify-center gap-1 rounded-lg bg-brand-soft text-center text-3xs">
-                  <Icon className="size-7 text-brand" strokeWidth={1.3} />
-                  <div>{(product.features?.[i] ?? label).map((line) => <span key={line} className="block">{line}</span>)}</div>
-                </div>
-              ))}
-            </div>
-
-            {product.packs.length > 0 && (
-              <>
-                <div className="mt-3 text-2xs font-bold text-[#111]">Select Pack Size</div>
-                <div className="mt-1.5 grid grid-cols-3 gap-3">
-                  {product.packs.map((p, i) => (
-                    <button key={p} type="button" aria-pressed={i === pack} onClick={() => setPack(i)}
-                      className={`relative h-10.5 cursor-pointer rounded-lg border text-2xs ${i === pack ? "border-brand bg-[#fff5f5] font-bold text-brand" : "border-[#e2e2e2] bg-[#f3f3f3] font-medium text-[#333]"}`}>
-                      {p}
-                      {i === pack && <RedCheck className="absolute -top-2 -right-1" />}
+        <div className="mx-auto hidden max-w-full px-12 pt-11 leading-snug lg:block">
+          {/* gallery + info */}
+          <div className="grid grid-cols-[31rem_1fr] gap-6">
+            <div className="flex h-104 gap-3">
+              {gallery.length > 1 && (
+                <div className="flex w-18 flex-col gap-2">
+                  {gallery.map((src, i) => (
+                    <button
+                      key={src}
+                      type="button"
+                      aria-label={`Show image ${i + 1}`}
+                      aria-pressed={i === thumb}
+                      onClick={() => setThumb(i)}
+                      className={`relative h-16 cursor-pointer overflow-hidden rounded-md bg-[#f1f1f1] ${
+                        i === thumb ? "border-2 border-brand" : "border border-[#e4e4e4]"
+                      }`}
+                    >
+                      <Img src={src} />
                     </button>
                   ))}
                 </div>
-              </>
-            )}
-
-            <div className="mt-4 flex gap-3.5 text-xs font-bold">
-              <Link href={enquiry} className="flex h-8.5 flex-2 items-center justify-center gap-2 rounded-md bg-brand text-white">
-                Enquire Now <ArrowRight className="size-3.5" />
-              </Link>
-              <a href={company.phoneHref} className="flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-md border border-brand bg-brand text-white">
-                <Headset className="size-4" /> Call Us
-              </a>
-           <a href={company.phoneHref} className="flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-md border border-brand text-white bg-[#25D366]">
-                <Headset className="size-4" /> Whatsapp
-              </a>
+              )}
+              <div className="relative flex-1 overflow-hidden rounded-lg border border-[#eee]">
+                <Img src={gallery[thumb]} />
+              </div>
             </div>
 
-<div className="mt-3 grid grid-cols-4 gap-1 rounded-lg p-0.5">
-  {TRUST.map(({ Icon, label }) => (
+            <div>
+              <div className="text-2xl font-bold tracking-tight text-[#111]">
+                Papyrus {product.name}
+              </div>
+              <div className="flex divide-x divide-[#555] text-sm">
+                {product.highlights.map((h) => (
+                  <span key={h} className="px-2 first:pl-0">
+                    {h}
+                  </span>
+                ))}
+              </div>
+
+              {rating && (
+                <div className="mt-2 flex items-center gap-0.5 text-2xs">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star key={i} className="size-3.5 fill-[#f5b400]" strokeWidth={0} />
+                  ))}
+                  <span className="ml-2">
+                    {rating} ({reviewCount} Reviews)
+                  </span>
+                </div>
+              )}
+
+              <div className="mt-3 flex items-center gap-3.5">
+                <span
+                  className={`${product.price ? "text-2xl" : "text-xl"} font-bold text-brand`}
+                >
+                  {product.price ? `₹ ${product.price.toFixed(2)}` : "Price on request"}
+                </span>
+                {product.price && product.mrp && (
+                  <>
+                    <span className="text-xs text-[#777] line-through">
+                      ₹{product.mrp.toFixed(2)}
+                    </span>
+                    <span className="rounded bg-brand px-2.5 py-0.5 text-3xs font-bold text-white">
+                      Save {save}%
+                    </span>
+                  </>
+                )}
+              </div>
+
+              <p className="py-4 text-xs">{product.intro}</p>
+
+              <div className="mt-2 grid grid-cols-5 gap-2">
+                {FEATURES.map(({ Icon, label }, i) => (
+                  <div
+                    key={label[0]}
+                    className="flex h-19 flex-col items-center justify-center gap-1 rounded-lg bg-brand-soft text-center text-3xs"
+                  >
+                    <Icon className="size-7 text-brand" strokeWidth={1.3} />
+                    <div>
+                      {(product.features?.[i] ?? label).map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {product.packs.length > 0 && (
+                <>
+                  <div className="mt-3 text-2xs font-bold text-[#111]">Select Pack Size</div>
+                  <div className="mt-1.5 grid grid-cols-3 gap-3">
+                    {product.packs.map((p, i) => (
+                      <button
+                        key={p}
+                        type="button"
+                        aria-pressed={i === pack}
+                        onClick={() => setPack(i)}
+                        className={`relative h-10.5 cursor-pointer rounded-lg border text-2xs ${
+                          i === pack
+                            ? "border-brand bg-[#fff5f5] font-bold text-brand"
+                            : "border-[#e2e2e2] bg-[#f3f3f3] font-medium text-[#333]"
+                        }`}
+                      >
+                        {p}
+                        {i === pack && <RedCheck className="absolute -top-2 -right-1" />}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              <div className="mt-4 flex gap-3.5 text-xs font-bold">
+                <Link
+                  href={enquiry}
+                  className="flex h-8.5 flex-2 items-center justify-center gap-2 rounded-md bg-brand text-white"
+                >
+                  Enquire Now <ArrowRight className="size-3.5" />
+                </Link>
+                <a
+                  href={company.phoneHref}
+                  className="flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-md border border-brand bg-brand text-white"
+                >
+                  <Headset className="size-4" /> Call Us
+                </a>
+                <a
+                  href={company.phoneHref}
+                  className="flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-md border border-brand bg-[#25D366] text-white"
+                >
+                  <Headset className="size-4" /> Whatsapp
+                </a>
+              </div>
+
+              <div className="mt-3 grid grid-cols-4 gap-1 rounded-lg p-0.5">
+                {TRUST.map(({ Icon, label }) => (
+                  <div
+                    key={label[0]}
+                    className="flex items-center justify-center gap-2 rounded-md border-2 border-black/40 p-1 text-center text-3xs text-[#333]"
+                  >
+                    <Icon className="size-5.5 shrink-0 text-brand" strokeWidth={1.4} />
+                    <div>
+                      <span>{label[0]}</span>
+                      <span className="block text-[#555]">{label[1]}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* tabs */}
+          <div className="mt-6 flex gap-4 border-b border-[#dcdcdc]">
+            {tabs.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={id === activeTab}
+                disabled={id === "how-to-use"}
+                onClick={() => openTab(id)}
+                className={`h-8 min-w-28 cursor-pointer rounded-t-md px-4 text-2xs disabled:cursor-default ${
+                  id === activeTab ? "bg-brand font-semibold text-white" : "font-medium"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {/* details + specifications */}
+          <div className="grid grid-cols-[1fr_31.5rem] gap-4 border-b border-[#e6e6e6] py-4">
+            <div id="pd-details" className="px-2">
+              <h2 className="text-base font-bold text-[#111]">Product Details</h2>
+              {product.details.map((line) => (
+                <p key={line} className="mt-2 text-2xs">
+                  {line}
+                </p>
+              ))}
+              <ul className="mt-8 space-y-1 text-2xs">
+                {product.points.map((point) => (
+                  <li key={point} className="flex items-center gap-3">
+                    <Check className="size-3 text-brand" strokeWidth={2.6} />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div
+              id="pd-specifications"
+              className="h-fit rounded-xl bg-linear-to-br from-[#fdeef0] to-[#fceaec] p-4"
+            >
+              <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-brand">
+                <ClipboardList className="size-4" />
+                Product Specifications
+              </h2>
+              <dl className="divide-y divide-[#e9d6d9] text-2xs">
+                {specs.map(([key, value]) => (
+                  <div key={key} className="flex justify-between gap-4 py-2">
+                    <dt className="font-bold text-[#111]">{key}</dt>
+                    <dd className="text-right text-[#333]">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+
+          {/* spaces + why choose */}
+          <div className="grid grid-cols-[repeat(4,1fr)_1.45fr] gap-2 border-b border-[#e6e6e6] py-3">
+            <h2 className="col-span-4 text-base font-bold text-[#111]">Ideal For Every Space</h2>
+
+            <div
+              id="pd-why"
+              className="relative col-start-5 row-span-2 row-start-1 ml-3 overflow-hidden rounded-xl bg-brand-soft p-4"
+            >
+              <svg viewBox="0 0 70 70" aria-hidden="true" className="absolute top-1 right-0.5 size-18">
+                <path
+                  d="M62 6 C 40 6, 24 22, 22 46 C 44 46, 60 30, 62 6 Z"
+                  fill="#f7bcbf"
+                  opacity=".75"
+                />
+                <path
+                  d="M66 28 C 52 30, 42 40, 42 56 C 56 54, 66 44, 66 28 Z"
+                  fill="#f7bcbf"
+                  opacity=".6"
+                />
+                <path
+                  d="M22 46 C 30 38, 42 26, 58 12"
+                  stroke="#fff"
+                  fill="none"
+                  opacity=".7"
+                />
+              </svg>
+              <h2 className="text-sm font-bold text-[#111]">Why Choose</h2>
+              <div className="mb-3 text-2xl font-bold text-brand">Papyrus?</div>
+              <ul className="space-y-2.5 text-xs font-medium">
+                {product.why.map((reason) => (
+                  <li key={reason} className="flex items-center gap-2">
+                    <RedCheck />
+                    {reason}
+                  </li>
+                ))}
+              </ul>
+            </div>
+{product.spaces.map((s) => {
+  const Icon = SPACE_ICONS[s.icon] || House;
+
+  return (
     <div
-      key={label[0]}
-      className="flex items-center justify-center gap-2 rounded-md border-2 border-black/40 p-1 text-center text-3xs text-[#333]"
+      key={s.label}
+      className="relative h-34 overflow-hidden rounded-lg"
+      style={{ background: s.tint }}
     >
-      <Icon className="size-5.5 shrink-0 text-brand" strokeWidth={1.4} />
-      <div>
-        <span>{label[0]}</span>
-        <span className="block text-[#555]">{label[1]}</span>
+      <Img src={s.image} />
+
+      <div className="absolute bottom-1.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white px-4 py-1 text-2xs font-bold shadow-sm">
+        <Icon className="size-3.5 text-brand" />
+        {s.label}
       </div>
     </div>
-  ))}
-</div>
-
+  );
+})}
           </div>
-        </div>
 
-        {/* tabs */}
-        <div className="mt-6 flex gap-4 border-b border-[#dcdcdc]">
-          {tabs.map(({ id, label }) => (
-            <button key={id} type="button" aria-pressed={id === activeTab} disabled={id === "how-to-use"} onClick={() => openTab(id)}
-              className={`h-8 min-w-28 cursor-pointer rounded-t-md px-4 text-2xs disabled:cursor-default ${id === activeTab ? "bg-brand font-semibold text-white" : "font-medium"}`}>
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {/* details + specifications */}
-        <div className="grid grid-cols-[1fr_31.5rem] gap-4 border-b border-[#e6e6e6] py-4">
-          <div id="pd-details" className="px-2">
-            <h2 className=" text-base font-bold text-[#111]">Product Details</h2>
-            {product.details.map((line) => <p key={line} className="text-2xs mt-2">{line}</p>)}
-            <ul className="mt-8 space-y-1 text-2xs">
-              {product.points.map((point) => (
-                <li key={point} className="flex items-center gap-3"><Check className="size-3 text-brand" strokeWidth={2.6} />{point}</li>
-              ))}
-            </ul>
-          </div>
-<div id="pd-specifications" className="rounded-xl bg-linear-to-br from-[#fdeef0] to-[#fceaec] p-4 h-fit">
-  <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-brand">
-    <ClipboardList className="size-4" />
-    Product Specifications
-  </h2>
-  <dl className="divide-y divide-[#e9d6d9] text-2xs">
-    {specs.map(([key, value]) => (
-      <div key={key} className="flex justify-between gap-4 py-2">
-        <dt className="font-bold text-[#111]">{key}</dt>
-        <dd className="text-right text-[#333]">{value}</dd>
-      </div>
-    ))}
-  </dl>
-</div>
-        </div>
-
-        {/* spaces + why */}
-        <div className="grid grid-cols-[repeat(4,1fr)_1.45fr] gap-2 border-b border-[#e6e6e6] py-3">
-          <h2 className=" col-span-4 text-base font-bold text-[#111]">Ideal For Every Space</h2>
-          <div className="relative col-start-5 row-span-2 row-start-1 ml-3 overflow-hidden rounded-xl bg-brand-soft p-4">
-            <svg viewBox="0 0 70 70" aria-hidden="true" className="absolute top-1 right-0.5 size-18">
-              <path d="M62 6 C 40 6, 24 22, 22 46 C 44 46, 60 30, 62 6 Z" fill="#f7bcbf" opacity=".75" />
-              <path d="M66 28 C 52 30, 42 40, 42 56 C 56 54, 66 44, 66 28 Z" fill="#f7bcbf" opacity=".6" />
-              <path d="M22 46 C 30 38, 42 26, 58 12" stroke="#fff" fill="none" opacity=".7" />
-            </svg>
-            <h2 className=" text-sm font-bold text-[#111]">Why Choose</h2>
-            <div className="mb-3 text-2xl font-bold text-brand">Papyrus?</div>
-            <ul className="space-y-2.5 text-xs font-medium">
-              {product.why.map((reason) => <li key={reason} className="flex items-center gap-2"><RedCheck />{reason}</li>)}
-            </ul>
-          </div>
-          {product.spaces.map((s) => {
-            const Icon = SPACE_ICONS[s.icon];
-            return (
-              <div key={s.label} className="relative h-34 overflow-hidden rounded-lg" style={{ background: s.tint }}>
-                <Img src={s.image} />
-                <div className="absolute bottom-1.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white px-4 py-1 text-2xs font-bold shadow-sm">
-                  <Icon className="size-3.5 text-brand" />{s.label}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* comparison + certifications */}
-        <div id="pd-features" className="grid grid-cols-[24rem_1fr_21rem] gap-4 border-b border-[#e6e6e6] py-3">
-          <div className="col-span-2 grid grid-cols-subgrid">
-            <h2 className=" col-span-2 mb-1 text-base font-bold text-[#111]">
-              Papyrus <span className="text-brand italic">vs</span> Ordinary {product.name}
-            </h2>
-            <table className="w-full border border-[#dcdcdc] text-3xs">
-              <thead className="bg-[#f0f0f0]">
-                <tr className="h-6"><th className="px-2 text-left">Features</th><th className="w-32 bg-brand text-white">Papyrus {product.name}</th><th className="w-28">Ordinary</th></tr>
-              </thead>
-              <tbody className="py-6">
-                {product.compare.map((c, i) => (
-                  <tr key={c} className="h-5 even:bg-[#f4f4f4]">
-                    <td className="px-3 py-2 lg:whitespace-nowrap">{c}</td>
-                    <td><Check className="mx-auto size-3 text-brand" strokeWidth={2.8} /></td>
-                    <td>{i === 4 ? <Check className="mx-auto size-3 text-brand" strokeWidth={2.8} /> : <X className="mx-auto size-2.5 text-[#777]" />}</td>
+          {/* comparison + certifications */}
+          <div
+            id="pd-features"
+            className="grid grid-cols-[24rem_1fr_21rem] gap-4 border-b border-[#e6e6e6] py-3"
+          >
+            <div className="col-span-2 grid grid-cols-subgrid">
+              <h2 className="col-span-2 mb-1 text-base font-bold text-[#111]">
+                Papyrus <span className="text-brand italic">vs</span> Ordinary {product.name}
+              </h2>
+              <table className="w-full border border-[#dcdcdc] text-3xs">
+                <thead className="bg-[#f0f0f0]">
+                  <tr className="h-6">
+                    <th className="px-2 text-left">Features</th>
+                    <th className="w-32 bg-brand text-white">Papyrus {product.name}</th>
+                    <th className="w-28">Ordinary</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="relative overflow-hidden rounded-lg"><Img src={product.image} /></div>
-          </div>
-          <div>
-            <h2 className="mb-1 text-base font-bold text-[#111]">Certifications & Trust</h2>
-            <div className="grid grid-cols-2 gap-1">
-              {CERT_ICONS.map((Icon, i) => (
-                <div key={i} className="flex h-23 flex-col items-center justify-center gap-1.5 rounded-md bg-brand-soft text-center text-3xs font-medium">
-                  <Icon className="size-7.5 text-brand" strokeWidth={1.3} />
-                  <div>{product.certs[i].map((line) => <span key={line} className="block">{line}</span>)}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {reviewCount > 0 && (
-          <div id="pd-reviews" className="border-b border-[#e6e6e6] py-3">
-            <h2 className=" mb-2 text-base font-bold text-[#111]">Customer Reviews ({reviewCount})</h2>
-            <div className="grid grid-cols-[10rem_repeat(3,1fr)] gap-4">
-              <div className="rounded-lg bg-brand-soft px-7 py-2">
-                <span className="text-2xl font-bold">{rating}</span><span className="text-sm">/5</span>
-                <div className="text-2xs font-medium">Based on {reviewCount} reviews</div>
+                </thead>
+                <tbody>
+                  {product.compare.map((c, i) => (
+                    <tr key={c} className="h-5 even:bg-[#f4f4f4]">
+                      <td className="px-3 py-2 lg:whitespace-nowrap">{c}</td>
+                      <td>
+                        <Check className="mx-auto size-3 text-brand" strokeWidth={2.8} />
+                      </td>
+                      <td>
+                        {i === 4 ? (
+                          <Check className="mx-auto size-3 text-brand" strokeWidth={2.8} />
+                        ) : (
+                          <X className="mx-auto size-2.5 text-[#777]" />
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="relative overflow-hidden rounded-lg">
+                <Img src={product.image} />
               </div>
-              {product.reviews.slice(0, 3).map((r) => (
-                <div key={r.name} className="rounded-lg border border-[#e8e8e8] p-2 text-3xs">
-                  <strong className="block">{r.name} · {r.rating}/5</strong>
-                  <span className="text-[#555]">{r.text}</span>
+            </div>
+
+            <div>
+              <h2 className="mb-1 text-base font-bold text-[#111]">Certifications & Trust</h2>
+              <div className="grid grid-cols-2 gap-1">
+                {CERT_ICONS.map((Icon, i) => (
+                  <div
+                    key={i}
+                    className="flex h-23 flex-col items-center justify-center gap-1.5 rounded-md bg-brand-soft text-center text-3xs font-medium"
+                  >
+                    <Icon className="size-7.5 text-brand" strokeWidth={1.3} />
+                    <div>
+                      {product.certs[i].map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Reviews */}
+          {reviewCount > 0 && (
+            <div id="pd-reviews" className="border-b border-[#e6e6e6] py-3">
+              <h2 className="mb-2 text-base font-bold text-[#111]">
+                Customer Reviews ({reviewCount})
+              </h2>
+              <div className="grid grid-cols-[10rem_repeat(3,1fr)] gap-4">
+                <div className="rounded-lg bg-brand-soft px-7 py-2">
+                  <span className="text-2xl font-bold">{rating}</span>
+                  <span className="text-sm">/5</span>
+                  <div className="text-2xs font-medium">Based on {reviewCount} reviews</div>
+                </div>
+                {product.reviews.slice(0, 3).map((r) => (
+                  <div key={r.name} className="rounded-lg border border-[#e8e8e8] p-2 text-3xs">
+                    <strong className="block">
+                      {r.name} · {r.rating}/5
+                    </strong>
+                    <span className="text-[#555]">{r.text}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* FAQs – now stays on the product page */}
+          <div id="pd-faqs" className="border-b border-[#e6e6e6] py-6">
+            <h2 className="mb-4 text-base font-bold text-[#111]">Frequently Asked Questions</h2>
+            <div className="space-y-2">
+              {PRODUCT_FAQS.map((item, i) => (
+                <div key={item.q} className="rounded-lg border border-[#e8e8e8]">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                    className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left text-sm font-medium"
+                  >
+                    {item.q}
+                    <span className="text-brand">{openFaq === i ? "−" : "+"}</span>
+                  </button>
+                  {openFaq === i && (
+                    <div className="border-t border-[#eee] px-4 py-3 text-2xs text-[#444]">
+                      {item.a}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
           </div>
-        )}
 
-        <h2 className=" mt-3 mb-1 text-base font-bold text-[#111]">You May Also Like</h2>
-        <div className="grid grid-cols-3 gap-3 pb-6">
-          {related.map((r) => (
-            <Link key={r.id} href={`/products/${r.id}`} className="flex h-24 items-center gap-3 rounded-lg border border-[#e8e8e8] p-2.5 shadow-sm">
-              <img src={r.image} alt="" className="h-18.5 w-28 rounded-md object-cover" />
-              <span>
-                <span className="block text-3xs font-bold text-[#111]">Papyrus {r.name}</span>
-                <span className="mt-2 inline-flex items-center gap-1 rounded bg-brand px-2 py-0.5 text-3xs font-bold text-white">
-                  View Product <ArrowRight className="size-2" />
+          <h2 className="mt-3 mb-1 text-base font-bold text-[#111]">You May Also Like</h2>
+          <div className="grid grid-cols-3 gap-3 pb-6">
+            {related.map((r) => (
+              <Link
+                key={r.id}
+                href={`/products/${r.id}`}
+                className="flex h-24 items-center gap-3 rounded-lg border border-[#e8e8e8] p-2.5 shadow-sm"
+              >
+                <img
+                  src={r.image}
+                  alt=""
+                  className="h-18.5 w-28 rounded-md object-cover"
+                />
+                <span>
+                  <span className="block text-3xs font-bold text-[#111]">
+                    Papyrus {r.name}
+                  </span>
+                  <span className="mt-2 inline-flex items-center gap-1 rounded bg-brand px-2 py-0.5 text-3xs font-bold text-white">
+                    View Product <ArrowRight className="size-2" />
+                  </span>
                 </span>
-              </span>
-            </Link>
-          ))}
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
 
-      {/* bottom banner */}
-      <div className="relative hidden h-22 bg-[#adc7a2] lg:block">
-        <svg viewBox="0 0 1024 89" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 size-full">
-          <path d="M690 0 C 790 4, 860 30, 1024 14 L1024 0 Z" fill="#fff" opacity=".95" />
-          <path d="M720 6 C 820 14, 900 34, 1024 28 L1024 14 C 870 30, 800 6, 720 6Z" fill="#fff" opacity=".12" />
-          <g fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="1.2">
-            <path d="M4 40 C 20 44, 34 60, 30 86 C 12 80, 2 62, 4 40Z M30 60 C 46 62, 56 74, 54 89 C 38 86, 30 76, 30 60Z" />
-            <path d="M1022 46 C 1004 52, 992 68, 996 89 C 1012 82, 1022 66, 1022 46Z M996 66 C 982 68, 972 78, 974 89 C 988 86, 996 78, 996 66Z" />
-          </g>
-        </svg>
-        <div className="relative mx-auto flex h-full max-w-[64rem] items-center justify-between pr-34 pl-25">
-          <div className="text-[1.375rem] leading-tight font-bold text-white">Bring Home Everyday<br />Softness & Hygiene</div>
-          <Link href={enquiry} className="flex h-9 items-center gap-2 rounded-full bg-white px-8 text-sm font-bold text-brand">
-            Order Now <ArrowRight className="size-4" />
-          </Link>
+        {/* bottom banner */}
+        <div className="relative hidden h-22 bg-[#adc7a2] lg:block">
+          <svg
+            viewBox="0 0 1024 89"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="absolute inset-0 size-full"
+          >
+            <path
+              d="M690 0 C 790 4, 860 30, 1024 14 L1024 0 Z"
+              fill="#fff"
+              opacity=".95"
+            />
+            <path
+              d="M720 6 C 820 14, 900 34, 1024 28 L1024 14 C 870 30, 800 6, 720 6Z"
+              fill="#fff"
+              opacity=".12"
+            />
+            <g fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="1.2">
+              <path d="M4 40 C 20 44, 34 60, 30 86 C 12 80, 2 62, 4 40Z M30 60 C 46 62, 56 74, 54 89 C 38 86, 30 76, 30 60Z" />
+              <path d="M1022 46 C 1004 52, 992 68, 996 89 C 1012 82, 1022 66, 1022 46Z M996 66 C 982 68, 972 78, 974 89 C 988 86, 996 78, 996 66Z" />
+            </g>
+          </svg>
+          <div className="relative mx-auto flex h-full max-w-[64rem] items-center justify-between pr-34 pl-25">
+            <div className="text-[1.375rem] leading-tight font-bold text-white">
+              Bring Home Everyday
+              <br />
+              Softness & Hygiene
+            </div>
+            <Link
+              href={enquiry}
+              className="flex h-9 items-center gap-2 rounded-full bg-white px-8 text-sm font-bold text-brand"
+            >
+              Order Now <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </div>
-      </div>
-    </section>
-    <CTA/>
+      </section>
+      <CTA />
     </>
   );
 }
 
-/* Stacked layout for phones and tablets (the desktop layout is too small to read there). */
-function MobileDetail({ product, enquiry, specs, related, pack, setPack }) {
+/* Mobile layout */
+function MobileDetail({
+  product,
+  enquiry,
+  specs,
+  related,
+  pack,
+  setPack,
+}) {
   return (
     <div className="space-y-6 px-5 py-6 text-base lg:hidden">
-     
-      <img src={product.gallery[0]} alt={`Papyrus ${product.name}`} className="w-full rounded-xl object-cover" />
+      <img
+        src={product.gallery[0]}
+        alt={`Papyrus ${product.name}`}
+        className="w-full rounded-xl object-cover"
+      />
       <div>
         <h1 className="text-3xl font-bold">Papyrus {product.name}</h1>
         <p className="mt-2 text-xl font-bold text-brand">
           {product.price ? `₹ ${product.price.toFixed(2)}` : "Price on request"}
         </p>
-        <p className="mt-3 leading-relaxed text-sm">{product.intro}</p>
+        <p className="mt-3 text-sm leading-relaxed">{product.intro}</p>
       </div>
+
       {product.packs.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {product.packs.map((p, i) => (
-            <button key={p} type="button" aria-pressed={i === pack} onClick={() => setPack(i)}
-              className={`rounded-lg border px-4 py-2 text-sm ${i === pack ? "border-brand text-brand" : ""}`}>
+            <button
+              key={p}
+              type="button"
+              aria-pressed={i === pack}
+              onClick={() => setPack(i)}
+              className={`rounded-lg border px-4 py-2 text-sm ${
+                i === pack ? "border-brand text-brand" : ""
+              }`}
+            >
               {p}
             </button>
           ))}
         </div>
       )}
+
       <div className="flex gap-3">
-        <Link href={enquiry} className="flex-1 rounded-md py-3 text-center bg-brand font-bold text-white">Enquire Now</Link>
-        <a href={company.phoneHref} className="rounded-md border border-brand px-5 py-3 font-bold text-brand">Call Us</a>
+        <Link
+          href={enquiry}
+          className="flex-1 rounded-md bg-brand py-3 text-center font-bold text-white"
+        >
+          Enquire Now
+        </Link>
+        <a
+          href={company.phoneHref}
+          className="rounded-md border border-brand px-5 py-3 font-bold text-brand"
+        >
+          Call Us
+        </a>
       </div>
-      <ul className="list-disc space-y-1 pl-5">{product.points.map((p) => <li key={p}>{p}</li>)}</ul>
-      <dl className="rounded-xl p-4 text-sm bg-brand-soft">
+
+      <ul className="list-disc space-y-1 pl-5">
+        {product.points.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+
+      <dl className="rounded-xl bg-brand-soft p-4 text-sm">
         {specs.map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-4 py-1.5"><dt className="font-bold">{k}</dt><dd className="text-right">{v}</dd></div>
+          <div key={k} className="flex justify-between gap-4 py-1.5">
+            <dt className="font-bold">{k}</dt>
+            <dd className="text-right">{v}</dd>
+          </div>
         ))}
       </dl>
+
+      {/* Mobile Why Choose */}
+      <div id="pd-why-mobile">
+        <h2 className="text-xl font-bold">Why Choose Papyrus?</h2>
+        <ul className="mt-3 space-y-2">
+          {product.why.map((reason) => (
+            <li key={reason} className="flex items-center gap-2">
+              <RedCheck />
+              {reason}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Mobile FAQs */}
+      <div>
+        <h2 className="text-xl font-bold">FAQs</h2>
+        <div className="mt-3 space-y-2">
+          {PRODUCT_FAQS.map((item) => (
+            <div key={item.q} className="rounded-lg border border-[#e8e8e8] p-3">
+              <div className="font-medium">{item.q}</div>
+              <p className="mt-1 text-sm text-[#555]">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div>
         <h2 className="text-xl font-bold">You May Also Like</h2>
         <ul className="mt-3 grid grid-cols-3 gap-3 text-center text-sm">
           {related.map((r) => (
             <li key={r.id}>
               <Link href={`/products/${r.id}`}>
-                <img src={r.image} alt="" className="aspect-square w-full rounded-lg object-cover" />
+                <img
+                  src={r.image}
+                  alt=""
+                  className="aspect-square w-full rounded-lg object-cover"
+                />
                 {r.name}
               </Link>
             </li>
