@@ -118,7 +118,7 @@ export default function ProductDetail({ product }) {
         <div className="mx-auto hidden max-w-full px-12 pt-11 leading-snug lg:block">
           {/* gallery + info */}
           <div className="grid grid-cols-[31rem_1fr] gap-6">
-            <div className="flex h-104 gap-3">
+            <div className="sticky top-24 flex h-104 gap-3 self-start">
               {gallery.length > 1 && (
                 <div className="flex w-18 flex-col gap-2">
                   {gallery.map((src, i) => (
@@ -248,20 +248,30 @@ export default function ProductDetail({ product }) {
                 </a>
               </div>
 
-              <div className="mt-3 grid grid-cols-4 gap-1 rounded-lg p-0.5">
-                {TRUST.map(({ Icon, label }) => (
-                  <div
-                    key={label[0]}
-                    className="flex items-center justify-center gap-2 rounded-md border-2 border-black/40 p-1 text-center text-3xs text-[#333]"
-                  >
-                    <Icon className="size-5.5 shrink-0 text-brand" strokeWidth={1.4} />
-                    <div>
-                      <span>{label[0]}</span>
-                      <span className="block text-[#555]">{label[1]}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
+<div className="mt-4 grid grid-cols-4 gap-2">
+  {TRUST.map(({ Icon, label }) => (
+    <div
+      key={label[0]}
+      className="group flex items-center gap-2 rounded-xl border border-[#f0dfe1] bg-linear-to-br from-white to-[#fff5f6] px-2.5 py-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-md"
+    >
+   <div className="grid size-7 shrink-0 place-items-center rounded-md bg-brand/10 transition-colors group-hover:bg-brand">
+  <Icon
+    className="size-3.5 text-brand transition-colors group-hover:text-white"
+    strokeWidth={1.7}
+  />
+</div>
+
+      <div className="min-w-0">
+        <span className="block text-[11px] font-bold leading-tight text-[#222]">
+          {label[0]}
+        </span>
+        <span className="mt-1 block text-[12px] leading-tight text-[#777]">
+          {label[1]}
+        </span>
+      </div>
+    </div>
+  ))}
+</div>
             </div>
           </div>
 
