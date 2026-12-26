@@ -2,22 +2,20 @@ import { Figtree } from "next/font/google";
 
 const figtree = Figtree({ subsets: ["latin"], weight: "800" });
 
-/* Product cut-outs (transparent WebP/PNG) in /public. Check every path. */
 const IMG = {
   face: "/images/cat-facial_.webp",
   napkins: "/images/cat-kitchen_.webp",
   roll: "/images/cat-toilet_.webp",
   butter: "/images/butter_p.webp",
-  towels: "/images/kitchen-towel.webp", // placeholder: green twin pack
-  pinkPack: "/images/toilet-pack.webp", // placeholder: pink pack
-  cling: "/images/cling-film.webp", // placeholder: cling film
+  towels: "/images/kitchen-towel.webp",
+  pinkPack: "/images/toilet-pack.webp",
+  cling: "/images/cf.webp", 
 };
 
-/* Each entry is a label followed by the picture to its right */
 const TOP = [
   ["Paper napkins", IMG.napkins],
   ["Kitchen towels", IMG.towels],
-  ["Toilet rolls", IMG.roll],
+  ["Toilet rolls", IMG.napkins],
   ["Butter paper", IMG.butter],
   ["Cling film", IMG.cling],
   ["Face tissue", IMG.face],
@@ -25,7 +23,7 @@ const TOP = [
 
 const BOTTOM = [
   ["Printed with your name", IMG.napkins],
-  ["Homes", IMG.pinkPack],
+  ["Homes", IMG.roll],
   ["Hotels", IMG.face],
   ["Restaurants", IMG.butter],
   ["Made in Delhi since 2008", IMG.roll],

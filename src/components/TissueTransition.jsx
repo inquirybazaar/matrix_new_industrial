@@ -13,7 +13,7 @@ const defaultStories = [
 { title: "Papyrus", text: "Our own brand, on tissue, towels and rolls.", image: "/images/cat-napkins_.webp", imageWidth: 200 },
   { title: "~100", text: "products now, from cocktail napkins to 72 metre foil.", image: "/images/cf.webp", imageWidth: 278 },
   { title: "1 to 4 ply", text: "One for cocktails, four for the kitchen.", image: "/images/cat-kitchen_.webp", imageWidth: 184 },
-  { title: "Your name", text: "goes on next. Printed napkins start at an order of 500 to 600.", cta: { label: "See custom printing", href: "/custom-printing" } },
+  { title: "Your name", text: "goes on next. Printed napkins start at an order of 500 to 600.", cta: { label: "Contact for Custom Printing", href: "/contact" } },
 ];
 
 const PANEL = 516; //     width of one sheet
