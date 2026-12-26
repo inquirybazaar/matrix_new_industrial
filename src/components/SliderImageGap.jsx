@@ -1,16 +1,37 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Figtree } from "next/font/google";
 
+const figtree = Figtree({ subsets: ["latin"] });
+
+// Fill in `details`, `thumb` and `href` for each pack size.
+const PACKS = [50, 70, 100, 180, 200].map((pulls) => ({
+  pulls,
+  title: `Papyrus face tissue, ${pulls} pulls`,
+  details: "",
+  thumb: "/tissue-thumb.webp",
+  href: "/products/face-tissue",
+}));
+Object.assign(PACKS[2], {
+  title: "Papyrus Vintage face tissue, 100 pulls",
+  details: "2 ply, 17×20 / 20×20 cm sheets, 50 boxes in a carton",
+});
+
+// Everything above the front edge of the slot. The tissue disappears below it.
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (x) => x * x * (3 - 2 * x);
 
 export default function SlideImageGap() {
+  const [active, setActive] = useState(2);
   const wrap = useRef(null);
   const box = useRef(null);
   const tissue = useRef(null);
   const text = useRef(null);
+  const pack = PACKS[active];
 
+  // Scroll-driven transition
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0;
@@ -38,7 +59,7 @@ export default function SlideImageGap() {
       box.current.style.transform = `translateY(${(drop - 1) * 100}vh)`;
       tissue.current.style.transform = `translateY(${(1 - pull) * 72}%) scale(${0.35 + 0.65 * open}, ${1 + stretch})`;
 
-      // Text lines: slide in from the left, one after another
+      // Text blocks: slide in from the left, one after another
       Array.from(text.current.children).forEach((line, i) => {
         const t = ease(clamp((p - 0.4 - i * 0.1) / 0.2));
         line.style.opacity = t;
@@ -62,43 +83,35 @@ export default function SlideImageGap() {
     };
   }, []);
 
+  // Number click: push the tissue back into the box, then pull it out again
+  const replay = () => {
+    const el = tissue.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    el.getAnimations().forEach((a) => a.cancel());
+    const current = el.style.transform;
+
+    el.animate(
+      [
+        { transform: current, easing: "ease-in" },
+        { transform: "translateY(72%) scale(0.35, 1)", offset: 0.3, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+        { transform: "translateY(-3%) scale(0.97, 1.1)", offset: 0.75, easing: "ease-in-out" },
+        { transform: current },
+      ],
+      { duration: 1100 },
+    );
+  };
+
   return (
-    <div ref={wrap} className="relative h-[220vh] motion-reduce:h-screen">
-      <div
-        className="sticky top-0 flex h-screen items-center justify-center overflow-hidden "
-      >
-        {/* Optional overlay for better visual balance */}
-        <div className="pointer-events-none absolute inset-0 bg-white/10" />
-
-        <div className="relative z-10 flex w-full max-w-6xl flex-col items-center justify-center px-6 md:flex-row md:gap-2 pt-16">
-{/* Left side text */}
-<div ref={text} className="text-center md:flex-1 md:text-left">
-  <p
-    className="text-sm font-bold uppercase tracking-[0.25em] text-neutral-500 lg:text-base"
-    style={{ opacity: 0 }}
-  >
-    Papyrus Facial Tissue
-  </p>
- <h2
-  className="mt-3 text-4xl font-black leading-[1.05] tracking-tight text-[#e00202] lg:text-5xl xl:text-6xl"
-  style={{ opacity: 0 }}
->
-  Hey beautiful,
-</h2>
-<p
-  className="mt-4 text-xl font-semibold text-neutral-800 lg:text-3xl"
-  style={{ opacity: 0 }}
->
-  be gentle with that glow.
-</p>
-</div>
-
-          <div className="w-[min(90vw,40rem,90vh)] shrink-0 pt-[10%] md:w-[min(55vw,40rem,115vh)] md:pt-[5%] lg:pt-18">
-            <div
-              ref={box}
-              className="relative aspect-[2/1]"
-              style={{ transform: "translateY(-100vh)" }}
-            >
+    <section
+      ref={wrap}
+      className={`${figtree.className} relative h-[220vh] bg-[#ffc2d4] text-[#1c1a1a] motion-reduce:h-auto`}
+    >
+      <div className="sticky top-0 flex h-screen items-center overflow-hidden motion-reduce:static">
+        <div className="mx-auto grid w-full max-w-[1352px] items-center gap-4 px-4 pt-16 lg:grid-cols-[minmax(0,640fr)_minmax(0,583fr)] lg:gap-x-[97px]">
+          {/* BOX + TISSUE */}
+          <div className="mx-auto w-[min(90vw,40rem,55vh)] pt-[10%] lg:w-full lg:max-w-[min(40rem,115vh)]">
+            <div ref={box} className="relative aspect-[2/1]" style={{ transform: "translateY(-100vh)" }}>
               <div className="absolute left-[21%] top-[9%] h-[8.5%] w-[58%] rounded-full bg-[#e00202]" />
 
               <img
@@ -126,19 +139,60 @@ export default function SlideImageGap() {
                       className="relative h-full w-full origin-bottom will-change-transform"
                       style={{ transform: "translateY(72%) scale(0.35, 1)" }}
                     >
-                      <img
-                        src="https://i.ibb.co/ddndct8/tissue-fr.png"
-                        alt="tissue"
-                        className="block h-auto w-full"
-                      />
+                      <img src="https://i.ibb.co/ddndct8/tissue-fr.png" alt="tissue" className="block h-auto w-full" />
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
+        {/* TEXT */}
+        <div ref={text}>
+          <h2 className="text-[clamp(1.5rem,min(3.2vw,6.5vh),2.875rem)] font-extrabold leading-[1.22]">
+            Go on, pull one out
+          </h2>
+
+          <p aria-live="polite">
+            <span className="mt-[min(14px,1.5vh)] block text-[min(34vw,26vh,15.6rem)] font-extrabold leading-[0.9] tracking-[-0.03em] text-[#d41420]">
+              {pack.pulls}
+            </span>
+            <span className="mt-[3px] block text-[clamp(1.1rem,3.9vh,1.75rem)] font-bold leading-[1.3]">
+              pulls in every box
+            </span>
+          </p>
+
+          <div role="group" aria-label="Pulls per box" className="mt-[min(23px,2.5vh)] flex flex-wrap gap-[11px]">
+            {PACKS.map((item, i) => (
+              <button
+                key={item.pulls}
+                type="button"
+                aria-pressed={i === active}
+                onClick={() => {
+                  setActive(i);
+                  replay();
+                }}
+                className={`h-[min(52px,7vh)] min-w-[58px] rounded-full px-4 text-[16px] sm:min-w-[68px] sm:text-[19px] font-bold transition-colors ${
+                  i === active ? "bg-[#1c1a1a] text-white" : "bg-white hover:bg-white/70"
+                }`}
+              >
+                {item.pulls}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-[min(25px,2.5vh)] flex items-center gap-[20px]">
+            <img src="/images/cat-facialbg_.webp" alt="" className="h-[72px] w-[72px] sm:h-[min(100px,12vh)] sm:w-[min(100px,12vh)] shrink-0 rounded-[16px] object-cover" />
+            <div>
+              <Link href={pack.href} className="text-[19px] font-bold underline underline-offset-4 sm:text-[23px]">
+                {pack.title}
+              </Link>
+              {pack.details && <p className="mt-1 text-[16px] sm:text-[19px]">{pack.details}</p>}
+            </div>
+          </div>
+        </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

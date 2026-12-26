@@ -21,19 +21,18 @@ export default function Home() {
       <main className="flex-1 overflow-x-clip">
         <Hero />
         <Marquee/>
-        <FeaturedProducts />
-        <Categories /> 
+        <div className="relative z-10"><FeaturedProducts /></div>
+        <SliderImageGap />
+        <div className="relative z-10"><Categories /></div>
         <About />
         <WhyChoose />
         <Commitment/>
         <TissueTransition/>
-        <div>
           <CTA/>
+  
+          <HowWeWork/>
          
-          <div className="relative z-10"><HowWeWork/></div>
-         <SliderImageGap />
-        <div className="relative z-10"><Story/></div>
-        </div>
+       <Story/>
         <Industries />
         <Reviews />
         <Faq />

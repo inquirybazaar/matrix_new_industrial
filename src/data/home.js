@@ -65,10 +65,10 @@ export const categories = [
 ];
 
 export const products = [
-  { id: "facial", brand: "PAPYRUS®", name: ["Facial Tissue"], image: "/products/product-facial_.webp" },
-  { id: "kitchen", brand: "PAPYRUS®", name: ["Kitchen Towel"], image: "/products/cat-kitchen_new.webp" },
-  { id: "napkins", brand: "PAPYRUS®", name: ["Napkins"], image: "/products/cat-napkins_new.webp" },
-  { id: "aluminium", brand: "PAPYRUS®", name: ["Aluminium Foil", "72 mtr"], image: "/products/product-foil.webp" },
+  { id: "facial", brand: "PAPYRUS®", name: ["Facial Tissue"], image: "/images/cat-facialbg_.webp" },
+  { id: "kitchen", brand: "PAPYRUS®", name: ["Kitchen Towel"], image: "/images/cat-kitchen_bg.webp" },
+  { id: "napkins", brand: "PAPYRUS®", name: ["Napkins"], image: "/images/cat-multipurpose_bg.webp" },
+  { id: "aluminium", brand: "PAPYRUS®", name: ["Aluminium Foil", "72 mtr"], image: "/images/alu_bg.webp" },
 ];
 
 export const about = {

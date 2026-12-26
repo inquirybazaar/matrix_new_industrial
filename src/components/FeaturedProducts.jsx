@@ -2,13 +2,77 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Figtree } from "next/font/google";
 import Icon from "@/components/Icon";
 import { products } from "@/data/home";
 
-const PER_SET = 3;
+const figtree = Figtree({ subsets: ["latin"] });
 
-const BUTTON =
-  "row-start-1 grid h-8 w-8 shrink-0 self-center place-items-center rounded-full transition-all duration-300 hover:scale-110 sm:h-[2.8rem] sm:w-[2.8rem]";
+const PER_SET = 4;
+
+const BRANCH = "";
+
+const ARROW =
+  "grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#e9e0d2] transition hover:bg-[#1c1a1a] hover:text-white";
+
+const rupees = (value) => `₹${value.toLocaleString("en-IN")}`;
+
+function ProductCard({ product }) {
+  const { id, brand, name = [], image, price, mrp } = product;
+  // Uses `title` and `details` if your data has them, otherwise brand + name lines.
+  const title = product.title ?? [brand, name[0]].filter(Boolean).join(" ");
+  const details = product.details ?? name.slice(1).join(", ");
+
+  return (
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-[#e9e0d2] bg-white">
+      <Link href={`/products/${id}`} className="group block">
+        <div className="relative aspect-square overflow-hidden bg-[#fdf6e5]">
+          {BRANCH && (
+            <img
+              src={BRANCH}
+              alt=""
+              className="pointer-events-none absolute left-0 top-0 w-[40%]"
+            />
+          )}
+          <img
+            src={image}
+            alt={title}
+            className="absolute inset-0 h-full w-full object-cover drop-shadow-[0_0.6rem_0.6rem_rgb(90_60_30/0.22)] transition-transform duration-300 group-hover:scale-105"
+          />
+        </div>
+
+        <div className="px-3 pt-[17px] sm:px-[19px]">
+          <h3 className="text-[15px] font-bold leading-[24px] text-[#1c1a1a] sm:text-[19px]">
+            {title}
+          </h3>
+          {details && (
+            <p className="mt-[7px] text-[13px] leading-[22px] text-[#66615c] sm:text-[17px]">
+              {details}
+            </p>
+          )}
+          {price != null && (
+            <p className="mt-[11px] flex items-baseline gap-[8px]">
+              <span className="text-[20px] font-bold text-[#1c1a1a]">{rupees(price)}</span>
+              {mrp != null && (
+                <del className="text-[16px] text-[#77716b]">{rupees(mrp)}</del>
+              )}
+            </p>
+          )}
+        </div>
+      </Link>
+
+      {/* mt-auto keeps every button on the same line */}
+      <div className="mt-auto px-3 pb-[19px] pt-[24px] sm:px-[19px]">
+        <Link
+          href={`/enquiry?product=${id}`}
+          className="flex min-h-[54px] items-center justify-center rounded-full bg-[#1c1a1a] px-3 text-center text-[14px] font-bold text-white transition hover:bg-black sm:text-[18px]"
+        >
+          View more
+        </Link>
+      </div>
+    </article>
+  );
+}
 
 export default function FeaturedProducts() {
   const [offset, setOffset] = useState(0);
@@ -25,99 +89,40 @@ export default function FeaturedProducts() {
     setOffset((o) => (((o + direction * PER_SET) % total) + total) % total);
 
   return (
-    <section id="featured" className="relative isolate mt-4 overflow-hidden">
-      {/* FULL SECTION BACKGROUND */}
-      {/* <img
-        src="/fp_bg.webp"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
-      /> */}
+    <section id="featured" className={`${figtree.className} mt-4 px-4 py-10 lg:py-14`}>
+      <div className="mx-auto w-full max-w-[1368px]">
+        {/* HEADING */}
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="flex items-center gap-[0.65rem] text-[0.7rem] font-bold uppercase tracking-[0.18em]">
+              <span aria-hidden="true" className="h-px w-[1.4rem] bg-coral" />
+              Our Bestsellers
+            </p>
+            <h2 className="mt-2 text-[2rem] font-bold leading-[1.2] tracking-tight lg:text-[2.6rem]">
+              Featured Products
+            </h2>
+            <p className="mt-2 text-[0.9rem] font-medium text-muted">
+              Our most loved and high-performing tissue products.
+            </p>
+          </div>
 
-      <div className="mx-auto grid w-full gap-8 px-5 py-10 lg:min-h-[26rem] lg:content-center lg:py-14 lg:grid-cols-[12rem_minmax(0,1fr)] lg:items-center lg:px-12">
-        {/* LEFT CONTENT */}
-        <div>
-          <p className="flex items-center gap-[0.65rem] text-[0.6rem] font-bold uppercase tracking-[0.18em]">
-            <span aria-hidden="true" className="h-px w-[1.4rem] bg-coral" />
-            Our Bestsellers
-          </p>
-
-          <h2 className="mt-[0.8rem] text-[2.6rem] font-bold leading-[1.2] tracking-tight">
-            Featured
-            <br />
-            Products
-          </h2>
-
-          <p className="mt-[0.8rem] max-w-[9.5rem] text-[0.75rem] font-medium leading-[1.1rem] text-muted">
-            Our most loved and high-performing tissue products.
-          </p>
-
-          {!many && <span className="sr-only">All products are shown.</span>}
+          {many && (
+            <div className="flex gap-2">
+              <button type="button" aria-label="Previous products" onClick={() => step(-1)} className={ARROW}>
+                <Icon name="arrowLeft" className="h-[1.1rem] w-[1.1rem]" strokeWidth={2.2} />
+              </button>
+              <button type="button" aria-label="Next products" onClick={() => step(1)} className={ARROW}>
+                <Icon name="arrowRight" className="h-[1.1rem] w-[1.1rem]" strokeWidth={2.2} />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* SLIDER: row 1 = arrows + images, row 2 = labels */}
-        <div className="grid grid-cols-[auto_repeat(3,minmax(0,1fr))_auto] grid-rows-[auto_auto] gap-x-2 gap-y-4 sm:gap-x-6 lg:gap-y-6">
-          {/* PREVIOUS BUTTON */}
-          <button
-            type="button"
-            aria-label="Previous products"
-            onClick={() => step(-1)}
-            className={`${BUTTON} col-start-1 ${many ? "" : "invisible"} bg-white text-black shadow-[0_0.2rem_0.8rem_rgb(0_0_0/0.16)] hover:bg-coral hover:text-white`}
-          >
-            <Icon
-              name="arrowLeft"
-              className="h-[1.1rem] w-[1.1rem]"
-              strokeWidth={2.2}
-            />
-          </button>
-
-          {/* PRODUCT CARDS */}
+        {/* CARDS */}
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {visible.map((p) => (
-            <Link
-              key={p.id}
-              href={`/products/${p.id}`}
-              className="row-span-2 row-start-1 grid min-w-0 grid-rows-subgrid"
-            >
-              {/* Same shape box for every image, all sitting on one baseline */}
-              <div className="aspect-[4/3] w-full">
-                <img
-                  src={p.image}
-                  alt=""
-                  className="h-full w-full origin-bottom object-contain object-bottom lg:scale-[1.15] drop-shadow-[0_0.9rem_0.8rem_rgb(90_50_40/0.25)]"
-                />
-              </div>
-
-              {/* Labels share one grid row, so their heights match */}
-              <div className="flex min-h-[3.8rem] flex-col items-center justify-center rounded-[0.8rem] bg-white px-[0.4rem] py-[0.5rem] text-center shadow-[0_0.4rem_1rem_rgb(80_60_50/0.18)]">
-                <span className="text-[0.74rem] font-extrabold leading-[1rem]">
-                  {p.brand}
-                </span>
-
-                {p.name.map((line) => (
-                  <span
-                    key={line}
-                    className="text-[0.66rem] font-medium leading-[0.9rem]"
-                  >
-                    {line}
-                  </span>
-                ))}
-              </div>
-            </Link>
+            <ProductCard key={p.id} product={p} />
           ))}
-
-          {/* NEXT BUTTON */}
-          <button
-            type="button"
-            aria-label="Next products"
-            onClick={() => step(1)}
-            className={`${BUTTON} col-start-5 ${many ? "" : "invisible"} bg-coral text-white shadow-[0_0.2rem_0.8rem_rgb(245_106_102/0.4)]`}
-          >
-            <Icon
-              name="arrowRight"
-              className="h-[1.1rem] w-[1.1rem]"
-              strokeWidth={2.2}
-            />
-          </button>
         </div>
       </div>
     </section>
