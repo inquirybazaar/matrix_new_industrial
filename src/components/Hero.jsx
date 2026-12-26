@@ -12,36 +12,36 @@ const cards = {
     title: "Face tissue",
     text: "50 to 200 pulls",
     href: "/products/face-tissue",
-    image: "/hero/face-tissue.png",
+    image: "/images/cat-facial_.webp",
     bg: "bg-[#0e8077] text-white",
-    img: "w-[45%] right-0 top-[101px]",
+    img: "w-[65%] right-0 top-[101px]",
     place: "lg:col-start-1 lg:row-start-1",
   },
   napkins: {
     title: "Paper napkins",
     text: "1, 2 and 3 ply, 23 to 40 cm",
     href: "/products/paper-napkins",
-    image: "/hero/napkins.png",
+    image: "/images/cat-kitchen_.webp",
     bg: "bg-[#c5125e] text-white",
-    img: "w-[49%] right-0 top-[106px]",
+    img: "w-[59%] right-0 top-[106px]",
     place: "lg:col-start-1 lg:row-start-2",
   },
   rolls: {
     title: "Toilet rolls",
     text: "Singles, jumbo and multi-packs",
     href: "/products/toilet-rolls",
-    image: "/hero/toilet-rolls.png",
+    image: "/images/cat-toilet_.webp",
     bg: "bg-[#ffb225] text-[#1c1a1a]",
-    img: "w-[35%] right-0 top-[108px]",
+    img: "w-[65%] right-0 top-[108px]",
     place: "lg:col-start-3 lg:row-start-1",
   },
   wrapping: {
     title: "Food wrapping",
     text: "Butter paper, foil and cling film",
     href: "/products/food-wrapping",
-    image: "/hero/food-wrapping.png",
+    image: "/images/butter_p.webp",
     bg: "bg-[#0a6fa3] text-white",
-    img: "w-[51%] right-[11%] top-[144px]",
+    img: "w-[71%] right-[11%] top-[144px]",
     place: "lg:col-start-3 lg:row-start-2",
   },
 };
@@ -51,7 +51,7 @@ const slides = [
   {
     title: "Tissue, towels and napkins, made in Delhi",
     text: "Matrix Tissues makes the Papyrus range for homes, restaurants and hotels. Buy by the carton, or have it made with your logo.",
-    images: ["/hero/napkins.png", "/hero/toilet-rolls.png"],
+    images: ["/images/cat-kitchen_.webp", "/images/cat-toilet_.webp"],
   },
 ];
 
@@ -134,8 +134,8 @@ export default function HomeHero() {
             </div>
           </div>
 
-          <img src={slide.images[0]} alt="Papyrus paper napkins" className="pointer-events-none absolute left-[20%] top-[440px] h-auto w-[36%] drop-shadow-xl lg:left-[45%] lg:top-[491px] lg:w-[18.5%]" />
-          <img src={slide.images[1]} alt="Papyrus toilet rolls" className="pointer-events-none absolute left-[60%] top-[437px] h-auto w-[34%] drop-shadow-xl lg:left-[69%] lg:top-[488px] lg:w-[18%]" />
+          <img src={slide.images[0]} alt="Papyrus paper napkins" className="pointer-events-none absolute left-[20%] top-[440px] h-auto w-[56%] drop-shadow-xl lg:left-[25%] lg:top-[390px] lg:w-[38.5%]" />
+          <img src={slide.images[1]} alt="Papyrus toilet rolls" className="pointer-events-none absolute left-[60%] top-[437px] h-auto w-[54%] drop-shadow-xl lg:left-[59%] lg:top-[390px] lg:w-[38%]" />
         </div>
 
         {Object.entries(cards).map(([key, card]) => (

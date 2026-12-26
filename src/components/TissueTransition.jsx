@@ -1,324 +1,214 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { Figtree } from "next/font/google";
 
-const defaultMessages = [
-  { text: "Soft on every touch", tone: "forest" },
-  { text: "Strong when it counts", tone: "coral" },
-  { text: "Hygienic by design", tone: "forest" },
-  // { text: "Made for every industry", tone: "coral" },
+const figtree = Figtree({ subsets: ["latin"] });
+
+// Product cut-outs (transparent PNG/WebP) go in /public/story/.
+// imageWidth is in design pixels.
+const defaultStories = [
+  { title: "2008", text: "We started with paper napkins, under Mr. Praveen Bhagwat.", image: "/story/napkins.png", imageWidth: 190 },
+  { title: "Papyrus", text: "Our own brand, on tissue, towels and rolls.", image: "/story/toilet-roll.png", imageWidth: 126 },
+  { title: "~100", text: "products now, from cocktail napkins to 72 metre foil.", image: "/story/cling-film.png", imageWidth: 278 },
+  { title: "1 to 4 ply", text: "One for cocktails, four for the kitchen.", image: "/story/kitchen-towels.png", imageWidth: 184 },
+  { title: "Your name", text: "goes on next. Printed napkins start at an order of 500 to 600.", cta: { label: "See custom printing", href: "/custom-printing" } },
 ];
 
+// ---- design sizes (match the 1:1 mock-up) ----
+const PANEL = 516; //     width of one sheet
+const STAGE_H = 715; //   height of the whole composition
+const PAPER_TOP = 205;
+const PAPER_H = 380;
+const ROLL_FULL = 166; // roll diameter at the start
+const ROLL_END = 117; //  roll diameter at the end
+const RIGHT_GAP = 136; // where the roll parks, measured from the right edge
+const CAP = 0.34; //      how flat the top ellipse looks
+
 // ---- scroll feel ----
-const SCROLL_PER_SCENE = 260; // vh of scrolling per message. Higher = slower
-const SMOOTHING = 0.12; //       lower = floatier, higher = tighter to the scroll
-const START_EARLY = 0.35; // fraction of the screen height. Higher = starts sooner
-const H = 20; // paper width = roll height
-const X0 = 7; // where the strip starts
-const X1 = 93; // where the strip ends
-const TOP = 3.5; // strip top offset
-const R0 = 0.425 * H; // full roll radius
-const RMIN = 0.2 * H; // nearly-empty roll radius
-const RC = 0.15 * H; // cardboard core radius
-const CAP = 0.3; // cap ellipse squash (top-down perspective)
+const SCROLL_RATIO = 1.15; // scroll pixels per pixel of paper. Higher = slower
+const EASE_MS = 110; //       higher = floatier
+
+const BLUE = "#0a6fa3";
+const RED = "#d41420";
+
+const DOTS = "radial-gradient(circle, transparent 0 2.6px, #e8ebf0 3.2px 5.4px, transparent 6px)";
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (x) => x * x * (3 - 2 * x);
-const c = (n) => `${n.toFixed(3)}cqw`;
 
-const tones = { forest: "#2c5e45", coral: "#f56a66" };
+export default function TissueRollScroll({ stories = defaultStories, heading = "Our story, on one roll" }) {
+  const section = useRef(null);
+  const stage = useRef(null);
+  const paper = useRef(null);
+  const track = useRef(null);
+  const roll = useRef(null);
+  const body = useRef(null);
+  const cap = useRef(null);
+  const spin = useRef(null);
+  const base = useRef(null);
+  const panels = useRef([]);
 
-// ---- premium paper material ----
-const IVORY = "#fffdf9";
-const IVORY_SHADE = "#ece6dc";
-
-// fine paper-fibre noise, generated as an inline SVG (no image file needed)
-const GRAIN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0 0.3  0 0 0 0.9 -0.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
-
-// quilted diamond emboss: a dark groove line plus a light ridge line beside it
-const quiltLayers = (dark, light) => {
-  const P = 1.2;
-  const groove = (deg) =>
-    `repeating-linear-gradient(${deg}deg, rgba(110,98,86,${dark}) 0 ${c(0.1)}, transparent ${c(0.1)} ${c(P)})`;
-  const ridge = (deg) =>
-    `repeating-linear-gradient(${deg}deg, transparent 0 ${c(0.14)}, rgba(255,255,255,${light}) ${c(0.14)} ${c(0.28)}, transparent ${c(0.28)} ${c(P)})`;
-  return [groove(45), groove(-45), ridge(45), ridge(-45)];
-};
-
-export default function TissueRollScroll({ messages = defaultMessages, eyebrow = "Softness and quality you will never forget" }) {
-  const wrap = useRef(null);
-  const [progress, setProgress] = useState(0);
-  const [reduced, setReduced] = useState(false);
-  const N = messages.length;
-const bannerOpacity = 1 - smooth(clamp((progress * N) / 0.05));
   useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    const el = wrap.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const total = stories.length * PANEL;
+    let size = { s: 1, w: 1440, start: PANEL };
     let target = 0;
     let current = 0;
     let raf = 0;
+    let last = 0;
 
-   const readTarget = () => {
-  const rect = el.getBoundingClientRect();
-  const total = rect.height - window.innerHeight;
-  // never more than the space above the section, so it still starts at 0 on page load
-  const lead = Math.max(0, Math.min(window.innerHeight * START_EARLY, rect.top + window.scrollY));
-  target = total > 0 ? clamp((lead - rect.top) / (total + lead)) : 0;
-};
-    const tick = () => {
-      current += (target - current) * SMOOTHING;
+    // Everything is written straight to the DOM: no React re-render per frame.
+    const draw = (p) => {
+      const { w, start } = size;
+      const length = start + (total - start) * p; // paper unrolled so far
+      const x = Math.min(length, w - RIGHT_GAP); //   roll position on screen
+      const pan = length - x; //                      how far the paper has slid left
+      const d = ROLL_FULL - (ROLL_FULL - ROLL_END) * p;
+      const capH = d * CAP;
+      const turn = length / (d / 2); //               radians rolled
+
+      paper.current.style.width = `${x + d / 2}px`;
+      track.current.style.transform = `translate3d(${-pan}px,0,0)`;
+
+      roll.current.style.transform = `translate3d(${x}px,0,0)`;
+      roll.current.style.width = `${d}px`;
+      body.current.style.top = `${capH / 2}px`;
+      body.current.style.height = `${PAPER_H + 34 - capH / 2}px`;
+      body.current.style.borderRadius = `0 0 50% 50% / 0 0 ${capH / 2}px ${capH / 2}px`;
+      body.current.style.backgroundPosition = `0 0, ${length % 20}px 0`;
+      cap.current.style.height = `${capH}px`;
+      spin.current.style.transform = `rotate(${turn}rad)`;
+      base.current.style.width = `${d}px`;
+
+      // Each sheet's content rises into place as the roll uncovers it
+      panels.current.forEach((panel, i) => {
+        if (!panel) return;
+        const shown = (length - i * PANEL - 30) / 330;
+        Array.from(panel.children).forEach((child, k) => {
+          const t = reduced.matches ? 1 : smooth(clamp((shown - k * 0.16) / 0.55));
+          child.style.opacity = t;
+          child.style.transform = `translate3d(0,${(1 - t) * 34}px,0)`;
+        });
+      });
+    };
+
+    const readTarget = () => {
+      const rect = section.current.getBoundingClientRect();
+      const distance = rect.height - window.innerHeight;
+      target = distance > 0 ? clamp(-rect.top / distance) : 0;
+    };
+
+    const tick = (now) => {
+      const dt = Math.min(64, now - last);
+      last = now;
+      // frame-rate independent easing (same feel at 60Hz and 120Hz)
+      current += (target - current) * (reduced.matches ? 1 : 1 - Math.exp(-dt / EASE_MS));
       if (Math.abs(target - current) < 0.0002) current = target;
-      setProgress(current);
+      draw(current);
       raf = current === target ? 0 : requestAnimationFrame(tick);
     };
 
     const onScroll = () => {
       readTarget();
-      if (!raf) raf = requestAnimationFrame(tick);
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
     };
 
-    readTarget();
-    current = target;
-    setProgress(current);
+    const onResize = () => {
+      const vw = document.documentElement.clientWidth;
+      const vh = window.innerHeight;
+      const s = clamp(Math.min(vw / 1200, vh / STAGE_H), 0.55, 1);
+      const w = vw / s;
+      size = { s, w, start: Math.min(PANEL * 1.1, w - RIGHT_GAP) };
+      stage.current.style.width = `${w}px`;
+      stage.current.style.transform = `translateY(-50%) scale(${s})`;
+      section.current.style.height = `${(total - size.start) * s * SCROLL_RATIO + vh}px`;
+      readTarget();
+      current = target;
+      draw(current);
+    };
+
+    onResize();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [stories]);
 
-  // which scene + how far through it
-  const i = Math.min(N - 1, Math.floor(progress * N));
-  const tt = reduced ? 0.7 : progress * N - i;
-  const isLast = i === N - 1;
-
-  // scene timeline
-const appear = smooth(clamp(tt / 0.05)); //          roll fades/scales in
-const move = smooth(clamp((tt - 0.02) / 0.68)); //   roll travels, paper unrolls
-  const exit = smooth(clamp((tt - 0.72) / 0.15)); //  roll leaves to the right
-  const fadeOut = isLast || reduced ? 0 : smooth(clamp((tt - 0.88) / 0.12)); // strip fades before next scene
-
-  const r = R0 - (R0 - RMIN) * move;
-  const capH = 2 * r * CAP;
-  const cx = X0 + (X1 - X0) * move + 24 * exit;
-  const travel = (X1 - X0) * move + 24 * exit;
-  const msg = messages[i];
+  const abs = { position: "absolute" };
 
   return (
     <section
-      ref={wrap}
+      ref={section}
       id="tissue-roll"
-      aria-label="Tissue roll animation"
-      className="relative"
-      style={{ height: `${N * SCROLL_PER_SCENE}vh` }}
+      aria-label={heading}
+      className={figtree.className}
+      style={{ position: "relative", height: "300vh", background: BLUE }}
     >
-      <div className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#fdfaf8,#f1f6f0)]">
-       {/* banner shown before the transition starts */}
-<img
-  src="/logo.webp"
-  alt=""
-  aria-hidden="true"
-  className="pointer-events-none absolute inset-0 z-20 h-full w-full object-contain object-center"
- style={{ opacity: bannerOpacity * 0.35 }}
-  width={100}
-  height={90}
-/>
-        <p className="mb-[1.2rem] flex items-center gap-[0.6rem] text-[0.7rem] font-bold uppercase tracking-[0.18em]">
-          <span aria-hidden="true" className="h-px w-[1.6rem] bg-coral" />
-          {eyebrow}
-        </p>
+      <div style={{ position: "sticky", top: 0, height: "100vh", overflow: "clip" }}>
+        <div ref={stage} style={{ ...abs, left: 0, top: "50%", height: STAGE_H, width: "100%", transformOrigin: "left center", transform: "translateY(-50%)" }}>
+          {/* heading row */}
+          <div style={{ ...abs, left: 0, right: 0, top: 101, margin: "0 auto", maxWidth: 1488, padding: "0 24px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24, color: "#fff" }}>
+            <h2 style={{ margin: 0, fontSize: 46, lineHeight: "56px", fontWeight: 800, letterSpacing: "-0.01em" }}>{heading}</h2>
+            <p style={{ margin: 0, paddingTop: 24, fontSize: 18, fontWeight: 700, textAlign: "right" }}>Keep scrolling to unroll it</p>
+          </div>
 
-        <div className="relative w-full max-w-[80rem] [container-type:inline-size]">
-          <div className="relative w-full" style={{ height: c(H + 10) }}>
-            {/* ---- unrolled paper strip ---- */}
+          {/* unrolled paper */}
+          <div ref={paper} style={{ ...abs, left: 0, top: PAPER_TOP, height: PAPER_H, width: PANEL, overflow: "clip", background: "#fff" }}>
             <div
-              className="absolute"
-              style={{
-                left: c(X0),
-                top: c(TOP),
-                width: c(X1 - X0),
-                height: c(H),
-                opacity: 1 - fadeOut,
-                clipPath: `inset(0 ${((1 - move) * 100).toFixed(2)}% 0 0)`,
-              }}
+              ref={track}
+              style={{ display: "flex", height: "100%", width: stories.length * PANEL, backgroundImage: DOTS, backgroundSize: "20px 20px", willChange: "transform" }}
             >
-              {/* base sheet: warm ivory, quilt emboss, soft folds */}
-              <div
-                className="absolute inset-0 rounded-[0.25cqw]"
-                style={{
-                  backgroundImage: [
-                    ...quiltLayers(0.07, 0.85),
-                    // gentle undulation, like soft paper lying loose
-                    "linear-gradient(90deg, rgba(120,105,90,0.05), transparent 12%, rgba(255,255,255,0.35) 26%, transparent 40%, rgba(120,105,90,0.04) 58%, rgba(255,255,255,0.3) 74%, transparent 88%, rgba(120,105,90,0.05))",
-                    "linear-gradient(180deg,#fffefb,#faf6ef 50%,#f1ebe1)",
-                  ].join(","),
-                  boxShadow:
-                    "inset 0 0.25cqw 0.4cqw rgba(255,255,255,0.9), inset 0 -0.3cqw 0.6cqw rgba(120,100,80,0.18), 0 0.7cqw 1.3cqw -0.6cqw rgba(60,45,30,0.38)",
-                }}
-              />
-
-              {/* fibre grain */}
-              <div
-                className="absolute inset-0 rounded-[0.25cqw]"
-                style={{ backgroundImage: GRAIN, mixBlendMode: "multiply", opacity: 0.45 }}
-              />
-
-              {/* perforation: dashed tear line between sheets */}
-              <div
-                className="absolute inset-0"
-                style={{
-                  backgroundImage: "linear-gradient(180deg, rgba(90,75,60,0.45) 55%, transparent 55%)",
-                  backgroundSize: `${c(0.2)} ${c(0.9)}`,
-                  WebkitMaskImage: `repeating-linear-gradient(90deg, transparent 0 ${c(19)}, #000 ${c(19)} ${c(19.2)})`,
-                  maskImage: `repeating-linear-gradient(90deg, transparent 0 ${c(19)}, #000 ${c(19)} ${c(19.2)})`,
-                }}
-              />
-
-              {/* soft shadow cast by the roll onto the paper */}
-              <div
-                className="absolute bottom-0 top-0"
-                style={{
-                  left: `calc(${(move * 100).toFixed(2)}% - ${c(7)})`,
-                  width: c(7),
-                  background: "linear-gradient(90deg, rgba(70,55,40,0), rgba(70,55,40,0.22))",
-                }}
-              />
-
-              {/* printed message */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span
-                  className="whitespace-nowrap font-extrabold tracking-tight mix-blend-multiply"
-                  style={{
-                    fontSize: c(6),
-                    color: tones[msg.tone] ?? tones.forest,
-                    opacity: 0.9,
-                    textShadow: "0 0.06cqw 0 rgba(255,255,255,0.85)",
-                  }}
+              {stories.map((story, i) => (
+                <article
+                  key={story.title}
+                  ref={(el) => (panels.current[i] = el)}
+                  style={{ position: "relative", flex: `0 0 ${PANEL}px`, height: "100%", boxSizing: "border-box", padding: "32px 37px 0", borderRight: i < stories.length - 1 ? "2px dashed #b9c4d0" : 0 }}
                 >
-                  {msg.text}
-                </span>
-              </div>
+                  <h3 style={{ margin: 0, fontSize: 68, lineHeight: "80px", fontWeight: 800, color: RED, whiteSpace: "nowrap" }}>{story.title}</h3>
+                  <p style={{ margin: "8px 0 0", maxWidth: 325, fontSize: 20, lineHeight: "31px", fontWeight: 500, color: "#1c1a1a" }}>{story.text}</p>
+                  {story.cta && (
+                    <div style={{ marginTop: 20 }}>
+                      <Link href={story.cta.href} style={{ display: "inline-flex", alignItems: "center", height: 55, padding: "0 27px", borderRadius: 999, background: RED, color: "#fff", fontSize: 19, fontWeight: 700, textDecoration: "none" }}>
+                        {story.cta.label}
+                      </Link>
+                    </div>
+                  )}
+                  {story.image && (
+                    <div style={{ ...abs, right: 0, top: 203, width: story.imageWidth }}>
+                      <img src={story.image} alt="" style={{ display: "block", width: "100%", height: "auto", filter: "drop-shadow(-6px 8px 9px rgb(30 40 60 / 0.3))" }} />
+                    </div>
+                  )}
+                </article>
+              ))}
             </div>
+          </div>
 
-            {/* ---- rolling tissue roll ---- */}
+          {/* the roll */}
+          <div ref={roll} aria-hidden="true" style={{ ...abs, left: 0, top: PAPER_TOP - 17, height: PAPER_H + 34, width: ROLL_FULL, willChange: "transform" }}>
+            {/* soft shadow to the right and below */}
+            <div ref={base} style={{ ...abs, left: 0, top: 36, bottom: -2, borderRadius: "50% / 28px", boxShadow: "18px 6px 28px rgb(0 30 55 / 0.4)", width: ROLL_FULL }} />
             <div
-              aria-hidden="true"
-              className="absolute"
-              style={{
-                left: c(cx - r),
-                top: c(TOP - capH / 2),
-                width: c(2 * r),
-                height: c(H + capH),
-                opacity: appear,
-                transform: `scale(${(0.85 + 0.15 * appear).toFixed(3)})`,
-                transformOrigin: "50% 100%",
-              }}
-            >
-              {/* ground shadow */}
-              <div
-                className="absolute"
-                style={{
-                  left: "-8%",
-                  width: "116%",
-                  bottom: c(-capH * 0.35),
-                  height: c(capH * 1.1),
-                  background: "radial-gradient(ellipse at center, rgba(40,25,10,0.38), rgba(0,0,0,0) 70%)",
-                  filter: "blur(0.3cqw)",
-                }}
-              />
-
-              {/* cylinder body */}
-              <div
-                className="absolute inset-x-0"
-                style={{
-                  top: c(capH / 2),
-                  height: c(H),
-                  borderRadius: `0 0 ${c(r)} ${c(r)} / 0 0 ${c(capH / 2)} ${c(capH / 2)}`,
-                  backgroundImage: [
-                    // top/bottom edge falloff
-                    "linear-gradient(180deg, rgba(0,0,0,0.10), transparent 8%, transparent 90%, rgba(60,40,20,0.16))",
-                    // soft specular highlight
-                    "linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.6) 38%, transparent 49%)",
-                    // cylindrical lighting
-                    "linear-gradient(90deg, rgba(60,40,20,0.30), rgba(0,0,0,0) 22%, rgba(255,255,255,0) 52%, rgba(60,40,20,0.10) 80%, rgba(60,40,20,0.36))",
-                    // quilt wraps around and turns with the roll
-                    ...quiltLayers(0.06, 0.7),
-                    // wrapped paper layers
-                    `repeating-linear-gradient(90deg, ${IVORY} 0 ${c(0.5)}, ${IVORY_SHADE} ${c(0.5)} ${c(0.62)})`,
-                  ].join(","),
-                  backgroundPosition: `0 0, 0 0, 0 0, ${Array(5).fill(`${c(-travel)} 0`).join(", ")}`,
-                  boxShadow: "0 0 1.4cqw rgba(60,40,20,0.2)",
-                }}
-              >
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    borderRadius: "inherit",
-                    backgroundImage: GRAIN,
-                    mixBlendMode: "multiply",
-                    opacity: 0.4,
-                  }}
-                />
-              </div>
-
-              {/* top face with paper spiral + cardboard core */}
-              <div
-                className="absolute inset-x-0 top-0 rounded-[50%]"
-                style={{
-                  height: c(capH),
-                  backgroundImage: [
-                    "radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0.55), rgba(0,0,0,0) 65%)",
-                    `repeating-radial-gradient(ellipse at center, ${IVORY} 0 ${c(0.16)}, #e6dfd3 ${c(0.16)} ${c(0.28)})`,
-                  ].join(","),
-                  boxShadow: "inset 0 0 0.8cqw rgba(60,40,20,0.22)",
-                }}
-              >
-                <div
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[50%]"
-                  style={{
-                    width: c(2 * RC),
-                    height: c(2 * RC * CAP),
-                    background: "linear-gradient(180deg,#d2a874,#a8784a)",
-                    boxShadow: "0 0 0.3cqw rgba(0,0,0,0.35)",
-                  }}
-                >
-                  <div
-                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[50%]"
-                    style={{
-                      width: "62%",
-                      height: "62%",
-                      background: "radial-gradient(ellipse at 50% 35%, #5a4028, #241911)",
-                    }}
-                  />
-                </div>
+              ref={body}
+              style={{ ...abs, left: 0, right: 0, backgroundImage: `linear-gradient(90deg, rgba(130,145,165,0.28), rgba(255,255,255,0) 22%, rgba(255,255,255,0.5) 38%, rgba(255,255,255,0) 58%, rgba(100,120,145,0.22) 82%, rgba(75,95,125,0.45)), ${DOTS}`, backgroundSize: "100% 100%, 20px 20px", backgroundColor: "#fff" }}
+            />
+            {/* top face: a circle squashed into an ellipse, so it can turn */}
+            <div ref={cap} style={{ ...abs, left: 0, top: 0, width: "100%", containerType: "size" }}>
+              <div style={{ ...abs, left: 0, top: 0, width: "100cqw", height: "100cqw", transform: `scaleY(${CAP})`, transformOrigin: "top" }}>
+                <div style={{ ...abs, inset: 0, borderRadius: "50%", background: "repeating-radial-gradient(circle, #fff 0 4px, #dde2e9 5px 6px, #fff 7px)", boxShadow: "inset 0 0 0 1px #d5dbe3" }} />
+                <div ref={spin} style={{ ...abs, inset: 0, borderRadius: "50%", background: "conic-gradient(from 20deg, rgba(120,135,160,0.28), transparent 35deg 360deg)" }} />
+                <div style={{ ...abs, left: "35%", top: "35%", width: "30%", height: "30%", borderRadius: "50%", background: "#4a3320", border: "5px solid #c49461", boxSizing: "border-box" }} />
               </div>
             </div>
           </div>
         </div>
-
-        {/* scene counter */}
-        <div
-          className="absolute right-[1.2rem] top-1/2 flex -translate-y-1/2 flex-col items-center gap-[0.6rem]"
-          aria-hidden="true"
-        >
-          {messages.map((_, k) => (
-            <span
-              key={k}
-              className={`block w-[0.35rem] rounded-full transition-all duration-300 ${
-                k === i ? "h-[1.6rem] bg-coral" : "h-[0.35rem] bg-coral/30"
-              }`}
-            />
-          ))}
-        </div>
-
-<p
-  className="absolute bottom-[1.6rem] z-30 rounded-full bg-white/80 px-[0.9rem] py-[0.4rem] text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-muted transition-opacity duration-300"
-  style={{ opacity: i === 0 && tt < 0.15 ? 1 : 0 }}
->
-  Scroll to unroll
-</p>
       </div>
     </section>
   );
