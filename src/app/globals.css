@@ -299,3 +299,12 @@ html:has(.admin-root) {
 .admin-root .jodit-wysiwyg * {
   font-family: inherit !important;
 }
+
+        .marquee-track { animation: marquee-slide 60s linear infinite; }
+        .marquee-reverse { animation-direction: reverse; }
+        @keyframes marquee-slide { to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+
+        .reviews-track { scrollbar-width: none !important; }
+.reviews-track::-webkit-scrollbar { display: none !important; }

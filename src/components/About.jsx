@@ -33,9 +33,8 @@ export default function About({ cta = about.cta }) {
       <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-col gap-10">
 
         {/* MAIN CONTENT: IMAGE + TEXT */}
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-[3rem]">
+        {/* <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-[3rem]">
 
-          {/* IMAGE WITH DECORATIVE SLABS */}
           <div className="relative mx-auto h-[18rem] w-full max-w-[38rem] shrink-0 lg:mx-0 lg:ml-[2rem] lg:h-[22rem] lg:w-[42rem]">
 
             <span
@@ -59,7 +58,6 @@ export default function About({ cta = about.cta }) {
             </div>
           </div>
 
-          {/* TEXT CONTENT */}
           <div className="min-w-0 flex-1 lg:pr-[2rem]">
 
             <Eyebrow
@@ -89,7 +87,7 @@ export default function About({ cta = about.cta }) {
             </CtaButton>
 
           </div>
-        </div>
+        </div> */}
 
         {/* STATS */}
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5 lg:px-[2rem]">

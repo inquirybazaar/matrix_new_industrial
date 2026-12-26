@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const AUTOPLAY_MS = 4500;
+const AUTOPLAY_MS = 3000;
 
 /* One flat list. Add or remove reviews freely. */
 const testimonials = [
@@ -101,7 +101,7 @@ function QuoteMark({ className }) {
 
 function Stars({ className = "" }) {
   return (
-    <div className={`flex gap-0.5 ${className}`} aria-label="5 out of 5 stars">
+    <div className={`flex gap-0.5 ${className}`} role="img" aria-label="5 out of 5 stars">
       {[0, 1, 2, 3, 4].map((i) => (
         <svg key={i} aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
           <path d="M12 1.8l3.1 6.6 7.2.9-5.3 4.9 1.4 7.1L12 17.7l-6.4 3.6 1.4-7.1L1.7 9.3l7.2-.9z" />
@@ -131,7 +131,6 @@ function Arrow({ dir, onClick }) {
 
 export default function Reviews() {
   const trackRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   const getStep = useCallback(() => {
@@ -155,16 +154,6 @@ export default function Reviews() {
     [getStep]
   );
 
-  // Progress bar follows manual scrolling too
-  const [progress, setProgress] = useState(0);
-  const onScroll = () => {
-    const t = trackRef.current;
-    const max = t.scrollWidth - t.clientWidth;
-    setProgress(max > 0 ? t.scrollLeft / max : 0);
-    const step = getStep();
-    if (step) setActiveIndex(Math.round(t.scrollLeft / step));
-  };
-
   // Auto scroll
   useEffect(() => {
     if (paused) return;
@@ -175,6 +164,12 @@ export default function Reviews() {
 
   return (
     <section id="testimonials" className="bg-[#faf8f3] py-10 lg:py-14">
+      {/* Force-hide the scrollbar, even if global CSS styles scrollbars */}
+      <style>{`
+        .reviews-track { scrollbar-width: none !important; -ms-overflow-style: none; }
+        .reviews-track::-webkit-scrollbar { display: none !important; }
+      `}</style>
+
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Header: title + rating on one line, arrows on the right */}
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
@@ -188,7 +183,6 @@ export default function Reviews() {
                 4.9<span className="text-xl font-semibold">/5</span>
               </p>
               <Stars className="text-[#f5a623]" />
-              {/* <span className="hidden text-sm text-[#2d3b34] md:inline">Loved by businesses across India</span> */}
             </div>
           </div>
           <div className="flex gap-2">
@@ -209,18 +203,17 @@ export default function Reviews() {
         >
           <div
             ref={trackRef}
-            onScroll={onScroll}
             role="region"
             aria-roledescription="carousel"
             aria-label="Customer testimonials"
-            className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="reviews-track flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden scroll-smooth"
           >
             {testimonials.map((t, i) => {
               const s = CARD_STYLES[i % CARD_STYLES.length];
               return (
                 <article
                   key={t.name}
-                  className={`flex shrink-0 basis-full snap-start flex-col p-6 md:basis-[calc((100%-20px)/2)] lg:basis-[calc((100%-40px)/3)] ${s.card}`}
+                  className={`flex shrink-0 basis-full snap-start flex-col p-6 md:basis-[calc((100%-12px)/2)] lg:basis-[calc((100%-24px)/3)] ${s.card}`}
                 >
                   <div className="flex items-center justify-between">
                     <QuoteMark className={`h-6 w-8 ${s.quoteMark}`} />
@@ -244,14 +237,6 @@ export default function Reviews() {
                 </article>
               );
             })}
-          </div>
-
-          {/* Progress bar */}
-          <div className="mt-5 h-[3px] w-full overflow-hidden rounded-full bg-[#1d5338]/15" aria-hidden="true">
-            <div
-              className="h-full w-1/4 rounded-full bg-[#1d5338] transition-transform duration-200"
-              style={{ transform: `translateX(${progress * 300}%)` }}
-            />
           </div>
         </div>
       </div>

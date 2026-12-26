@@ -27,17 +27,19 @@ export default function Home() {
         <SliderImageGap />
         <div className="relative z-10"><Categories /></div>
         <About />
-        <WhyChoose />
+           <Industries />
+        {/* <WhyChoose /> */}
         <Commitment/>
         <TissueTransition/>
-          <CTA/>
+        
   
-          <HowWeWork/>
+          {/* <HowWeWork/> */}
          <ChaiSpill/>
        <Story/>
        <LogoNapkin/>
-        <Industries />
+     
         <Reviews />
+          <CTA/>
         <Faq />
         <ContactUs/>
       </main>
