@@ -41,7 +41,7 @@ export default function Home() {
         <Reviews />
           <CTA/>
         <Faq />
-        <ContactUs/>
+        {/* <ContactUs/> */}
       </main>
     </>
   );
