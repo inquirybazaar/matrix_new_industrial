@@ -1,5 +1,6 @@
 import About from "@/components/About";
 import Categories from "@/components/Categories";
+import ChaiSpill from "@/components/ChaiSpill";
 import Commitment from "@/components/Commitment";
 import ContactUs from "@/components/ContactUs";
 import CTA from "@/components/CTA";
@@ -8,6 +9,7 @@ import FeaturedProducts from "@/components/FeaturedProducts";
 import Hero from "@/components/Hero";
 import HowWeWork from "@/components/HowWeWork";
 import Industries from "@/components/Industries";
+import LogoNapkin from "@/components/LogoNapkin";
 import Marquee from "@/components/Marquee";
 import Reviews from "@/components/Reviews";
 import SliderImageGap from "@/components/SliderImageGap";
@@ -31,8 +33,9 @@ export default function Home() {
           <CTA/>
   
           <HowWeWork/>
-         
+         <ChaiSpill/>
        <Story/>
+       <LogoNapkin/>
         <Industries />
         <Reviews />
         <Faq />

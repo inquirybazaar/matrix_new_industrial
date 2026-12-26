@@ -6,17 +6,16 @@ import { Figtree } from "next/font/google";
 
 const figtree = Figtree({ subsets: ["latin"] });
 
-// Product cut-outs (transparent PNG/WebP) go in /public/story/.
+
 // imageWidth is in design pixels.
 const defaultStories = [
-  { title: "2008", text: "We started with paper napkins, under Mr. Praveen Bhagwat.", image: "/story/napkins.png", imageWidth: 190 },
-  { title: "Papyrus", text: "Our own brand, on tissue, towels and rolls.", image: "/story/toilet-roll.png", imageWidth: 126 },
-  { title: "~100", text: "products now, from cocktail napkins to 72 metre foil.", image: "/story/cling-film.png", imageWidth: 278 },
-  { title: "1 to 4 ply", text: "One for cocktails, four for the kitchen.", image: "/story/kitchen-towels.png", imageWidth: 184 },
+  { title: "2008", text: "We started with paper napkins, under Mr. Praveen Bhagwat.", image: "/images/cat-facial_.webp", imageWidth: 190 },
+{ title: "Papyrus", text: "Our own brand, on tissue, towels and rolls.", image: "/images/cat-napkins_.webp", imageWidth: 200 },
+  { title: "~100", text: "products now, from cocktail napkins to 72 metre foil.", image: "/images/cf.webp", imageWidth: 278 },
+  { title: "1 to 4 ply", text: "One for cocktails, four for the kitchen.", image: "/images/cat-kitchen_.webp", imageWidth: 184 },
   { title: "Your name", text: "goes on next. Printed napkins start at an order of 500 to 600.", cta: { label: "See custom printing", href: "/custom-printing" } },
 ];
 
-// ---- design sizes (match the 1:1 mock-up) ----
 const PANEL = 516; //     width of one sheet
 const STAGE_H = 715; //   height of the whole composition
 const PAPER_TOP = 205;
